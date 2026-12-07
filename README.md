@@ -31,7 +31,7 @@ lake env lean scripts/audit_qrr_axioms.lean
 | [QRR/ConcreteExample.lean](QRR/ConcreteExample.lean) | End-to-end concrete witness instantiation on $E/\mathbb{F}_{43}$ (`example43_sum_eq_R`, `example43_half_dim_matches`) |
 | [scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean) | `#print axioms` audit across all 81 headline declarations |
 | [QRR_RNS_PAPER.md](QRR_RNS_PAPER.md) | Markdown companion paper |
-| [paper/qrr_rns_secp256k1.tex](paper/qrr_rns_secp256k1.tex) | AMS LaTeX paper source (+ [paper/references.bib](paper/references.bib)) |
+| [paper/qrr_rns_secp256k1.tex](paper/qrr_rns_secp256k1.tex) | IACR ePrint / arXiv `amsart` preprint source (+ [paper/references.bib](paper/references.bib)) |
 
 ## Scope, Limitations, and Non-Claims
 
