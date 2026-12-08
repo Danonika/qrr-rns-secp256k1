@@ -5,6 +5,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{enumitem}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{microtype}
@@ -152,7 +153,7 @@ In Sections~\ref{sec:semaev2term} and Theorem~\ref{thm:semaev_collinear}, points
 \paragraph{\textbf{Scope and Non-Claims.}}
 This work proves an \emph{exact algebraic, decision, and $\#\mathsf{P}$-preserving counting reduction}. We explicitly make \emph{no claim} of sub-exponential or polynomial-time classical tensor-network contraction, low treewidth of the QRR--RNS BTN topologies (indeed Proposition~\ref{prop:btn_structure} proves a $K_{3m+2,9}$ biclique), or any cryptographic break of \texttt{secp256k1}; see Section~\ref{sec:limitations}.
 
-\section{Exact 2-Term Symmetric Semaev Identity ($m=2$)}\label{sec:semaev2term}
+\section{Exact 2-Term Symmetric Semaev Identity (\texorpdfstring{$m=2$}{m=2})}\label{sec:semaev2term}
 
 For $x_1, x_2, x_3$ in a commutative ring, let the elementary symmetric polynomials be
 \[
@@ -220,10 +221,10 @@ Consider the quadratic algebraic system for $(P, Q) = (P_a, Q_b)$:
 \begin{theorem}[Soundness, Automatic On-Curve Membership, and Exact Bijection]\label{thm:qrr_bijection}
 Under the hypotheses above on $F$, $d \ge 2$, $R = (x_R, y_R) \in E(F)$, and pairwise distinct $x_0,\dots,x_{m-1}\in F \setminus \{x_R\}$:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item \textbf{Automatic Non-Vanishing (\texttt{Q\_eval\_ne\_zero\_of\_H2}, \texttt{Q\_eval\_xR\_ne\_zero\_of\_H1\_H2}):} If $(P,Q)$ satisfies~\eqref{eq:H2}, then $Q(x_i) \ne 0$ for all $i$. If $(P,Q)$ satisfies both~\eqref{eq:H1} and~\eqref{eq:H2}, then $Q(x_R) \ne 0$ as well.
-\item \textbf{Automatic On-Curve Membership (\texttt{onCurve\_of\_H2}):} If $(P,Q)$ satisfies~\eqref{eq:H2}, then defining $y_i := -P(x_i)/Q(x_i) \in F$ guarantees $y_i^2 = x_i^3 + 7$, i.e., $P_i := (x_i, y_i) \in E(F)$, with zero Legendre or quadratic-residuosity checks required.
-\item \textbf{Group-Law Soundness (\texttt{sum\_eq\_target\_of\_H1\_H2}):} If monic $P$ of degree $d$ and $Q$ with $\deg Q \le d-2$ satisfy~\eqref{eq:H1}--\eqref{eq:H2}, then $\sum_{i=0}^{m-1} (x_i, -P(x_i)/Q(x_i)) = R$ in $E(F)$.
-\item \textbf{Exact Completeness and Uniqueness (\texttt{exists\_unique\_monic\_of\_sum\_eq\_target}, \texttt{qrr\_bijection}):} There is an explicit bijection between tuples $y \in F^m$ such that $(x_i, y_i) \in E(F)$ and $\sum_{i=0}^{m-1}(x_i, y_i) = R$, and coefficient pairs $(a,b) \in F^d \times F^{d-1}$ satisfying~\eqref{eq:H1}--\eqref{eq:H2} for $(P_a, Q_b)$, with inverse recovering $y_i = -P_a(x_i)/Q_b(x_i)$.
+\item \textbf{Automatic Non-Vanishing} (\textup{\texttt{Q\_eval\_ne\_zero\_of\_H2}}, \textup{\texttt{Q\_eval\_xR\_ne\_zero\_\allowbreak of\_H1\_H2}})\textbf{:} If $(P,Q)$ satisfies~\eqref{eq:H2}, then $Q(x_i) \ne 0$ for all $i$. If $(P,Q)$ satisfies both~\eqref{eq:H1} and~\eqref{eq:H2}, then $Q(x_R) \ne 0$ as well.
+\item \textbf{Automatic On-Curve Membership} (\textup{\texttt{onCurve\_of\_H2}})\textbf{:} If $(P,Q)$ satisfies~\eqref{eq:H2}, then defining $y_i := -P(x_i)/Q(x_i) \in F$ guarantees $y_i^2 = x_i^3 + 7$, i.e., $P_i := (x_i, y_i) \in E(F)$, with zero Legendre or quadratic-residuosity checks required.
+\item \textbf{Group-Law Soundness} (\textup{\texttt{sum\_eq\_target\_of\_H1\_H2}})\textbf{:} If monic $P$ of degree $d$ and $Q$ with $\deg Q \le d-2$ satisfy~\eqref{eq:H1}--\eqref{eq:H2}, then $\sum_{i=0}^{m-1} (x_i, -P(x_i)/Q(x_i)) = R$ in $E(F)$.
+\item \textbf{Exact Completeness and Uniqueness} (\textup{\texttt{exists\_unique\_monic\_of\_\allowbreak sum\_eq\_target}}, \textup{\texttt{qrr\_bijection}})\textbf{:} There is an explicit bijection between tuples $y \in F^m$ such that $(x_i, y_i) \in E(F)$ and $\sum_{i=0}^{m-1}(x_i, y_i) = R$, and coefficient pairs $(a,b) \in F^d \times F^{d-1}$ satisfying~\eqref{eq:H1}--\eqref{eq:H2} for $(P_a, Q_b)$, with inverse recovering $y_i = -P_a(x_i)/Q_b(x_i)$.
 \end{enumerate}
 \end{theorem}
 
@@ -257,8 +258,8 @@ setting $\operatorname{approxSqrt}_d(H) := P^{(d)}$.
 \begin{theorem}[Half-Dimension Witness Collapse and $m=3$ Single-Scalar Equivalence]\label{thm:half_dim}
 Assume $2 \ne 0$ in $F$, $d \ge 2$, and $m = 2d - 1$.
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item \textbf{Exact Polynomial Approximate Square Root (\texttt{approxSqrt\_sq\_sub\_coeff\_ge}, \texttt{approxSqrt\_unique}, \texttt{existsUnique\_monic\_sq\_sub\_deg\_lt}):} For every monic $H \in F[x]$ of degree $2d$, there exists a unique monic polynomial $P \in F[x]$ of degree $d$ such that $\deg(P^2 - H) < d$, namely $P = \operatorname{approxSqrt}_d(H)$.
-\item \textbf{General Half-Dimension Bijection (\texttt{qrr\_half\_dim\_bijection}):} Defining the monic degree-$2d$ target polynomial
+\item \textbf{Exact Polynomial Approximate Square Root} (\textup{\texttt{approxSqrt\_sq\_sub\_\allowbreak coeff\_ge}}, \textup{\texttt{approxSqrt\_unique}}, \textup{\texttt{existsUnique\_monic\_sq\_sub\_\allowbreak deg\_lt}})\textbf{:} For every monic $H \in F[x]$ of degree $2d$, there exists a unique monic polynomial $P \in F[x]$ of degree $d$ such that $\deg(P^2 - H) < d$, namely $P = \operatorname{approxSqrt}_d(H)$.
+\item \textbf{General Half-Dimension Bijection} (\textup{\texttt{qrr\_half\_dim\_bijection}})\textbf{:} Defining the monic degree-$2d$ target polynomial
 \[
 H_b(x) := (x - x_R)\prod_{i=0}^{m-1}(x - x_i) + Q_b(x)^2(x^3 + 7)
 \quad\text{and}\quad
@@ -323,7 +324,7 @@ where validity (\texttt{TargetPowers.Valid}) means $x_R^{(j)} = x_R^j \bmod p$ a
 \item $m=7$ ($d=4$): $a = (c_0, c_1, c_3, c_5)$, $b = (c_2, c_4, c_6)$, so $P(x) = x^4 + c_5 x^3 + c_3 x^2 + c_1 x + c_0$, $Q(x) = c_6 x^2 + c_4 x + c_2$.
 \end{itemize}
 
-\subsection{Explicit Quadratic Integer Equations $L^{(3)}, L^{(5)}, L^{(7)}$}\label{subsec:L_systems}
+\subsection{Explicit Quadratic Integer Equations \texorpdfstring{$L^{(3)}, L^{(5)}, L^{(7)}$}{L(3), L(5), L(7)}}\label{subsec:L_systems}
 Write $e_1, \dots, e_m$ for the elementary symmetric polynomials in $x = (x_0, \dots, x_{m-1}) \in \Z^m$. Comparing coefficients between $F_{P,Q}(X)$ and $(X - x_R)\prod_{i=0}^{m-1}(X - x_i)$ yields $m + 2$ integer polynomials of total degree $\le 2$ in $(c_0,\dots,c_{m-1})$ ($k=0$ from~\eqref{eq:H1}, and $k=1,\dots,m+1$ from~\eqref{eq:H2} in descending degree $X^m,\dots,X^0$):
 
 \medskip
@@ -378,7 +379,7 @@ For $m \in \{3, 5, 7\}$, any $p \in \N$, any valid \texttt{TargetPowers} $p$ tup
 Because $F_{P,Q}(X)$ and $(X - x_R)\prod_{i=0}^{m-1}(X - x_i)$ are both monic of degree $m+1$, their $X^{m+1}$ coefficients cancel, leaving a polynomial of degree at most $m$ in $(\Z/p\Z)[X]$. Equating all $m+1$ coefficients to~$0$ in $\Z/p\Z$ alongside $P(x_R) - Q(x_R)y_R = 0$ in $\Z/p\Z$ produces the reductions modulo~$p$ of~\eqref{eq:L3}--\eqref{eq:L7}.
 \end{proof}
 
-\subsection{Tight Integer Bounds for \texttt{secp256k1}}\label{subsec:bounds}
+\subsection{Tight Integer Bounds for \texorpdfstring{\texttt{secp256k1}}{secp256k1}}\label{subsec:bounds}
 
 For \texttt{secp256k1} with $p = 2^{256} - 2^{32} - 977$, fix the $r$-bit factor-base parameter pairs $(m, r) \in \{(3, 86), (5, 52), (7, 37)\}$. For $x_i \in [0, 2^r)$, the elementary symmetric products satisfy $(2^{86})^3 < 5p$, $(2^{52})^5 < 17p$, and $(2^{37})^7 < 9p$, while every lower-order $e_j$ satisfies $\binom{m}{j}(2^r)^j < p$ and every reduced coordinate satisfies $0 \le c_i, x_R, y_R, x_R^{(j)}, (x_R^j y_R)^{(1)} < p$.
 
@@ -444,11 +445,15 @@ Rather than leaving $p_{\mathrm{secp}}$'s primality as a typeclass assumption \t
 For a state space $\alpha$ with decidable equality and a Boolean $4$-step verifier \texttt{step : $\alpha \to \alpha \to \mathrm{Bool}$}, an inductive tree \texttt{ChainTree $\alpha$} has leaves \texttt{single s1 s2} and internal nodes \texttt{node s1 mid s2 left right} checking endpoint continuity and \texttt{step} at every leaf (\texttt{ChainTree.sound}). Using radix-$16$ ($4$-step) modular square-and-multiply leaves (\texttt{powCheck4} on \texttt{PowState} and \texttt{quadCheck4} on \texttt{QuadState}), exponentiations up to $257$ bits have recursion depth at most $7$ inside Lean's kernel.
 \end{definition}
 
-\begin{theorem}[Unconditional Kernel-Verified Primality; \texttt{QRR/SecpPrime.lean}, \texttt{QRR/SecpPrimeCerts.lean}]\label{thm:kernel_primality}
-Using only Lean's standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}} and zero compiler reflection:
+\begin{theorem}[Unconditional Kernel-Verified Primality]\label{thm:kernel_primality}
+Formalized in \textup{\texttt{QRR/SecpPrime.lean}} and \textup{\texttt{QRR/SecpPrimeCerts.lean}} using only Lean's standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}} and zero compiler reflection:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item \textbf{Generalized Pocklington Criterion (\texttt{pocklington\_of\_tree\_certs})~\cite{pocklington1914}:} Given an odd integer $N \ge 2$, a base $a$, a \texttt{ChainTree} verifying $a^{N-1}\equiv 1\pmod{N}$, and prime certificates $(q, \mathrm{res}, s, t, \mathrm{trace})$ proving $q \mid N-1$, $\mathrm{res} \equiv a^{(N-1)/q}\pmod{N}$, and B\'ezout witness $s(\mathrm{res}-1) = 1 + t N$ with $N < (\prod q)^2$, we prove $N$ is prime via $\operatorname{ord}_r(a)$ in $(\Z/r\Z)^\times$ ($r = \operatorname{minFac}(N)$). Applying this recursively proves \texttt{secpRnsModuli\_prime}: all nine $64$-bit RNS moduli $m_0,\dots,m_8$ are prime.
-\item \textbf{Morrison $N+1$ Criterion (\texttt{morrison\_of\_trees})~\cite{morrison1975}:} Over the quadratic extension $\texttt{QuadExt } R\; D \simeq R[\varepsilon]/(\varepsilon^2 - D)$ with $D=3$ and $(u,v) = (2,1)$ solving Pell's equation $u^2 - D v^2 = 1$, Frobenius $\alpha^r$ in $(\Z/r\Z)[\sqrt{D}]$ gives $\operatorname{ord}_r(\alpha) \mid (r \pm 1)$ for $r = \operatorname{minFac}(N)$. Combined with a $56$-decimal-digit recursively certified prime factor $q_1 = 21759506893163426790183529804034058295931507131047955271 \mid (p_{\mathrm{secp}} + 1)$ satisfying $p_{\mathrm{secp}} < (q_1 - 1)^2$, \texttt{ChainTree} traces for $\alpha^{p_{\mathrm{secp}}+1}=1$ and $\alpha^{(p_{\mathrm{secp}}+1)/q_1}$ prove \texttt{p\_secp\_prime} ($p_{\mathrm{secp}}$ is prime) and synthesize global instances \texttt{p\_secp\_fact\_prime} and \texttt{secpCurve\_secp\_isElliptic}.
+\item \textbf{Generalized Pocklington Criterion} (\textup{\texttt{pocklington\_of\_tree\_certs}})~\cite{pocklington1914}\textbf{:} Given an odd integer $N \ge 2$, a base $a$, a \textup{\texttt{ChainTree}} verifying $a^{N-1}\equiv 1\pmod{N}$, and prime certificates $(q, \mathrm{res}, s, t, \mathrm{trace})$ proving $q \mid N-1$, $\mathrm{res} \equiv a^{(N-1)/q}\pmod{N}$, and B\'ezout witness $s(\mathrm{res}-1) = 1 + t N$ with $N < (\prod q)^2$, we prove $N$ is prime via $\operatorname{ord}_r(a)$ in $(\Z/r\Z)^\times$ ($r = \operatorname{minFac}(N)$). Applying this recursively proves \textup{\texttt{secpRnsModuli\_prime}}: all nine $64$-bit RNS moduli $m_0,\dots,m_8$ are prime.
+\item \textbf{Morrison $N+1$ Criterion} (\textup{\texttt{morrison\_of\_trees}})~\cite{morrison1975}\textbf{:} Over the quadratic extension $\textup{\texttt{QuadExt}}\; R\; D \simeq R[\varepsilon]/(\varepsilon^2 - D)$ with $D=3$ and $(u,v) = (2,1)$ solving Pell's equation $u^2 - D v^2 = 1$, Frobenius $\alpha^r$ in $(\Z/r\Z)[\sqrt{D}]$ gives $\operatorname{ord}_r(\alpha) \mid (r \pm 1)$ for $r = \operatorname{minFac}(N)$. Combined with a $56$-decimal-digit recursively certified prime factor $q_1 \mid (p_{\mathrm{secp}} + 1)$,
+\[
+q_1 = 21759506893163426790183529804034058295931507131047955271,
+\]
+satisfying $p_{\mathrm{secp}} < (q_1 - 1)^2$, \textup{\texttt{ChainTree}} traces for $\alpha^{p_{\mathrm{secp}}+1}=1$ and $\alpha^{(p_{\mathrm{secp}}+1)/q_1}$ prove \textup{\texttt{p\_secp\_prime}} ($p_{\mathrm{secp}}$ is prime) and synthesize global instances \textup{\texttt{p\_secp\_fact\_prime}} and \textup{\texttt{secpCurve\_secp\_isElliptic}}.
 \end{enumerate}
 \end{theorem}
 
@@ -502,11 +507,11 @@ $(7, 4, 37)$ & $23$ & $11806$ & $1283$ & \checkmark & $15956$ & $1283$ & \checkm
 \end{tabular}
 \end{table}
 
-\begin{proposition}[Complete $K_{3m+2, 9}$ Biclique and Local Support Sparsity; \texttt{QRR/BTN.lean}]\label{prop:btn_structure}
-In the primary network \texttt{mkQRRBTN m r B L}:
+\begin{proposition}[Complete $K_{3m+2, 9}$ Biclique and Local Support Sparsity; \textup{\texttt{QRR/BTN.lean}}]\label{prop:btn_structure}
+In the primary network \textup{\texttt{mkQRRBTN m r B L}}:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item (\texttt{mkQRRBTN\_card\_var}, \texttt{mkQRRBTN\_complete\_rns\_biclique}) $|V_{\mathrm{var}}| = 3m + 2$, and for every variable vertex $u \in V_{\mathrm{var}}$ and every RNS check node $v_{\mathrm{rns}}(j)$ ($j\in\{0,\dots,8\}$), there are at least $\min(r, 64)$ parallel Boolean edges connecting $u$ to $v_{\mathrm{rns}}(j)$ (so the reduced interaction graph contains a complete bipartite subgraph $K_{3m+2, 9}$).
-\item (\texttt{mkQRRBTN\_var\_support\_x}, \texttt{mkQRRBTN\_var\_support\_c}, \texttt{mkQRRBTN\_var\_support\_q}) When $B \le 24$, the exact number of locally valid wire assignments incident to each variable vertex equals $2^r$ at $u_x(i)$ (within $2^{r+9\min(r,64)}$ Boolean configurations), $p_{\mathrm{secp}}$ at $u_c(i)$ (within $2^{576}$), and $2 B p_{\mathrm{secp}}$ at $u_q(k)$ (within $2^{576}$).
+\item (\textup{\texttt{mkQRRBTN\_card\_var}}, \textup{\texttt{mkQRRBTN\_complete\_\allowbreak rns\_biclique}}) $|V_{\mathrm{var}}| = 3m + 2$, and for every variable vertex $u \in V_{\mathrm{var}}$ and every RNS check node $v_{\mathrm{rns}}(j)$ ($j\in\{0,\dots,8\}$), there are at least $\min(r, 64)$ parallel Boolean edges connecting $u$ to $v_{\mathrm{rns}}(j)$ (so the reduced interaction graph contains a complete bipartite subgraph $K_{3m+2, 9}$).
+\item (\textup{\texttt{mkQRRBTN\_var\_\allowbreak support\_x}}, \textup{\texttt{mkQRRBTN\_var\_\allowbreak support\_c}}, \textup{\texttt{mkQRRBTN\_var\_\allowbreak support\_q}}) When $B \le 24$, the exact number of locally valid wire assignments incident to each variable vertex equals $2^r$ at $u_x(i)$ (within $2^{r+9\min(r,64)}$ Boolean configurations), $p_{\mathrm{secp}}$ at $u_c(i)$ (within $2^{576}$), and $2 B p_{\mathrm{secp}}$ at $u_q(k)$ (within $2^{576}$).
 \end{enumerate}
 \end{proposition}
 
@@ -514,23 +519,23 @@ In the primary network \texttt{mkQRRBTN m r B L}:
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  vnode/.style={draw=blue!60!black, fill=blue!6, rounded corners=3pt, thick, align=center, minimum width=3.3cm, inner sep=5pt, font=\footnotesize},
-  cnode/.style={draw=teal!60!black, fill=teal!6, rounded corners=3pt, thick, align=center, minimum width=3.6cm, inner sep=5pt, font=\footnotesize},
-  bnode/.style={draw=orange!70!black, fill=orange!6, dashed, rounded corners=3pt, thick, align=center, minimum width=2.9cm, inner sep=4pt, font=\footnotesize},
+  vnode/.style={draw=blue!60!black, fill=blue!6, rounded corners=3pt, thick, align=center, minimum width=3.2cm, inner sep=5pt, font=\footnotesize},
+  cnode/.style={draw=teal!60!black, fill=teal!6, rounded corners=3pt, thick, align=center, minimum width=3.8cm, inner sep=5pt, font=\footnotesize},
+  bnode/.style={draw=orange!70!black, fill=orange!6, dashed, rounded corners=3pt, thick, align=center, minimum width=3.0cm, inner sep=4pt, font=\footnotesize},
   edge/.style={thick, draw=black!70},
   dedge/.style={thick, dashed, draw=orange!70!black}
 ]
   \node[vnode] (ux) {$u_x(i)$\; ($0\le i < m$)\\support $= 2^r$};
-  \node[vnode, below=9mm of ux] (uc) {$u_c(i)$\; ($0\le i < m$)\\support $= p_{\mathrm{secp}}$};
-  \node[vnode, below=9mm of uc] (uq) {$u_q(k)$\; ($0\le k < m+2$)\\support $= 2Bp_{\mathrm{secp}}$};
+  \node[vnode, below=12mm of ux] (uc) {$u_c(i)$\; ($0\le i < m$)\\support $= p_{\mathrm{secp}}$};
+  \node[vnode, below=12mm of uc] (uq) {$u_q(k)$\; ($0\le k < m+2$)\\support $= 2Bp_{\mathrm{secp}}$};
 
-  \node[cnode, right=30mm of ux, yshift=3mm] (vord) {$v_{\mathrm{ord}}$\\$0 < x_0 < \cdots < x_{m-1} < 2^r$};
-  \node[cnode, right=30mm of uc, yshift=-4mm] (vrns0) {$v_{\mathrm{rns}}(0)$\\$m_0 \mid L^{(m)}_k - (q'_k - Bp)p$};
-  \node[cnode, below=7mm of vrns0] (vrns8) {$v_{\mathrm{rns}}(8)$\\$m_8 \mid L^{(m)}_k - (q'_k - Bp)p$};
-  \node[font=\footnotesize] at ($(vrns0.south)!0.48!(vrns8.north)$) {$\vdots$};
+  \node[cnode, right=30mm of ux, yshift=4mm] (vord) {$v_{\mathrm{ord}}$\\$0 < x_0 < \cdots < x_{m-1} < 2^r$};
+  \node[cnode, right=30mm of uc, yshift=2mm] (vrns0) {$v_{\mathrm{rns}}(0)$\\$m_0 \mid L^{(m)}_k - (q'_k - Bp)p$};
+  \node[cnode, below=9mm of vrns0] (vrns8) {$v_{\mathrm{rns}}(8)$\\$m_8 \mid L^{(m)}_k - (q'_k - Bp)p$};
+  \node[font=\footnotesize] at ($(vrns0.south)!0.45!(vrns8.north)$) {$\vdots$};
 
-  \node[bnode, right=14mm of uc, xshift=42mm, yshift=11mm] (rc) {$\mathbf{1}[c_i < p_{\mathrm{secp}}]$\\($m$ nodes, deg $256$)};
-  \node[bnode, below=12mm of rc] (rq) {$\mathbf{1}[q'_k < 2Bp_{\mathrm{secp}}]$\\($m+2$ nodes, deg $262$)};
+  \node[bnode, right=18mm of vord, yshift=-11mm] (rc) {$\mathbf{1}[c_i < p_{\mathrm{secp}}]$\\($m$ nodes, deg $256$)};
+  \node[bnode, below=16mm of rc] (rq) {$\mathbf{1}[q'_k < 2Bp_{\mathrm{secp}}]$\\($m+2$ nodes, deg $262$)};
 
   \draw[edge] (ux.east) -- node[above, sloped, font=\scriptsize] {$r$ bits} (vord.west);
   \draw[edge] (ux.south east) -- node[above, sloped, font=\scriptsize, pos=0.58] {$\min(r,64)$ bits} (vrns0.north west);
@@ -540,8 +545,8 @@ In the primary network \texttt{mkQRRBTN m r B L}:
   \draw[edge] (uq.east) -- node[below, sloped, font=\scriptsize, pos=0.45] {$64$ bits} (vrns0.south west);
   \draw[edge] (uq.east) -- node[below, font=\scriptsize] {$64$ bits} (vrns8.west);
 
-  \draw[dedge] (uc.north east) to[out=22, in=158] node[above, font=\scriptsize, pos=0.52] {$256$ bits} (rc.west);
-  \draw[dedge] (uq.south east) to[out=-18, in=195] node[below, font=\scriptsize, pos=0.55] {$262$ bits} (rq.west);
+  \draw[dedge, rounded corners=6pt] (uc.north east) -- ++(10mm, 10mm) |- node[pos=0.72, above, font=\scriptsize] {$256$ bits} (rc.west);
+  \draw[dedge, rounded corners=8pt] (uq.south) -- ++(0,-9.5mm) -| node[pos=0.25, below, font=\scriptsize] {$262$ bits} (rq.south);
 
   \begin{scope}[on background layer]
     \node[draw=blue!30!black, dashed, fill=blue!2, rounded corners=4pt, fit=(ux)(uc)(uq), inner sep=6pt, label={[font=\scriptsize]above:$V_{\mathrm{var}}$ ($3m+2$ vertices)}] {};
@@ -570,18 +575,18 @@ For \texttt{mkQRRBTN}, combining Definition~\ref{def:btn} with four explicit bij
 (ii) \texttt{rnsWitnessEquivDvd} eliminates $q'$ uniquely via Theorem~\ref{thm:rns_correctness} and Lemma~\ref{lem:int_bounds}, yielding exact divisibility $p \mid L^{(m)}_k(x,c)$;
 (iii) Lemma~\ref{lem:coeff_equiv} equates $\forall k,\, p \mid L^{(m)}_k(x,c)$ with~\eqref{eq:H1}--\eqref{eq:H2} over $\F_p$ under \texttt{abOfC\_m}; and
 (iv) \texttt{relationsCardEquiv} transfers $(a,b)$ bijectively to $y \in \F_p^m$ satisfying $\sum_{i=0}^{m-1}(x_i, y_i) = R$ via Theorem~\ref{thm:qrr_bijection}. Taking cardinalities gives $Z(\cN_m) = |\cR_{m,r}(R)|$.
-Furthermore, whenever $B \le 24$, \texttt{bitExposedEquivFused} constructs an exact bijection between valid wire assignments of \texttt{mkQRRBitExposedBTN} and those of \texttt{mkQRRBTN} using CRT uniqueness on internal $256$-bit $c_i$ and $262$-bit $q'_k$ wires (\texttt{mkQRRBitExposedBTN\_Z\_eq\_mkQRRBTN\_Z}), yielding $Z(\cN_m^{\mathrm{bit}}) = Z(\cN_m) = |\cR_{m,r}(R)|$ unconditionally.
+Furthermore, whenever $B \le 24$, \texttt{bitExposedEquivFused} constructs an exact bijection between valid wire assignments of \texttt{mkQRRBitExposedBTN} and those of \texttt{mkQRRBTN} using CRT uniqueness on internal $256$-bit $c_i$ and $262$-bit $q'_k$ wires (\texttt{mkQRRBitExposedBTN\_Z\_eq\_\allowbreak mkQRRBTN\_Z}), yielding $Z(\cN_m^{\mathrm{bit}}) = Z(\cN_m) = |\cR_{m,r}(R)|$ unconditionally.
 \end{proof}
 
-\section{Concrete End-to-End Instantiation over $E/\F_{43}$}\label{sec:f43}
+\section{Concrete End-to-End Instantiation over \texorpdfstring{$E/\F_{43}$}{E/F\_43}}\label{sec:f43}
 
 To demonstrate non-vacuity of the complete algebraic, quadratic integer, and half-dimension reductions end-to-end inside Lean's kernel, \texttt{QRR/ConcreteExample.lean} formalizes an explicit witness on $E/\F_{43}: y^2 = x^3 + 7$, where $43 \equiv 3\pmod 4$, $43 \equiv 1\pmod 3$, and $43 \equiv 1\pmod 7$.
 
-\begin{proposition}[Verified $E/\F_{43}$ Witness; \texttt{QRR/ConcreteExample.lean}]\label{prop:f43_example}
+\begin{proposition}[Verified $E/\F_{43}$ Witness; \textup{\texttt{QRR/ConcreteExample.lean}}]\label{prop:f43_example}
 Let $p_0 = 43$, $x = (2, 7, 12)$, $y = (12, 7, 12) \in \F_{43}^3$, $R = (32, 40) \in E(\F_{43})$, and $c = (41, 29, 38)$ (representing $P(x) = x^2 + 29x + 41$ and $Q(x) = 38$). Then in Lean~4:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
 \item (\texttt{example43\_strictOrdered}, \texttt{example43\_onCurve}, \texttt{example43\_target\_onCurve}) $0 < 2 < 7 < 12 < 2^4$ and $(2,12), (7,7), (12,12), (32,40) \in E(\F_{43})$.
-\item (\texttt{example43\_L3\_values}, \texttt{example43\_L3\_dvd}) Evaluating~\eqref{eq:L3} over $\Z$ with $\texttt{TargetPowers.ofPoint 43 32 40}$ yields
+\item (\texttt{example43\_L3\_values}, \texttt{example43\_L3\_dvd}) Evaluating~\eqref{eq:L3} over $\Z$ with \textup{\texttt{TargetPowers.\allowbreak ofPoint 43 32 40}} yields
 \[
 \bigl(L^{(3)}_0, L^{(3)}_1, L^{(3)}_2, L^{(3)}_3, L^{(3)}_4\bigr) = \bigl(-12,\, -31,\, 3,\, 150,\, -321\bigr)\cdot 43,
 \]
@@ -599,53 +604,53 @@ The complete development spans nine modules in directory \texttt{QRR/}, built ag
 \centering
 \caption{Formalization traceability across all nine modules in \texttt{QRR/*.lean}.}
 \label{tab:lean_map}
-\small
-\begin{tabular}{@{}lll@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
 \toprule
 Paper Result & Lean Module & Verified Declaration(s) \\
 \midrule
-Curve setup & \texttt{QRR/Semaev2Term.lean} & \texttt{secpCurve}, \texttt{secpCurve\_delta}, \texttt{secpCurve\_isElliptic}, \\
- & & \texttt{secpCurve\_zmod\_isElliptic} \\
+Curve setup & \texttt{QRR/Semaev2Term.lean} & \texttt{secpCurve}, \texttt{secpCurve\_delta}, \texttt{secpCurve\_isElliptic}, \texttt{secpCurve\_zmod\_isElliptic} \\
+\addlinespace[2pt]
 Lemma~\ref{lem:S3_sym}, Thm~\ref{thm:semaev_collinear} & \texttt{QRR/Semaev2Term.lean} & \texttt{S3\_eq\_symmetric}, \texttt{S3\_eq\_zero\_iff\_collinear} \\
-Theorem~\ref{thm:qrr_bijection}(1)--(2) & \texttt{QRR/Soundness.lean} & \texttt{Q\_eval\_ne\_zero\_of\_H2}, \texttt{Q\_eval\_xR\_ne\_zero\_of\_H1\_H2}, \\
- & & \texttt{onCurve\_of\_H2} \\
-Theorem~\ref{thm:qrr_bijection}(3)--(4) & \texttt{QRR/Soundness.lean} & \texttt{sum\_eq\_target\_of\_H1\_H2}, \\
- & & \texttt{exists\_unique\_monic\_of\_sum\_eq\_target}, \texttt{qrr\_bijection} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:qrr_bijection}(1)--(2) & \texttt{QRR/Soundness.lean} & \texttt{Q\_eval\_ne\_zero\_of\_H2}, \texttt{Q\_eval\_xR\_ne\_zero\_\allowbreak of\_H1\_H2}, \texttt{onCurve\_of\_H2} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:qrr_bijection}(3)--(4) & \texttt{QRR/Soundness.lean} & \texttt{sum\_eq\_target\_of\_H1\_H2}, \texttt{exists\_unique\_monic\_of\_\allowbreak sum\_eq\_target}, \texttt{qrr\_bijection} \\
+\addlinespace[2pt]
 Equations~\eqref{eq:L3}--\eqref{eq:L7} & \texttt{QRR/PolyElim.lean} & \texttt{TargetPowers}, \texttt{abOfC\_3/5/7}, \texttt{L3}, \texttt{L5}, \texttt{L7} \\
+\addlinespace[2pt]
 Lemma~\ref{lem:coeff_equiv} & \texttt{QRR/PolyElim.lean} & \texttt{coeff\_equiv\_m3}, \texttt{coeff\_equiv\_m5}, \texttt{coeff\_equiv\_m7} \\
+\addlinespace[2pt]
 Secp prime congruences & \texttt{QRR/RNSLift.lean} & \texttt{p\_secp\_mod\_4}, \texttt{p\_secp\_mod\_3}, \texttt{p\_secp\_mod\_7} \\
+\addlinespace[2pt]
 Lemma~\ref{lem:int_bounds} & \texttt{QRR/RNSLift.lean} & \texttt{abs\_L3\_lt}, \texttt{abs\_L5\_tight\_lt}, \texttt{abs\_L5\_lt}, \texttt{abs\_L7\_lt} \\
-Theorem~\ref{thm:rns_correctness} & \texttt{QRR/RNSLift.lean} & \texttt{rns\_iff\_dvd\_p}, \texttt{rns\_quotient\_unique}, \\
- & & \texttt{rns\_iff\_existsUnique\_shifted}, \texttt{rns\_shifted\_unique} \\
-Proposition~\ref{prop:rns_basis} & \texttt{QRR/RNSLift.lean} & \texttt{secpRnsModuli\_range/coprime/prod\_gt\_48p2}, \\
- & & \texttt{any\_nine\_64bit\_prod\_gt} \\
-Theorem~\ref{thm:kernel_primality} & \texttt{QRR/SecpPrime.lean}, & \texttt{ChainTree}, \texttt{pocklington\_of\_tree\_certs}, \texttt{morrison\_of\_trees}, \\
- & \texttt{QRR/SecpPrimeCerts.lean} & \texttt{p\_secp\_prime}, \texttt{p\_secp\_fact\_prime}, \texttt{secpCurve\_secp\_isElliptic}, \\
- & & \texttt{secpRnsModuli\_prime} \\
-Theorem~\ref{thm:half_dim} & \texttt{QRR/HalfDim.lean} & \texttt{approxSqrt\_sq\_sub\_coeff\_ge}, \texttt{approxSqrt\_unique}, \\
- & & \texttt{existsUnique\_monic\_sq\_sub\_deg\_lt}, \texttt{qrr\_half\_dim\_bijection}, \\
- & & \texttt{m3\_a1}, \texttt{m3\_a0}, \texttt{qrr\_m3\_single\_scalar\_equiv} \\
-Theorem~\ref{thm:btn_metrics} & \texttt{QRR/BTN.lean} & \texttt{qrrBTN\_3/5/7\_edgeCount/maxDegree/degree\_interface}, \\
- & & \texttt{qrrBitExposed\_3/5/7\_metrics/maxDegree/degree\_interface} \\
-Proposition~\ref{prop:btn_structure} & \texttt{QRR/BTN.lean} & \texttt{mkQRRBTN\_card\_var}, \texttt{mkQRRBTN\_complete\_rns\_biclique}, \\
- & & \texttt{mkQRRBTN\_var\_support\_x}, \texttt{mkQRRBTN\_var\_support\_c}, \\
- & & \texttt{mkQRRBTN\_var\_support\_q} \\
-Corollary~\ref{cor:z_eq_card} & \texttt{QRR/BTN.lean} & \texttt{BipartiteBTN.Z\_eq\_card\_valid}, \texttt{mkQRRBitExposedBTN\_Z\_eq\_mkQRRBTN\_Z}, \\
- & & \texttt{qrrBitExposed\_3/5/7\_Z\_eq\_qrrBTN\_Z}, \texttt{qrrBTN\_3/5/7\_Z\_eq\_card\_relations}, \\
- & & \texttt{qrrBTN\_3/5/7\_Z\_pos\_iff\_exists\_decomposition}, \\
- & & \texttt{qrrBitExposed\_3/5/7\_Z\_eq\_card\_relations} \\
-Proposition~\ref{prop:f43_example} & \texttt{QRR/ConcreteExample.lean} & \texttt{example43\_prime}, \texttt{example43\_L3\_values}, \texttt{example43\_L3\_dvd}, \\
- & & \texttt{example43\_H1\_H2}, \texttt{example43\_sum\_eq\_R}, \texttt{example43\_half\_dim\_matches} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:rns_correctness} & \texttt{QRR/RNSLift.lean} & \texttt{rns\_iff\_dvd\_p}, \texttt{rns\_quotient\_unique}, \texttt{rns\_iff\_existsUnique\_shifted}, \texttt{rns\_shifted\_unique} \\
+\addlinespace[2pt]
+Proposition~\ref{prop:rns_basis} & \texttt{QRR/RNSLift.lean} & \texttt{secpRnsModuli\_range/\allowbreak coprime/\allowbreak prod\_gt\_48p2}, \texttt{any\_nine\_64bit\_prod\_gt} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:kernel_primality} & \begin{tabular}[t]{@{}l@{}}\texttt{QRR/SecpPrime.lean},\\\texttt{QRR/SecpPrimeCerts.lean}\end{tabular} & \texttt{ChainTree}, \texttt{pocklington\_of\_tree\_certs}, \texttt{morrison\_of\_trees}, \texttt{p\_secp\_prime}, \texttt{p\_secp\_fact\_prime}, \texttt{secpCurve\_secp\_\allowbreak isElliptic}, \texttt{secpRnsModuli\_prime} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:half_dim} & \texttt{QRR/HalfDim.lean} & \texttt{approxSqrt\_sq\_sub\_\allowbreak coeff\_ge}, \texttt{approxSqrt\_unique}, \texttt{existsUnique\_monic\_sq\_sub\_\allowbreak deg\_lt}, \texttt{qrr\_half\_dim\_bijection}, \texttt{m3\_a1}, \texttt{m3\_a0}, \texttt{qrr\_m3\_single\_scalar\_equiv} \\
+\addlinespace[2pt]
+Theorem~\ref{thm:btn_metrics} & \texttt{QRR/BTN.lean} & \texttt{qrrBTN\_3/5/7\_edgeCount/\allowbreak maxDegree/\allowbreak degree\_interface}, \texttt{qrrBitExposed\_3/5/7\_metrics/\allowbreak maxDegree/\allowbreak degree\_interface} \\
+\addlinespace[2pt]
+Proposition~\ref{prop:btn_structure} & \texttt{QRR/BTN.lean} & \texttt{mkQRRBTN\_card\_var}, \texttt{mkQRRBTN\_complete\_\allowbreak rns\_biclique}, \texttt{mkQRRBTN\_var\_\allowbreak support\_x}, \texttt{mkQRRBTN\_var\_\allowbreak support\_c}, \texttt{mkQRRBTN\_var\_\allowbreak support\_q} \\
+\addlinespace[2pt]
+Corollary~\ref{cor:z_eq_card} & \texttt{QRR/BTN.lean} & \texttt{BipartiteBTN.Z\_eq\_card\_valid}, \texttt{mkQRRBitExposedBTN\_Z\_eq\_\allowbreak mkQRRBTN\_Z}, \texttt{qrrBitExposed\_3/5/7\_Z\_eq\_\allowbreak qrrBTN\_Z}, \texttt{qrrBTN\_3/5/7\_Z\_eq\_\allowbreak card\_relations}, \texttt{qrrBTN\_3/5/7\_Z\_pos\_iff\_\allowbreak exists\_decomposition}, \texttt{qrrBitExposed\_3/5/7\_Z\_eq\_\allowbreak card\_relations} \\
+\addlinespace[2pt]
+Proposition~\ref{prop:f43_example} & \texttt{QRR/ConcreteExample.lean} & \texttt{example43\_prime}, \texttt{example43\_L3\_values}, \texttt{example43\_L3\_dvd}, \texttt{example43\_H1\_H2}, \texttt{example43\_sum\_eq\_R}, \texttt{example43\_half\_dim\_\allowbreak matches} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 \paragraph{\textbf{Build and Axiom Audit Results.}}
-Running \texttt{lake build QRR} succeeded with exit code~$0$ across $2032$ jobs, with zero errors and zero warnings. Running \texttt{lake env lean scripts/audit\_qrr\_axioms.lean} across all $81$ exported headline declarations reported strictly subsets of Lean's three standard kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, with zero occurrences of \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}, or custom axioms. Searching all source files in \texttt{QRR.lean} and \texttt{QRR/*.lean} confirms zero \texttt{sorry}, zero \texttt{admit} tactic calls, zero \texttt{native\_decide} proof calls, and zero \texttt{axiom} declarations.
+Running \texttt{lake build QRR} succeeded with exit code~$0$ across $2032$ jobs, with zero errors and zero warnings. Running \texttt{lake env lean scripts/\allowbreak audit\_qrr\_axioms.lean} across all $81$ exported headline declarations reported strictly subsets of Lean's three standard kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, with zero occurrences of \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}, or custom axioms. Searching all source files in \texttt{QRR.lean} and \texttt{QRR/*.lean} confirms zero \texttt{sorry}, zero \texttt{admit} tactic calls, zero \texttt{native\_decide} proof calls, and zero \texttt{axiom} declarations.
 
 \subsection{Artifact Structure and Reproducibility}\label{subsec:repro}
 
-The standalone Lean~4 formalization and paper sources are archived at \url{https://github.com/Danonika/qrr-rns-secp256k1}, pinned to \texttt{leanprover/lean4:v4.34.1} (\texttt{lean-toolchain}) and Mathlib revision \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612} (\texttt{lakefile.lean}, \texttt{lake-manifest.json}). Table~\ref{tab:artifact_metrics} summarizes the exact line counts and declaration inventory across the development ($6{,}849$ lines, $269$ theorems/lemmas, $191$ definitions/structures/instances). Independent verification reproduces in three commands:
+The standalone Lean~4 formalization and paper sources are archived at \url{https://github.com/Danonika/qrr-rns-secp256k1}, pinned to \texttt{leanprover/\allowbreak lean4:v4.34.1} (\texttt{lean-toolchain}) and Mathlib revision \texttt{d13f23b723b8a846827a\allowbreak 245b89c10fc7d3f11612} (\texttt{lakefile.lean}, \texttt{lake-manifest.json}). Table~\ref{tab:artifact_metrics} summarizes the exact line counts and declaration inventory across the development ($6{,}849$ lines, $269$ theorems/lemmas, $191$ definitions/structures/instances). Independent verification reproduces in three commands:
 \begin{verbatim}
 lake exe cache get
 lake build
