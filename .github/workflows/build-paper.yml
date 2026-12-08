@@ -1,0 +1,44 @@
+name: Build Paper PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'paper/**'
+      - '.github/workflows/build-paper.yml'
+  pull_request:
+    paths:
+      - 'paper/**'
+      - '.github/workflows/build-paper.yml'
+  workflow_dispatch:
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX paper
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: qrr_rns_secp256k1.tex
+          working_directory: paper
+          args: -pdf -bibtex -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Verify compiled PDF and inspect warnings
+        run: |
+          test -s paper/qrr_rns_secp256k1.pdf
+          ls -lh paper/qrr_rns_secp256k1.pdf
+          wc -c paper/qrr_rns_secp256k1.pdf
+          if command -v pdfinfo >/dev/null 2>&1; then pdfinfo paper/qrr_rns_secp256k1.pdf; fi
+          echo "--- LaTeX / BibTeX warnings summary ---"
+          grep -nE "(Warning|Overfull|Underfull|Undefined|Multiply)" paper/qrr_rns_secp256k1.log || true
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qrr-rns-secp256k1-pdf
+          path: paper/qrr_rns_secp256k1.pdf
+          if-no-files-found: error

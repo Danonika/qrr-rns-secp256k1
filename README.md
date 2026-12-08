@@ -14,6 +14,7 @@ lake env lean scripts/audit_qrr_axioms.lean
 
 - **Build:** Verified on `leanprover/lean4:v4.34.1` with `0` errors and `0` warnings.
 - **Axiom audit ([scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean)):** All `81` audited headline declarations depend strictly on subsets of `{propext, Classical.choice, Quot.sound}` (`0 sorryAx`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`, `0` custom axioms).
+- **Preprint PDF CI ([.github/workflows/build-paper.yml](.github/workflows/build-paper.yml)):** Automatically compiles `paper/qrr_rns_secp256k1.tex` (`amsart`, TikZ figures, Semaev-vs-QRR comparison & Lean 4 artifact tables) and uploads `qrr-rns-secp256k1-pdf`.
 
 ## Repository Structure
 
@@ -32,6 +33,7 @@ lake env lean scripts/audit_qrr_axioms.lean
 | [scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean) | `#print axioms` audit across all 81 headline declarations |
 | [QRR_RNS_PAPER.md](QRR_RNS_PAPER.md) | Markdown companion paper |
 | [paper/qrr_rns_secp256k1.tex](paper/qrr_rns_secp256k1.tex) | IACR ePrint / arXiv `amsart` preprint source (+ [paper/references.bib](paper/references.bib)) |
+| [.github/workflows/build-paper.yml](.github/workflows/build-paper.yml) | Automated GitHub Actions LaTeX PDF build & artifact workflow |
 
 ## Scope, Limitations, and Non-Claims
 
