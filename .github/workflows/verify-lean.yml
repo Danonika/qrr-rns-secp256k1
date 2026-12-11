@@ -1,0 +1,29 @@
+name: Verify Lean proofs
+on:
+  push:
+    branches: [main, ci/lean-proof-audit]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+          axiom-audit: 'true'
+          axiom-audit-root: QRR
+          axiom-audit-allow: propext,Classical.choice,Quot.sound
+      - name: Report the published headline declarations
+        run: lake env lean scripts/audit_qrr_axioms.lean
