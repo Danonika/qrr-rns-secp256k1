@@ -14,6 +14,7 @@ lake env lean scripts/audit_qrr_axioms.lean
 
 - **Build:** Verified on `leanprover/lean4:v4.34.1` with `0` errors and `0` warnings.
 - **Axiom audit ([scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean)):** All `81` audited headline declarations depend strictly on subsets of `{propext, Classical.choice, Quot.sound}` (`0 sorryAx`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`, `0` custom axioms).
+- **Lean proof CI ([.github/workflows/verify-lean.yml](.github/workflows/verify-lean.yml)):** Builds the pinned Lean project and enforces the three-axiom allowlist on the `QRR` import root. The separate headline-declaration report is printed for inspection. [First successful run](https://github.com/Danonika/qrr-rns-secp256k1/actions/runs/48685021657).
 - **Preprint PDF CI ([.github/workflows/build-paper.yml](.github/workflows/build-paper.yml)):** Automatically compiles `paper/qrr_rns_secp256k1.tex` (`amsart`, TikZ figures, Semaev-vs-QRR comparison & Lean 4 artifact tables) and uploads `qrr-rns-secp256k1-pdf`.
 
 ## Repository Structure
@@ -37,4 +38,4 @@ lake env lean scripts/audit_qrr_axioms.lean
 
 ## Scope, Limitations, and Non-Claims
 
-This formalization establishes exact algebraic, decision, and $\#\mathsf{P}$-preserving counting reductions. No sub-exponential or polynomial-time classical tensor-network contraction algorithm, bounded treewidth (each RNS check node forms a complete $K_{3m+2, 9}$ biclique with all variable nodes), or cryptographic break of `secp256k1` is claimed.
+This formalization establishes exact algebraic, decision, and $\#\mathsf{P}$-preserving counting reductions. No sub-exponential or polynomial-time classical tensor-network contraction algorithm, asymptotic contraction lower bound, or cryptographic break of `secp256k1` is claimed. The exhibited $K_{3m+2,9}$ has one side fixed at nine; its presence alone does not prove growing treewidth.
