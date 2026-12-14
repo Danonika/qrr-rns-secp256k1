@@ -10,3 +10,5 @@ import QRR.ConcreteExample
 import QRR.GLV
 import QRR.DegreeSep
 import QRR.BTNPareto
+import QRR.EisensteinGLV
+import QRR.GateBTN

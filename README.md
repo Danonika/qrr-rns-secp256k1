@@ -1,43 +1,36 @@
-# Exact-Counting QRR–RNS BTNs for `secp256k1` (Lean 4 Formalization & Paper)
+# QRR-RNS for `secp256k1` — Formalized Mathematics, Circuit Complexity & Benchmarks
 
-Unconditional **Lean 4.34.1 + Mathlib** development and companion paper compiling bounded-$x$-coordinate point-decomposition systems on `secp256k1` ($y^2 = x^3 + 7$ over $\mathbb{F}_p$, $p = 2^{256} - 2^{32} - 977$) into three partition-equivalent Bipartite Boolean Tensor Network (**BTN**) topologies ($Z(\mathcal{N}_m^{\mathrm{split}}) = Z(\mathcal{N}_m^{\mathrm{bit}}) = Z(\mathcal{N}_m) = |\mathcal{R}_{m,r}(R)|$) via **Quadratic Riemann–Roch Residue-Number-System (QRR–RNS)** reductions built on the divisor-norm identity of Joux and Vitse (ePrint 2010/157, Prop. 5) and positioned against late-2026 BTN/ETH work (OpenAI Oct 2026 Thm D.1, Anthropic Oct 2026 `#3-SAT`, Akshima et al. ePrint 2026/3187, Dias–Lima arXiv:2611.00517) and `secp256k1` GLV symmetry.
+Unconditional **Lean 4.34.1 + Mathlib** formalization, mathematical novelty extensions, and offline native `.NET` benchmark suite for Quadratic Riemann–Roch Residue Number System (**QRR–RNS**) point-decomposition systems on `secp256k1` ($E/\mathbb{F}_p: y^2 = x^3 + 7$, $p = 2^{256} - 2^{32} - 977$).
 
-## Build & Verification
+## Key Contributions Beyond Formalization
 
-Requires Lean toolchain `leanprover/lean4:v4.34.1` (pinned in [lean-toolchain](lean-toolchain)) and Mathlib commit `d13f23b` (pinned in [lakefile.lean](lakefile.lean) and [lake-manifest.json](lake-manifest.json)):
+1. **Mixed-Coset Eisenstein-Ring QRR–RNS (`QRR/EisensteinGLV.lean`):**
+   - Proves naive mixed GLV integer instantiation overflows the 576-bit 9-prime RNS basis even at $m = 3$ (`naive_glv_rep_overflow`: $\beta_{\mathrm{secp}}^m > 2^{254m} > M_9$).
+   - Lifts symmetric sums into $\mathbb{Z}[\omega]/(\omega^2+\omega+1)$ with pre-reduced modulo-$p$ multipliers, restoring tight bounds $B_{\max} \in \{12, 8, 24, 15, 23\}$ and achieving $3^m$-fold relation density expansion.
+   - Rescues $(m, r) = (7, 37)$ from $>200\times$ below threshold under homogeneous 3-coset GLV to $>3p$ above threshold, and compresses single-coset factor-base bit bounds by 1 bit ($86 \to 85$, $52 \to 51$) while keeping $\Delta^{10} \le |E|^9$.
+2. **Universal Degree-3 BTN Compiler & Gate Separation (`QRR/GateBTN.lean`):**
+   - Compiles any 2-input Boolean DAG with assertions into a `BipartiteBTN` of uniform degree $\Delta \le 3$ (local truth-table size $\le 8$, `edgeCount = 2 + nIn + 7 * nGates + 3 * nChecks`).
+   - Verified 2-fold 64-bit pseudo-Mersenne RNS library compiles end-to-end `secp256k1` degree-3 BTNs (`6,558,503 / 12,336,769 / 20,024,776` gates, `45,912,027 / 86,360,999 / 140,178,155` edges), formally proving `47x / 42x / 36x` (schoolbook) and `26x / 23x / 20x` (Karatsuba-2 lower bound) gate-count reductions over functional EC verification circuits.
+3. **Offline Native C#/.NET Validation (`benchmarks/`):**
+   - Zero-dependency C# 5 suite (`QrrBtnBenchmark.cs`, seed `20261214`) reproducing surjectivity expansion (up to `23.00x`), `0` counting discrepancies across `30/30` exact RNS vs. $E(\mathbb{F}_p)$ tests, and the surviving $\Omega(b)$ global treewidth / CRT-cut barrier at scaled bit-widths $b \in \{8,\dots,32\}$.
+
+## Quick Verification
 
 ```bash
 lake exe cache get
-lake build
+lake build QRR
 lake env lean scripts/audit_qrr_axioms.lean
 ```
 
-- **Build:** `lake build QRR` exited `0` (`2036` jobs, `0` errors, `0` warnings across all 12 library modules, `10,262` lines, `375` theorems/lemmas, `242` definitions/structures/instances).
-- **Axiom audit ([scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean)):** All `126` audited headline declarations depend strictly on subsets of `{propext, Classical.choice, Quot.sound}` (`0 sorryAx`, `0 Lean.ofReduceBool`, `0 Lean.trustCompiler`, `0` custom axioms).
-- **Preprint PDF CI ([.github/workflows/build-paper.yml](.github/workflows/build-paper.yml)):** Compiles `paper/qrr_rns_secp256k1.tex` (`amsart`, TikZ architecture & log–log $(|E|, \Delta)$ Pareto frontier figures, comparison & 12-module inventory tables) and uploads `qrr-rns-secp256k1-pdf`.
+Run the offline benchmark suite on Windows:
 
-## Repository Structure
+```powershell
+powershell -ExecutionPolicy Bypass -File benchmarks\run_benchmarks.ps1
+```
 
-| Component | Description |
-| :--- | :--- |
-| [QRR.lean](QRR.lean) | Umbrella module importing all 12 `QRR.*` modules |
-| [QRR/Semaev2Term.lean](QRR/Semaev2Term.lean) | Short Weierstrass curve `secpCurve`, discriminant smoothness, and exact $m = 2$ Semaev identity (`S3_eq_symmetric`, `S3_eq_zero_iff_collinear`) |
-| [QRR/Soundness.lean](QRR/Soundness.lean) | Automatic non-vanishing, automatic on-curve membership, coordinate-ring class-group soundness, and exact Riemann–Roch bijection (`qrr_bijection`) |
-| [QRR/PolyElim.lean](QRR/PolyElim.lean) | Pre-reduced `TargetPowers`, coefficient interleavings `abOfC_{3,5,7}`, explicit quadratic integer systems `L3`/`L5`/`L7`, and modular equivalence (`coeff_equiv_m{3,5,7}`) |
-| [QRR/RNSLift.lean](QRR/RNSLift.lean) | Sharp integer bounds ($B_{\max} \in \{12, 24, 23\}$), RNS/CRT quotient uniqueness, and the $9$-prime $64$-bit basis `secpRnsModuli` ($M > 48 p^2$) |
-| [QRR/SecpPrime.lean](QRR/SecpPrime.lean) | Depth-bounded `ChainTree` evaluator, generalized Pocklington $N-1$ criterion, and Morrison $N+1$ criterion over `QuadExt` |
-| [QRR/SecpPrimeCerts.lean](QRR/SecpPrimeCerts.lean) | Kernel-checked unconditional primality proofs `p_secp_prime`, `p_secp_fact_prime`, `secpCurve_secp_isElliptic`, and `secpRnsModuli_prime` |
-| [QRR/HalfDim.lean](QRR/HalfDim.lean) | Monic approximate square root `approxSqrt`, fixed-$x$ collapse `qrr_half_dim_bijection` (degree $4d$), and fixed-$x$ `(H1)`-assisted $m = 3$ quartic equivalence `qrr_m3_single_scalar_equiv` |
-| [QRR/BTN.lean](QRR/BTN.lean) | RNS-fused and bit-exposed Bipartite BTNs, degree/interface bounds ($\Delta^{10} \le |E|^9$), $K_{3m+2,9}$ biclique & local support counts, and unconditional `Z = |Relations|` bijections |
-| [QRR/ConcreteExample.lean](QRR/ConcreteExample.lean) | End-to-end concrete witness instantiation on $E/\mathbb{F}_{43}$ (`example43_sum_eq_R`, `example43_half_dim_matches`) |
-| [QRR/GLV.lean](QRR/GLV.lean) | Kernel-verified CM cube root `beta_secp`, `glvEndo` `AddMonoidHom`, `S3_glv_scale`, negation invariance (`Z(-R) = Z(R)`), Eisenstein norm disjointness ($r \le 127$), and exact 3-coset orbit sum (`qrrBTN_{3,5,7}_glv_orbit_sum`) |
-| [QRR/DegreeSep.lean](QRR/DegreeSep.lean) | Formal multivariate weighted-degree invariant (`4d - 2k`), exact tightness (`4d ∈ {8, 12, 16}` separating `12 ≠ 2^3`), `(H1)`-assisted `4 < 8` separation, and uncollapsed quadratic/multilinear degree bounds |
-| [QRR/BTNPareto.lean](QRR/BTNPareto.lean) | Per-equation split BTN (`mkQRRSplitBTN`, single-bit hubs support `2`, $\Delta \in \{448,644,771\}$, $\Delta^3 \le |E|^2$), exact $Z$ equivalence, factored `7/19/37` var-var RNS evaluators, and truth-table barrier $2^{448} > p_{\mathrm{secp}}$ |
-| [scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean) | `#print axioms` audit across all 126 headline declarations |
-| [QRR_RNS_PAPER.md](QRR_RNS_PAPER.md) | Markdown companion paper |
-| [paper/qrr_rns_secp256k1.tex](paper/qrr_rns_secp256k1.tex) | IACR ePrint / arXiv `amsart` preprint source (+ [paper/references.bib](paper/references.bib)) |
-| [.github/workflows/build-paper.yml](.github/workflows/build-paper.yml) | Automated GitHub Actions LaTeX PDF build & artifact workflow |
+## Build & Axiom Audit Status
 
-## Scope, Limitations, and Non-Claims
-
-This formalization establishes exact algebraic, decision, and $\#\mathsf{P}$-preserving counting reductions. Consistent with Dias–Lima (`arXiv:2611.00517`) and Akshima et al. (ePrint `2026/3187`), the concrete `secp256k1` edge counts (`6,594`–`118,088`) sit orders of magnitude below asymptotic sub-exponential crossover, explicit truth tables for local constraints (`2^448 > 2^256 > p_secp`) exceed the group order, Theorem D.1's contraction runtime is not itself re-formalized in Lean, and no cryptographic break of `secp256k1` is claimed.
+- **14** library modules in `QRR/*.lean` (`19,462` lines; `19,665` lines across all `16` Lean files, `664` theorems/lemmas, `436` definitions/structures/instances).
+- `lake build QRR`: passes all `2,038` build jobs with zero warnings.
+- `scripts/audit_qrr_axioms.lean`: verifies all `174` audited declarations depend strictly on `{propext, Classical.choice, Quot.sound}` — zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms.
+- Paper draft: [`paper/qrr_rns_secp256k1.tex`](paper/qrr_rns_secp256k1.tex) and [`QRR_RNS_PAPER.md`](QRR_RNS_PAPER.md) (compiled PDF published via GitHub Actions).

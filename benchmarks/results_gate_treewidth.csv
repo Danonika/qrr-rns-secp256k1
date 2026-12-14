@@ -1,0 +1,10 @@
+kind,m,b_bits,r_bits,rns_moduli,word_bits,witness_bits,rns_muls_per_mod,rns_gates_per_mod,total_dag_gates,total_checks,deg3_edges,max_degree,max_table_size,func_ec_schoolbook_gates,schoolbook_speedup,func_ec_karatsuba2_lb_gates,karatsuba2_speedup,rel_ec_schoolbook_gates,rel_ec_speedup,primal_vertices,primal_edges,tw_minfill,tw_mmd_lb,crt_cut_bits,tw_minfill_over_b,tw_mmd_over_b
+secp256k1_lean_verified,3,256,86,9,64,2336,17,542508,6558503,56,45912027,3,8,311033856,47.42,174956544,26.68,13762560,2.10,0,0,0,0,0,0.000,0.000
+secp256k1_lean_verified,5,256,52,9,64,3374,35,1120334,12336769,80,86360999,3,8,521011200,42.23,293068800,23.76,25559040,2.07,0,0,0,0,0,0.000,0.000
+secp256k1_lean_verified,7,256,37,9,64,4409,59,1893050,20024776,104,140178155,3,8,730988544,36.50,411181056,20.53,37355520,1.87,0,0,0,0,0,0.000,0.000
+scaled_treewidth,3,8,3,3,8,98,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,98,257,21,12,28,2.625,1.500
+scaled_treewidth,3,12,4,4,8,133,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,133,360,22,13,41,1.833,1.083
+scaled_treewidth,3,16,6,4,12,171,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,171,550,36,18,50,2.250,1.125
+scaled_treewidth,3,20,7,4,12,206,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,206,669,41,19,64,2.050,0.950
+scaled_treewidth,3,24,8,5,12,241,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,241,788,39,20,78,1.625,0.833
+scaled_treewidth,3,32,11,5,16,314,0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,314,1113,50,25,105,1.563,0.781
