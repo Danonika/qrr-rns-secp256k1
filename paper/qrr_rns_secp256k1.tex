@@ -16,7 +16,7 @@
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,breaklinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Quadratic Riemann-Roch Residue-Number-System Reductions for Point-Decomposition Systems on secp256k1},
+  pdftitle={Unconditional Exact-Counting Bipartite Boolean Tensor Networks for secp256k1 Point Decompositions via Quadratic Riemann-Roch RNS Reductions},
   pdfauthor={Daniyar Kuttymbek, Adilkhan Kuttymbek, Dayana Kuttymbek, Amina Kolpenova, and Mukhammadali Kottumbekov}
 }
 
@@ -41,7 +41,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \newcommand{\degv}{\deg}
 
-\title[Quadratic Riemann--Roch RNS Reductions for \texttt{secp256k1}]{Quadratic Riemann--Roch Residue-Number-System Reductions\\for Point-Decomposition Systems on \texttt{secp256k1}:\\Exact Algebraic Theory, Half-Dimension Collapse,\\and Unconditional Lean~4 Formalization}
+\title[Exact-Counting QRR--RNS BTNs for \texttt{secp256k1}]{Unconditional Exact-Counting Bipartite Boolean Tensor Networks\\for Point-Decomposition Systems on \texttt{secp256k1}:\\Quadratic Riemann--Roch RNS Theory, Fixed-Abscissa Eliminations,\\and Kernel-Verified Lean~4 Formalization}
 
 % AUTHOR BLOCK (editable before camera-ready submission)
 \author[D. Kuttymbek]{Daniyar Kuttymbek}
@@ -71,11 +71,11 @@
 \begin{document}
 
 \begin{abstract}
-We present and unconditionally formally verify in Lean~4.34.1 + Mathlib the \emph{Quadratic Riemann--Roch Residue-Number-System} (\textsc{QRR--RNS}) reduction for bounded-$x$-coordinate point-decomposition systems on the \texttt{secp256k1} elliptic curve $E/\F_p: y^2 = x^3 + 7$ ($p = 2^{256} - 2^{32} - 977$). Rather than expanding Semaev's recursive resultant polynomials---whose degree grows exponentially in the number of summands $m$---we parameterize a degree-$(m+1)$ principal divisor via $g(x,y) = P(x) + Q(x)y \in \F_p[E]$ with monic $P$ of degree $d = (m+1)/2$ and $\deg Q \le d - 2$ ($m = 2d - 1 \ge 3$). This yields a polynomial system of total degree~$2$ in the $m$ coefficient unknowns $(a,b)\in \F_p^d\times\F_p^{d-1}$ that enforces both curve membership $y_i^2 = x_i^3 + 7$ (with $Q(x_i)\ne 0$ and zero Legendre/quadratic-residuosity checks) and the exact group-law relation $\sum_{i=0}^{m-1} (x_i, y_i) = R$, establishing an exact bijection between ordered factor-base point decompositions and solutions $(a,b)$ (Theorem~\ref{thm:qrr_bijection}). We further prove a \emph{half-dimension witness collapse} showing that whenever $2 \ne 0$ in the base field, $P(X)$ is uniquely determined from $Q(X)$ by an exact $d$-step monic polynomial approximate square root, reducing the algebraic witness dimension from $2d - 1$ to $d - 1$ (and for $m=3$ to a single scalar $b_0$; Theorem~\ref{thm:half_dim}), while illuminating an exact \emph{algebraic--RNS duality}: algebraic elimination halves witness dimension at the cost of degree growth ($\ge 4$), whereas uncollapsed QRR maintains total degree $\le 2$ so integer equations stay bounded for residue-number-system lifting.
+We present and unconditionally formally verify in Lean~4.34.1 + Mathlib an exact-counting compilation of bounded-$x$-coordinate elliptic-curve point-decomposition problems on \texttt{secp256k1} ($E/\F_p: y^2 = x^3 + 7$, $p = 2^{256} - 2^{32} - 977$) into \emph{Bipartite Boolean Tensor Networks} (\textsc{BTNs}) via a \emph{Quadratic Riemann--Roch Residue-Number-System} (\textsc{QRR--RNS}) pipeline. For $(m,r)\in\{(3,86),(5,52),(7,37)\}$ and every target point $R = (x_R, y_R) \in E(\F_p)$ with $x_R \notin (0, 2^r)$, our main theorem proves that the partition functions of both our RNS-fused networks ($|E|\in\{6594,9512,11806\}$, $\Delta\in\{704,1028,1283\}$) and bit-exposed networks ($|E_{\mathrm{bit}}|\in\{8672,12626,15956\}$, $\Delta_{\mathrm{bit}}\in\{838,1028,1283\}$) equal $|\cR_{m,r}(R)|$ unconditionally---counting every strictly ordered decomposition $\sum_{i=0}^{m-1}(x_i, y_i) = R$ ($0 < x_0 < \cdots < x_{m-1} < 2^r$) exactly once---while verifying $\Delta^{10}\le |E|^9$, a complete $K_{3m+2,9}$ RNS biclique, and exact variable support cardinalities $\{2^r, p, 2Bp\}$ (Theorem~\ref{thm:btn_metrics}, Proposition~\ref{prop:btn_structure}, Corollary~\ref{cor:z_eq_card}).
 
-Specializing to $(m,r)\in\{(3,86),(5,52),(7,37)\}$, we derive explicit quadratic integer systems $L^{(m)}$, prove uniform and tight integer bounds $|L^{(m)}_k| < B_{\max} p^2$ with $B_{\max}\in\{12,24,23\}$, and lift modular congruence checking over $\F_p$ to unique bounded quotients across a concrete $9$-prime $64$-bit RNS basis satisfying $\prod_{j=0}^{8} m_j > 48 p^2$ (Theorem~\ref{thm:rns_correctness}). Using balanced $4$-bit trace trees (\texttt{ChainTree}), we prove \emph{unconditional kernel-verified primality} of $p_{\mathrm{secp}}$ (via Morrison's $N+1$ Lucas/quadratic-extension criterion) and of all nine $64$-bit RNS primes (via generalized Pocklington $N-1$ certificates) inside Lean's kernel without \texttt{native\_decide} or external reflection axioms (Theorem~\ref{thm:kernel_primality}). Compiling into both RNS-fused ($|E|\in\{6594,9512,11806\}$, $\Delta\in\{704,1028,1283\}$) and bit-exposed ($|E_{\mathrm{bit}}|\in\{8672,12626,15956\}$, $\Delta_{\mathrm{bit}}\in\{838,1028,1283\}$) Bipartite Boolean Tensor Networks (\textsc{BTNs}) yields unconditional partition-function equalities $Z(\cN_m) = Z(\cN_m^{\mathrm{bit}}) = |\cR_{m,r}(R)|$ and bounded local degree-to-edge ratios $\Delta^{10}\le |E|^9$, alongside formal proofs of the $K_{3m+2,9}$ RNS biclique and exact local variable support cardinalities $\{2^r, p, 2Bp\}$ (Theorem~\ref{thm:btn_metrics}, Proposition~\ref{prop:btn_structure}, and Corollary~\ref{cor:z_eq_card}), instantiated concretely on $E/\F_{43}$ (Proposition~\ref{prop:f43_example}).
+Our algebraic foundation builds directly on the divisor norm parameterization of Joux and Vitse (Cryptology ePrint Archive 2010/157, Prop.~5), specialized to $y^2 = x^3 + 7$ and extended to a target point $-R$: $g(x,y) = P(x) + Q(x)y \in \F_p[E]$ with monic $P$ of degree $d=(m+1)/2$, $\deg Q \le d-2$ ($m=2d-1\ge 3$), target check $P(x_R) - Q(x_R)y_R = 0$, and norm $P(x)^2 - Q(x)^2(x^3+7) = (x-x_R)\prod_{i=0}^{m-1}(x-x_i)$. Our Lean~4 contribution carries this representation end-to-end through Mathlib's coordinate-ring class group: we prove automatic non-vanishing ($Q(x_i)\ne 0$, $Q(x_R)\ne 0$), rational sign recovery $y_i = -P(x_i)/Q(x_i)$ with zero Legendre/QR checks, and exact bijection onto ordered decompositions (Theorem~\ref{thm:qrr_bijection}); specialize to integer equations $L^{(m)}_k(x,c)$ that are quadratic in the $m$ auxiliary coefficients $c$ and multilinear (total degree $\le m$) in $x$ with sharp bounds $|L^{(m)}_k| < B_{\max} p^2$ ($B_{\max}\in\{12,24,23\}$); lift congruences over $\F_p$ to unique bounded shifted quotients across a $9$-prime $64$-bit RNS basis ($M > 48 p^2$, Theorem~\ref{thm:rns_correctness}); and prove \emph{unconditional kernel-verified primality} of $p_{\mathrm{secp}}$ (Morrison $N+1$) and all nine RNS primes (Pocklington $N-1$) via balanced $4$-bit trace trees (\texttt{ChainTree}) without \texttt{native\_decide} (Theorem~\ref{thm:kernel_primality}).
 
-The entire development spans nine Lean~4 modules built with zero errors and zero warnings, and all $81$ audited declarations depend strictly on subsets of \texttt{\{propext, Classical.choice, Quot.sound\}} with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{Lean.ofReduceBool}. We conclude with a candid \emph{Scope, Limitations, and Non-Claims} section underscoring that no sub-exponential tensor-network contraction algorithm or cryptographic break of \texttt{secp256k1} is claimed.
+For \emph{fixed} pairwise distinct abscissae $x_0,\dots,x_{m-1}\in F\setminus\{x_R\}$ (when $2 \ne 0$), we also formalize two distinct eliminations of $P$: a general $d$-step monic approximate square root reducing the $m$ auxiliary unknowns $(a,b)$ to $d-1$ unknowns $b \in F^{d-1}$ at maximum residual degree $4d$ in $b$ (degree~$8$ already for $d=2$), and a dedicated \textup{(H1)}-assisted $m=3$ collapse recovering $a_0(b_0)$ linearly so the three fixed-$x$ residual equations have degree at most~$4$ in $b_0$ (Theorem~\ref{thm:half_dim}). We instantiate the pipeline concretely on $E/\F_{43}$ (Proposition~\ref{prop:f43_example}), verify zero \texttt{sorry} across $81$ audited declarations strictly under \texttt{\{propext, Classical.choice, Quot.sound\}}, and emphasize that no sub-exponential tensor contraction or cryptographic break of \texttt{secp256k1} is claimed.
 \end{abstract}
 
 \maketitle
@@ -96,21 +96,21 @@ In elliptic-curve index calculus~\cite{semaev2004,gaudry2009,diem2011}, one seek
 \begin{equation}\label{eq:decomp_goal}
 P_0 + P_1 + \cdots + P_{m-1} = R \qquad \text{in } E(\F_p),
 \end{equation}
-where $P_i = (x_i, y_i) \in E(\F_p)$ satisfy $x_i \in (0, X)$ for a factor-base bound $X = 2^r$ chosen near the balance point $\binom{2^r}{m} \approx p$. Eliminating $y_0,\dots,y_{m-1}$ directly via Semaev's summation polynomials $S_{m+1}(x_0,\dots,x_{m-1},x_R)=0$~\cite{semaev2004} using iterated resultants produces dense multivariate polynomials of degree $2^{m-1}$ in each variable, obscuring on-curve sign choices and destroying low-degree structure.
+where $P_i = (x_i, y_i) \in E(\F_p)$ satisfy $x_i \in (0, X)$ for a factor-base bound $X = 2^r$ chosen near the balance point $\binom{2^r}{m} \approx p$. Our central verified result compiles the strictly ordered bounded-$x$ decomposition relation $\cR_{m,r}(R)$ on \texttt{secp256k1} into explicit RNS-fused and bit-exposed Bipartite Boolean Tensor Networks ($\cN_m$, $\cN_m^{\mathrm{bit}}$) whose partition functions satisfy $Z(\cN_m^{\mathrm{bit}}) = Z(\cN_m) = |\cR_{m,r}(R)|$ unconditionally in Lean~4.34.1~\cite{deMouraUllrich2021,mathlib2020} for $(m,r) \in \{(3,86), (5,52), (7,37)\}$ and every valid target $R$ with $x_R \notin (0, 2^r)$ (Corollary~\ref{cor:z_eq_card}).
 
-This paper develops and unconditionally formally verifies in Lean~4.34.1~\cite{deMouraUllrich2021,mathlib2020} the \textbf{Quadratic Riemann--Roch Residue-Number-System (QRR--RNS)} framework, making six machine-checked contributions:
+Rather than expanding Semaev's recursive resultant polynomials $S_{m+1}(x_0,\dots,x_{m-1},x_R) = 0$~\cite{semaev2004}---whose degree grows exponentially ($2^{m-1}$ per variable) while obscuring on-curve sign choices---we adopt the principal-divisor norm parameterization $g(x,y) = P(x) + Q(x)y$ introduced by Joux and Vitse~\cite[Prop.~5]{jouxVitse2013}, specialized here to $y^2 = x^3 + 7$ with target $-R$ adjoined. The genuine technical contribution formalized in Lean~4 is carrying this classical algebraic trick unconditionally end-to-end through coordinate-ring class-group soundness, rational $y_i$-recovery, sharp integer bounds $|L^{(m)}_k| < B_{\max} p^2$, unique unsigned shifted-quotient RNS lifting, kernel-verified primality, and exact-counting BTN equivalence, making six machine-checked contributions:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item \textbf{Base Case ($m=2$, Section~\ref{sec:semaev2term}):} For $m=2$, we establish the two-term symmetric Semaev identity $S_3(x_1,x_2,x_3) = e_2^2 - 4 e_1(e_3 + 7)$ over $\Z[x_1,x_2,x_3]$ and prove its exact collinearity equivalence over any field $F$ with $2\ne 0$.
-\item \textbf{Exact Quadratic Riemann--Roch Bijection \& Half-Dimension Collapse (Any Odd $m = 2d - 1 \ge 3$, Section~\ref{sec:qrr_bijection}):} Parameterizing a degree-$(m+1)$ principal divisor via $g(x,y) = P(x) + Q(x)y \in F[E]$ ($\deg P = d$ monic, $\deg Q \le d-2$), we prove that the quadratic system
+\item \textbf{Unconditional Exact-Counting Bipartite BTNs (Section~\ref{sec:btn}):} Compiling both RNS-fused (\texttt{mkQRRBTN}) and bit-exposed (\texttt{mkQRRBitExposedBTN}) networks yields unconditional partition-function equality $Z(\cN_m) = Z(\cN_m^{\mathrm{bit}}) = |\cR_{m,r}(R)|$ (counting every strictly ordered $r$-bit decomposition exactly once) and interface bounds $\Delta^{10}\le |E|^9$ (Theorem~\ref{thm:btn_metrics}, Corollary~\ref{cor:z_eq_card}), alongside formal proofs of the $K_{3m+2,9}$ biclique subgraph and local support cardinalities $\{2^r, p, 2Bp\}$ (Proposition~\ref{prop:btn_structure}).
+\item \textbf{Polynomial Elimination, Sharp Bounds, and Exact RNS Lifting ($m\in\{3,5,7\}$, Section~\ref{sec:poly_rns}):} Expanding (H1)--(H2) in $\Z$ for $(m, r) \in \{(3, 86), (5, 52), (7, 37)\}$ produces $m+2$ integer equations $L^{(m)}_k(x, c)$ of degree $\le 2$ in $c$ and multilinear (total degree $\le m$) in $x$, proved divisible by $p$ iff (H1)--(H2) hold mod~$p$ (Lemma~\ref{lem:coeff_equiv}), with sharp bounds $|L^{(m)}_k| < B_{\max} p^2$ for $B_{\max}\in\{12,24,23\}$ (Lemma~\ref{lem:int_bounds}) and exact equivalence over any coprime RNS basis with $M > 2 B_{\max} p^2$ (Theorem~\ref{thm:rns_correctness}), instantiated by nine $64$-bit moduli with $M > 48 p^2$ (Proposition~\ref{prop:rns_basis}).
+\item \textbf{Unconditional Kernel-Verified Primality (Section~\ref{subsec:primality}):} Using balanced depth-bounded $4$-bit trace trees (\texttt{ChainTree}), we prove unconditional primality of $p_{\mathrm{secp}}$ via Morrison's $N+1$ criterion and of all nine $64$-bit RNS moduli via generalized Pocklington $N-1$ certificates purely inside Lean's kernel (Theorem~\ref{thm:kernel_primality}), removing all primality and curve-ellipticity assumptions from our \texttt{secp256k1} counting reductions.
+\item \textbf{Class-Group Soundness and Exact Bijection (Any Odd $m = 2d - 1 \ge 3$, Section~\ref{sec:qrr_bijection}):} Taking the Joux--Vitse divisor $g(x,y) = P(x) + Q(x)y \in F[E]$ ($\deg P = d$ monic, $\deg Q \le d-2$), we prove that the system
 \[
 \text{(H1)}\; P(x_R) - Q(x_R)y_R = 0, \qquad
 \text{(H2)}\; P(x)^2 - Q(x)^2(x^3+7) = (x-x_R)\prod_{i=0}^{m-1} (x-x_i)
 \]
-automatically forces $Q(x_i)\ne 0$, $y_i := -P(x_i)/Q(x_i)$ on $E(F)$ with \emph{zero quadratic-residuosity checks}, and yields an exact bijection onto~\eqref{eq:decomp_goal} (Theorem~\ref{thm:qrr_bijection}). When $2\ne 0$ in $F$, we prove that $P$ is uniquely reconstructed from $Q$ via a $d$-step polynomial approximate square root, collapsing the algebraic witness dimension from $m = 2d - 1$ to $d - 1$ (Theorem~\ref{thm:half_dim}), and examine the resulting \emph{algebraic--RNS duality}.
-\item \textbf{Polynomial Elimination, Sharp Bounds, and Exact RNS Lifting ($m\in\{3,5,7\}$, Section~\ref{sec:poly_rns}):} Expanding (H1)--(H2) in $\Z$ for $(m, r) \in \{(3, 86), (5, 52), (7, 37)\}$ produces $m+2$ quadratic integer equations $L^{(m)}_k(x, c)$, proved divisible by $p$ iff (H1)--(H2) hold mod~$p$ (Lemma~\ref{lem:coeff_equiv}), with sharp bounds $|L^{(m)}_k| < B_{\max} p^2$ for $B_{\max}\in\{12,24,23\}$ (Lemma~\ref{lem:int_bounds}) and exact equivalence over any coprime RNS basis with $M > 2 B_{\max} p^2$ (Theorem~\ref{thm:rns_correctness}), instantiated by nine $64$-bit moduli with $M > 48 p^2$ (Proposition~\ref{prop:rns_basis}).
-\item \textbf{Unconditional Kernel-Verified Primality (Section~\ref{subsec:primality}):} Using balanced depth-bounded $4$-bit trace trees (\texttt{ChainTree}), we prove unconditional primality of $p_{\mathrm{secp}}$ via Morrison's $N+1$ criterion and of all nine $64$-bit RNS moduli via generalized Pocklington $N-1$ certificates purely inside Lean's kernel (Theorem~\ref{thm:kernel_primality}), removing all primality and curve-ellipticity assumptions from our \texttt{secp256k1} reductions.
-\item \textbf{Bipartite Boolean Tensor Networks, Bit-Exposed Equivalence, and Structural Sparsity (Section~\ref{sec:btn}):} Compiling both RNS-fused (\texttt{mkQRRBTN}) and bit-exposed (\texttt{mkQRRBitExposedBTN}) networks yields unconditional partition-function equality $Z(\cN_m) = Z(\cN_m^{\mathrm{bit}}) = |\cR_{m,r}(R)|$ and interface inequalities $\Delta^{10}\le |E|^9$ (Theorem~\ref{thm:btn_metrics}, Corollary~\ref{cor:z_eq_card}), alongside formal proofs of the $K_{3m+2,9}$ biclique subgraph and local support cardinalities $\{2^r, p, 2Bp\}$ (Proposition~\ref{prop:btn_structure}).
-\item \textbf{Concrete Non-Vacuous End-to-End Instantiation over $E/\F_{43}$ (Section~\ref{sec:f43}):} We exhibit and kernel-check a complete witness on $y^2 = x^3 + 7$ over $\F_{43}$ exercising both the integer RNS quadratic equations and the half-dimension collapse (Proposition~\ref{prop:f43_example}).
+is quadratic in $(a,b)$, automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q(x_i)$ on $E(F)$ with \emph{zero quadratic-residuosity checks}, and yields an exact bijection onto~\eqref{eq:decomp_goal} via Mathlib's coordinate-ring class group (Theorem~\ref{thm:qrr_bijection}).
+\item \textbf{Fixed-Abscissa Eliminations \& Base Case $m=2$ (Sections~\ref{sec:semaev2term} and~\ref{subsec:half_dim}):} When $2\ne 0$ in $F$ and the abscissae $x_0,\dots,x_{m-1}\in F\setminus\{x_R\}$ are fixed, we formalize both the general $d$-step approximate square root eliminating all $d$ coefficients of $P$ (leaving $d-1$ unknowns $b$ at residual degree $4d$, i.e., degree $8$ for $m=3$) and a dedicated \textup{(H1)}-assisted $m=3$ collapse to a single scalar $b_0$ at degree at most $4$ (Theorem~\ref{thm:half_dim}), alongside the exact two-term symmetric identity $S_3(x_1,x_2,x_3) = e_2^2 - 4 e_1(e_3 + 7)$ over $\Z[x_1,x_2,x_3]$ (Section~\ref{sec:semaev2term}).
+\item \textbf{Concrete Non-Vacuous End-to-End Instantiation over $E/\F_{43}$ (Section~\ref{sec:f43}):} We exhibit and kernel-check a complete witness on $y^2 = x^3 + 7$ over $\F_{43}$ exercising both the integer RNS quadratic equations and the fixed-$x$ $m=3$ collapse (Proposition~\ref{prop:f43_example}).
 \end{enumerate}
 
 \begin{figure}[ht]
@@ -120,14 +120,14 @@ automatically forces $Q(x_i)\ne 0$, $y_i := -P(x_i)/Q(x_i)$ on $E(F)$ with \emph
   box/.style={draw=#1!60!black, fill=#1!6, rounded corners=3pt, thick, align=center, inner sep=6pt, font=\footnotesize},
   arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
   biarr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, draw=blue!60!black},
-  node distance=8mm and 11mm
+  node distance=8mm and 10mm
 ]
   \node[box=blue] (rel) {$\cR_{m,r}(R)$\\Strict ordered $r$-bit\\decompositions $\sum P_i = R$};
-  \node[box=blue, right=of rel] (qrr) {\textbf{Uncollapsed QRR}\\(H1)--(H2) in $m=2d-1$ unknowns\\$\deg\le 2$, $0$ QR checks};
-  \node[box=teal, above right=4mm and 13mm of qrr] (half) {\textbf{Half-Dim Collapse}\\$\operatorname{approxSqrt}_d(H_b)$\\$d-1$ unknowns, $\deg \ge 4$};
-  \node[box=orange, below right=4mm and 13mm of qrr] (lint) {\textbf{Integer System $L^{(m)}_k$}\\$m+2$ deg-2 equations\\$|L^{(m)}_k| < B_{\max} p^2$};
-  \node[box=orange, right=11mm of lint] (rns) {\textbf{9-Prime 64-Bit RNS}\\$M = \prod_{j=0}^{8} m_j > 48 p^2$\\Unique $q'_k \in [0, 2Bp)$};
-  \node[box=purple, right=11mm of rns] (btn) {\textbf{Bipartite BTNs}\\$\texttt{qrrBTN\_m} \cong \texttt{mkQRRBitExposedBTN}$\\$Z = |\cR_{m,r}(R)|$, $\Delta^{10} \le |E|^9$};
+  \node[box=blue, right=of rel] (qrr) {\textbf{Uncollapsed QRR}\\(H1)--(H2) in $m$ aux.\ unknowns\\$\deg_{(a,b)}\le 2$, $\deg_x\le m$, $0$ QR};
+  \node[box=teal, above right=4mm and 12mm of qrr] (half) {\textbf{Fixed-$x$ Eliminations} (Thm~\ref{thm:half_dim})\\$\operatorname{approxSqrt}_d$: $d-1$ aux., $\deg_b \le 4d$\\ {\scriptsize (H1)-assisted $m{=}3$: $b_0$, $\deg_{b_0}\le 4$}};
+  \node[box=orange, below right=4mm and 12mm of qrr] (lint) {\textbf{Integer System $L^{(m)}_k$}\\$m+2$ eqs: $\deg_c\le 2$, $\deg_x\le m$\\$|L^{(m)}_k| < B_{\max} p^2$};
+  \node[box=orange, right=10mm of lint] (rns) {\textbf{9-Prime 64-Bit RNS}\\$M = \prod_{j=0}^{8} m_j > 48 p^2$\\Unique $q'_k \in [0, 2Bp)$};
+  \node[box=purple, right=10mm of rns] (btn) {\textbf{Exact-Counting BTNs}\\$\texttt{qrrBTN\_m} \cong \texttt{mkQRRBitExposedBTN}$\\$Z = |\cR_{m,r}(R)|$, $\Delta^{10} \le |E|^9$};
 
   \draw[biarr] (rel) -- node[above, font=\scriptsize] {Thm~\ref{thm:qrr_bijection}} (qrr);
   \draw[biarr] (qrr.east) -- ++(4mm,0) |- node[pos=0.72, above, font=\scriptsize] {Thm~\ref{thm:half_dim}} (half.west);
@@ -142,7 +142,7 @@ automatically forces $Q(x_i)\ne 0$, $y_i := -P(x_i)/Q(x_i)$ on $E(F)$ with \emph
   \draw[arr, dashed, draw=gray!65!black] (prim.north) -- ++(0,3.2mm) -| (btn.south);
 \end{tikzpicture}%
 }
-\caption{Overview of the QRR--RNS reduction pipeline and algebraic--RNS duality verified in Lean~4. Double-headed arrows indicate exact machine-checked bijections.}
+\caption{Overview of the unconditional exact-counting QRR--RNS compilation pipeline verified in Lean~4. Double-headed arrows indicate exact machine-checked bijections.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -200,9 +200,9 @@ Since $x_1 \ne x_2$, at least one $x_i \ne e_2/(2e_1)$; for that index $i$, sett
 In both cases, $\varepsilon_j \in \{1,-1\}$ may be chosen so that $\varepsilon_j y_j = \lambda x_j + \mu$. Because $x_1, x_2, x_3$ are roots of the monic polynomial $x^3 + 7 - (\lambda x + \mu)^2$, Vieta's formula gives $x_1 + x_2 + x_3 = \lambda^2$, hence $x_3 = \lambda^2 - x_1 - x_2$ and $(x_1, \varepsilon_1 y_1) + (x_2, \varepsilon_2 y_2) = (x_3, -\varepsilon_3 y_3)$. Adding $(x_3, \varepsilon_3 y_3)$ yields $O$.
 \end{proof}
 
-\section{Exact Quadratic Riemann--Roch Bijection and Half-Dimension Collapse}\label{sec:qrr_bijection}
+\section{Exact Quadratic Riemann--Roch Bijection and Fixed-Abscissa Eliminations}\label{sec:qrr_bijection}
 
-Let $F$ be a field over which $E: y^2 = x^3 + 7$ is elliptic, let $m = 2d - 1 \ge 3$ with $d \ge 2$, and fix $R = (x_R, y_R) \in E(F)$ together with pairwise distinct abscissae $x_0, \dots, x_{m-1} \in F$ such that $x_R \ne x_i$ for all $i$. For coefficient vectors $a = (a_0,\dots,a_{d-1}) \in F^d$ and $b = (b_0,\dots,b_{d-2}) \in F^{d-1}$ ($m$ field elements total), define
+Let $F$ be a field over which $E: y^2 = x^3 + 7$ is elliptic, let $m = 2d - 1 \ge 3$ with $d \ge 2$, and fix $R = (x_R, y_R) \in E(F)$ together with pairwise distinct abscissae $x_0, \dots, x_{m-1} \in F$ such that $x_R \ne x_i$ for all $i$. Following Joux and Vitse~\cite[Prop.~5]{jouxVitse2013}, for auxiliary coefficient vectors $a = (a_0,\dots,a_{d-1}) \in F^d$ and $b = (b_0,\dots,b_{d-2}) \in F^{d-1}$ ($m$ field elements total), define
 \begin{equation}\label{eq:PQ_def}
 P_a(x) := x^d + \sum_{k=0}^{d-1} a_k x^k \in F[x], \qquad Q_b(x) := \sum_{k=0}^{d-2} b_k x^k \in F[x],
 \end{equation}
@@ -210,9 +210,9 @@ and the polynomial norm
 \begin{equation}\label{eq:F_def}
 F_{P,Q}(x) := P(x)^2 - Q(x)^2(x^3 + 7) \in F[x].
 \end{equation}
-Observe that $\deg(P^2) = 2d = m + 1$ with leading term $x^{m+1}$, whereas $\deg(Q^2(x^3+7)) \le 2(d-2) + 3 = m < m + 1$. Thus $F_{P_a, Q_b}(x)$ is automatically monic of exact degree $m+1$, and every coefficient of $F_{P_a, Q_b}$ has total degree at most $2$ in $(a,b)$.
+Whereas Joux--Vitse~\cite[Prop.~5]{jouxVitse2013} match this norm against the elementary symmetric polynomials in the summands over extension fields for Gr{\"o}bner-basis elimination, we specialize to $y^2 = x^3 + 7$, adjoin the target point $-R$, and track the exact dependence in both $(a,b)$ and $x = (x_0,\dots,x_{m-1})$. Observe that $\deg(P^2) = 2d = m + 1$ with leading term $x^{m+1}$, whereas $\deg(Q^2(x^3+7)) \le 2(d-2) + 3 = m < m + 1$. Thus $F_{P_a, Q_b}(x)$ is automatically monic of exact degree $m+1$, and equating $F_{P_a, Q_b}(x)$ with $(x-x_R)\prod_{i=0}^{m-1}(x-x_i)$ yields polynomial conditions of total degree at most $2$ in the auxiliary unknowns $(a, b)$, while the abscissae $x$ enter additively via pure-$x$ elementary symmetric polynomials $e_1,\dots,e_m$ (multilinear, total degree up to $m$ in $x$, with no $(a,b)$-by-$x$ cross terms).
 
-Consider the quadratic algebraic system for $(P, Q) = (P_a, Q_b)$:
+Consider the algebraic system for $(P, Q) = (P_a, Q_b)$ (quadratic in $(a,b)$):
 \begin{align}
 \text{(H1)}\qquad & P(x_R) - Q(x_R)\, y_R = 0 \quad\text{in } F, \label{eq:H1}\\
 \text{(H2)}\qquad & P(x)^2 - Q(x)^2(x^3 + 7) = (x - x_R)\prod_{i=0}^{m-1} (x - x_i) \quad\text{in } F[x]. \label{eq:H2}
@@ -224,7 +224,7 @@ Under the hypotheses above on $F$, $d \ge 2$, $R = (x_R, y_R) \in E(F)$, and pai
 \item \textbf{Automatic Non-Vanishing} (\textup{\texttt{Q\_eval\_ne\_zero\_of\_H2}}, \textup{\texttt{Q\_eval\_xR\_ne\_zero\_\allowbreak of\_H1\_H2}})\textbf{:} If $(P,Q)$ satisfies~\eqref{eq:H2}, then $Q(x_i) \ne 0$ for all $i$. If $(P,Q)$ satisfies both~\eqref{eq:H1} and~\eqref{eq:H2}, then $Q(x_R) \ne 0$ as well.
 \item \textbf{Automatic On-Curve Membership} (\textup{\texttt{onCurve\_of\_H2}})\textbf{:} If $(P,Q)$ satisfies~\eqref{eq:H2}, then defining $y_i := -P(x_i)/Q(x_i) \in F$ guarantees $y_i^2 = x_i^3 + 7$, i.e., $P_i := (x_i, y_i) \in E(F)$, with zero Legendre or quadratic-residuosity checks required.
 \item \textbf{Group-Law Soundness} (\textup{\texttt{sum\_eq\_target\_of\_H1\_H2}})\textbf{:} If monic $P$ of degree $d$ and $Q$ with $\deg Q \le d-2$ satisfy~\eqref{eq:H1}--\eqref{eq:H2}, then $\sum_{i=0}^{m-1} (x_i, -P(x_i)/Q(x_i)) = R$ in $E(F)$.
-\item \textbf{Exact Completeness and Uniqueness} (\textup{\texttt{exists\_unique\_monic\_of\_\allowbreak sum\_eq\_target}}, \textup{\texttt{qrr\_bijection}})\textbf{:} There is an explicit bijection between tuples $y \in F^m$ such that $(x_i, y_i) \in E(F)$ and $\sum_{i=0}^{m-1}(x_i, y_i) = R$, and coefficient pairs $(a,b) \in F^d \times F^{d-1}$ satisfying~\eqref{eq:H1}--\eqref{eq:H2} for $(P_a, Q_b)$, with inverse recovering $y_i = -P_a(x_i)/Q_b(x_i)$.
+\item \textbf{Exact Completeness and Uniqueness} (\textup{\texttt{exists\_\allowbreak unique\_\allowbreak monic\_of\_\allowbreak sum\_eq\_target}}, \textup{\texttt{qrr\_bijection}})\textbf{:} There is an explicit bijection between tuples $y \in F^m$ such that $(x_i, y_i) \in E(F)$ and $\sum_{i=0}^{m-1}(x_i, y_i) = R$, and coefficient pairs $(a,b) \in F^d \times F^{d-1}$ satisfying~\eqref{eq:H1}--\eqref{eq:H2} for $(P_a, Q_b)$, with inverse recovering $y_i = -P_a(x_i)/Q_b(x_i)$.
 \end{enumerate}
 \end{theorem}
 
@@ -246,66 +246,70 @@ Passing to the class group $\mathrm{Cl}(F[E]) \simeq E(F)$~\cite{angdinata2023},
 Conversely, given any $(x_i, y_i) \in E(F)$ summing to $R$, the product ideal $I(x_R, -y_R)\prod_{i=0}^{m-1} I(x_i, y_i)$ is principal in $F[E]$, generated by some nonzero $g_0 = P_0(x) + Q_0(x)y$. Counting its $F[x]$-norm degree ($m+1$) together with $2\deg P_0 \ne 2\deg Q_0 + 3$ forces $\deg P_0 = d$ and $\deg Q_0 \le d-2$; scaling by the inverse of the leading coefficient of $P_0$ produces a unique monic generator $g = P_a(x) + Q_b(x)y$ satisfying~\eqref{eq:H1}--\eqref{eq:H2} and $y_i = -P_a(x_i)/Q_b(x_i)$. Uniqueness holds because if $\langle P_1 + Q_1 y\rangle = \langle P_2 + Q_2 y\rangle$ with $P_1, P_2$ monic of degree $d$, the unit ratio in $F[E]^\times = F^\times$ must be $1$.
 \end{proof}
 
-\subsection{Half-Dimension Witness Collapse and Algebraic--RNS Duality}\label{subsec:half_dim}
+\subsection{Fixed-Abscissa Witness Collapse and Algebraic--RNS Duality}\label{subsec:half_dim}
 
-A striking structural consequence of~\eqref{eq:H2} is that over any field $F$ with $2 \ne 0$, the upper half of the coefficients in~\eqref{eq:H2} forms a lower-triangular linear system determining $a = (a_0,\dots,a_{d-1})$ uniquely and explicitly from $b = (b_0,\dots,b_{d-2})$. Define for any monic degree-$2d$ polynomial $H \in F[x]$ the $d$-step downward recursion (\texttt{approxSqrtAux} / \texttt{approxSqrt}):
+A useful structural consequence of~\eqref{eq:H2} is that over any field $F$ with $2 \ne 0$, for \emph{fixed} pairwise distinct abscissae $x_0,\dots,x_{m-1}\in F\setminus\{x_R\}$, the upper $d$ coefficients in~\eqref{eq:H2} form a lower-triangular linear system determining $a = (a_0,\dots,a_{d-1})$ uniquely and explicitly from $b = (b_0,\dots,b_{d-2})$ and $x$. Define for any monic degree-$2d$ polynomial $H \in F[x]$ the $d$-step downward recursion (\texttt{approxSqrtAux} / \texttt{approxSqrt}):
 \[
 P^{(0)} := x^d,\qquad
 P^{(k+1)} := P^{(k)} + \frac{\operatorname{coeff}_{d+j}(H) - \operatorname{coeff}_{d+j}\!\bigl((P^{(k)})^2\bigr)}{2}\, x^j \quad (j = d - 1 - k),
 \]
 setting $\operatorname{approxSqrt}_d(H) := P^{(d)}$.
 
-\begin{theorem}[Half-Dimension Witness Collapse and $m=3$ Single-Scalar Equivalence]\label{thm:half_dim}
-Assume $2 \ne 0$ in $F$, $d \ge 2$, and $m = 2d - 1$.
+\begin{theorem}[Fixed-Abscissa Eliminations and $m=3$ Quartic Collapse]\label{thm:half_dim}
+Assume $2 \ne 0$ in $F$, $d \ge 2$, $m = 2d - 1$, and fix pairwise distinct abscissae $x_0,\dots,x_{m-1} \in F \setminus \{x_R\}$.
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
-\item \textbf{Exact Polynomial Approximate Square Root} (\textup{\texttt{approxSqrt\_sq\_sub\_\allowbreak coeff\_ge}}, \textup{\texttt{approxSqrt\_unique}}, \textup{\texttt{existsUnique\_monic\_sq\_sub\_\allowbreak deg\_lt}})\textbf{:} For every monic $H \in F[x]$ of degree $2d$, there exists a unique monic polynomial $P \in F[x]$ of degree $d$ such that $\deg(P^2 - H) < d$, namely $P = \operatorname{approxSqrt}_d(H)$.
-\item \textbf{General Half-Dimension Bijection} (\textup{\texttt{qrr\_half\_dim\_bijection}})\textbf{:} Defining the monic degree-$2d$ target polynomial
+\item \textbf{Exact Polynomial Approximate Square Root} (\textup{\texttt{approxSqrt\_\allowbreak sq\_sub\_\allowbreak coeff\_ge}}, \textup{\texttt{approxSqrt\_unique}}, \textup{\texttt{existsUnique\_monic\_sq\_sub\_\allowbreak deg\_lt}})\textbf{:} For every monic $H \in F[x]$ of degree $2d$, there exists a unique monic polynomial $P \in F[x]$ of degree $d$ such that $\deg(P^2 - H) < d$, namely $P = \operatorname{approxSqrt}_d(H)$.
+\item \textbf{General Fixed-$x$ Elimination via $\operatorname{approxSqrt}_d$} (\textup{\texttt{qrr\_half\_dim\_bijection}})\textbf{:} Defining the monic degree-$2d$ target polynomial
 \[
 H_b(x) := (x - x_R)\prod_{i=0}^{m-1}(x - x_i) + Q_b(x)^2(x^3 + 7)
 \quad\text{and}\quad
 P^*(b) := \operatorname{approxSqrt}_d(H_b),
 \]
-valid $m$-point decompositions $\sum_{i=0}^{m-1}(x_i, y_i) = R$ in Theorem~\ref{thm:qrr_bijection} are in exact bijection with $(d-1)$-tuples $b \in F^{d-1}$ satisfying the $d+1$ equations
+valid $m$-point decompositions $\sum_{i=0}^{m-1}(x_i, y_i) = R$ over the fixed tuple $x$ in Theorem~\ref{thm:qrr_bijection} are in exact bijection with $(d-1)$-tuples $b \in F^{d-1}$ satisfying the $d+1$ equations
 \[
 H_1\!\bigl(P^*(b), Q_b\bigr) = 0 \quad\text{and}\quad \forall k < d,\;\; \operatorname{coeff}_k\!\bigl(P^*(b)^2 - H_b\bigr) = 0,
 \]
-cutting the number of witness unknowns from $m = 2d - 1$ down to $d - 1$.
-\item \textbf{Explicit Single-Scalar $m=3$ Collapse (\texttt{qrr\_m3\_single\_scalar\_equiv}):} For $m = 3$ ($d = 2$), valid $3$-point decompositions are in exact bijection with single scalars $b_0 \in F$ satisfying the three degree-$4$ scalar equations obtained by substituting
+eliminating $a\in F^d$ so that the auxiliary witness dimension drops from $m = 2d - 1$ to $d - 1$ (retaining $m + d - 1$ total unknowns when $x$ is unknown, with residual degree up to $4d$ in $b$).
+\item \textbf{Dedicated \textup{(H1)}-Assisted $m=3$ Quartic Collapse} (\textup{\texttt{qrr\_m3\_single\_scalar\_equiv}})\textbf{:} For $m = 3$ ($d = 2$) and fixed abscissae $x_0, x_1, x_2 \in F \setminus \{x_R\}$, valid $3$-point decompositions are in exact bijection with single auxiliary scalars $b_0 \in F$ satisfying the three degree-$4$ equations in $b_0$ obtained by substituting
 \[
 a_1(b_0) := \frac{b_0^2 - e_1 - x_R}{2},\qquad
 a_0(b_0) := y_R b_0 - x_R a_1(b_0) - x_R^2
 \]
-into $a_1^2 + 2 a_0 - e_2 - x_R e_1 = 0$,\; $2 a_1 a_0 + e_3 + x_R e_2 = 0$, and $a_0^2 - 7 b_0^2 - x_R e_3 = 0$.
+into $a_1^2 + 2 a_0 - e_2 - x_R e_1 = 0$,\; $2 a_1 a_0 + e_3 + x_R e_2 = 0$, and $a_0^2 - 7 b_0^2 - x_R e_3 = 0$. When $x_0, x_1, x_2$ are unknown, this forms a four-variable system in $(x_0, x_1, x_2, b_0)$ of degree $\le 4$ in $b_0$ and total degree $3$ in $x$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-For~(1), induction on $k \le d$ verifies that $P^{(k)}$ is monic of degree $d$ and agrees with $H$ in all squared coefficients $\ge 2d - k$, because $2 \cdot \operatorname{coeff}_d(P^{(k)}) = 2$ isolates each new unknown linearly without disturbing higher terms. Uniqueness holds because $(P_1 - P_2)(P_1 + P_2) = (P_1^2 - H) - (P_2^2 - H)$ has leading term $2 x^{d + \deg(P_1 - P_2)}$ whenever $P_1 \ne P_2$, contradicting $\deg(P_i^2 - H) < d$. Applying~(1) to $H_b$ in Theorem~\ref{thm:qrr_bijection} yields~(2), and specializing $d=2$ solves $L^{(3)}_1 = 0$ and $L^{(3)}_0 = 0$ linearly for $a_1$ and $a_0$ over $F$, leaving the three degree-$4$ polynomial equations in $b_0$ in~(3).
+For~(1), induction on $k \le d$ verifies that $P^{(k)}$ is monic of degree $d$ and agrees with $H$ in all squared coefficients $\ge 2d - k$, because $2 \cdot \operatorname{coeff}_d(P^{(k)}) = 2$ isolates each new unknown linearly without disturbing higher terms. Uniqueness holds because $(P_1 - P_2)(P_1 + P_2) = (P_1^2 - H) - (P_2^2 - H)$ has leading term $2 x^{d + \deg(P_1 - P_2)}$ whenever $P_1 \ne P_2$, contradicting $\deg(P_i^2 - H) < d$. Applying~(1) to $H_b$ for fixed $x$ in Theorem~\ref{thm:qrr_bijection} yields~(2). For~(3), instead of determining $a_0$ from $\operatorname{coeff}_2(P^2 - H_b)$ (which produces $a_0 = -\frac{1}{8} b_0^4 + \cdots$ and constant residual degree~$8$), we solve $L^{(3)}_1 = 0$ for $a_1(b_0)$ and solve \textup{(H1)} ($L^{(3)}_0 = 0$) linearly for $a_0(b_0)$, keeping both $a_1$ and $a_0$ quadratic in $b_0$ and leaving three equations of degree at most~$4$ in $b_0$ for fixed $x$ (and linear in $e_1, e_2, e_3$, with $e_3$ giving total $x$-degree~$3$).
 \end{proof}
 
-\begin{remark}[Algebraic--RNS Duality]\label{rem:algebraic_rns_duality}
-Theorem~\ref{thm:half_dim} exposes a fundamental computational duality between \emph{algebraic elimination} and \emph{RNS tensorization}:
+\begin{remark}[Degree Separation of the Two Eliminations and Algebraic--RNS Duality]\label{rem:algebraic_rns_duality}
+Theorem~\ref{thm:half_dim} distinguishes two genuinely different fixed-$x$ eliminations of $P$ and exposes why uncollapsed QRR is essential for RNS tensorization:
 \begin{itemize}[leftmargin=1.6em]
-\item \emph{Collapsed QRR} eliminates $d$ of the $2d-1$ unknowns over $F$, leaving only $d-1$ witness coordinates ($1$ scalar for $m=3$, $2$ for $m=5$, $3$ for $m=7$), which is advantageous for algebraic Gr{\"o}bner-basis or univariate resultant elimination~\cite{jouxVitse2013} over $\F_p$, at the cost of raising polynomial degree in $b$ from $2$ to $2^{d}$ (degree $4$ already for $m=3$, with $P^*(b)$ containing $b_0^2$ and $b_0^4$ terms).
-\item \emph{Uncollapsed QRR} keeps all $m$ unknowns $(a, b)$ so that every integer condition $L^{(m)}_k(x, c)$ has \emph{total degree at most $2$}. This bounded quadratic degree is essential for Section~\ref{sec:poly_rns}: it keeps integer magnitudes strictly below $B_{\max} p^2$, enabling lossless lifting across just nine $64$-bit RNS primes instead of growing modular dynamic range exponentially in~$d$.
+\item \emph{General $\operatorname{approxSqrt}_d$ elimination (Theorem~\ref{thm:half_dim}(2)):} Eliminating all $d$ coefficients of $P$ from the upper $d$ terms of $H_b(x) = T(x) + Q_b(x)^2(x^3+7)$ yields leading term $\binom{1/2}{r} b_{d-2}^{2r}$ in $a_{d-r}(b)$ ($1 \le r \le d$, when $\operatorname{char}(F)=0$ or $p > 2d$). Already at $d=2$ ($m=3$), $a_1$ has leading term $\frac{1}{2} b_0^2$ and $a_0$ has leading term $-\frac{1}{8} b_0^4$, so $\operatorname{coeff}_0(P^*(b)^2 - H_b)$ contains $a_0^2$ of degree $8$ in $b_0$; in general $\operatorname{coeff}_k(P^*(b)^2 - H_b)$ ($0\le k < d$) attains degree $4d - 2k$ in $b$, peaking at \emph{degree $4d$} ($8, 12, 16$ for $m=3,5,7$) and per-abscissa degree $2d$ (via $e_1^{2d}$).
+\item \emph{Dedicated \textup{(H1)}-assisted $m=3$ collapse (Theorem~\ref{thm:half_dim}(3)):} Replacing the $\operatorname{coeff}_2(H_b)$ elimination step for $a_0$ with the linear target constraint~\eqref{eq:H1} keeps $a_0(b_0)$ quadratic in $b_0$, so the remaining three residuals genuinely drop from degree~$8$ to degree at most~$4$ in $b_0$ (per-$x_i$ degree~$2$ via $e_1^2$, total $x$-degree~$3$ via $e_3$).
+\item \emph{Uncollapsed QRR (Theorem~\ref{thm:qrr_bijection}):} Keeping all $m$ auxiliary coefficients $(a, b)$ ensures every equation $L^{(m)}_k(x, c)$ has \emph{total degree at most $2$ in $c$} (and total degree $\le m$ via multilinear $e_1,\dots,e_m$ in $x$). Because $x_i < 2^r$ keeps $e_m < (2^r)^m = O(p)$ while $c_i < p$ enters at most quadratically, integer magnitudes stay strictly below $B_{\max} p^2$, enabling lossless lifting across nine $64$-bit RNS primes instead of growing modular dynamic range with $4d$-degree elimination.
 \end{itemize}
 \end{remark}
 
 \begin{table}[ht]
 \centering
-\caption{Structural comparison between classical Semaev summation polynomials~\cite{semaev2004} and the two QRR representations formalized in this work ($m = 2d - 1 \ge 3$).}
+\caption{Structural comparison of classical Semaev summation polynomials~\cite{semaev2004}, uncollapsed QRR (Theorem~\ref{thm:qrr_bijection}), general $\operatorname{approxSqrt}_d$ elimination (Theorem~\ref{thm:half_dim}(2)), and \textup{(H1)}-assisted $m=3$ elimination (Theorem~\ref{thm:half_dim}(3)) for $m = 2d - 1 \ge 3$.}
 \label{tab:comparison}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-Property & Semaev $S_{m+1}=0$ & Uncollapsed QRR (Thm~\ref{thm:qrr_bijection}) & Half-Dim QRR (Thm~\ref{thm:half_dim}) \\
+Property & Semaev $S_{m+1}=0$ & Uncollapsed QRR & General $\operatorname{approxSqrt}_d$ & \textup{(H1)}-Assisted $m=3$ \\
+ & & (Thm~\ref{thm:qrr_bijection}) & (Thm~\ref{thm:half_dim}(2)) & (Thm~\ref{thm:half_dim}(3)) \\
 \midrule
-Auxiliary witness unknowns & $0$ & $2d - 1$ ($=m$) & $d - 1$ \\
-Polynomial equation count & $1$ (resultant) & $m + 2$ ($= 2d + 1$) & $d + 1$ \\
-Total degree in witness variables & N/A & $\le 2$ (constant in $m$) & $\ge 4$ ($2^d$) \\
-Per-abscissa $x_i$-degree ($m=3,5,7$) & $2^{m-1} \in \{4,16,64\}$ & symm.\ deg $\le 1$ per $x_i$ & symm.\ deg $\le 1$ per $x_i$ \\
-Explicit on-curve QR checks & $m$ Legendre checks & $0$ (forced by~\eqref{eq:H2}) & $0$ (forced by~\eqref{eq:H2}) \\
-$9$-prime $64$-bit RNS compatibility & No (high-degree resultant) & Yes ($|L^{(m)}_k| < B_{\max} p^2$) & Requires larger dynamic range \\
+Fixed-$x$ aux.\ unknowns & $0$ & $2d - 1$ ($=m$) & $d - 1$ & $1$ ($b_0$) \\
+Total unknowns ($x$ unknown) & $m$ & $2m$ ($x$ and $a,b$) & $m + d - 1$ ($x$ and $b$) & $4$ ($x_0,x_1,x_2,b_0$) \\
+Polynomial equation count & $1$ (resultant) & $m + 2$ ($= 2d + 1$) & $d + 1$ & $3$ \\
+Degree in aux.\ witness & N/A & $\le 2$ (const.\ in $m$) & $4d$ ($8,12,16$ for $m{=}3,5,7$) & $\le 4$ (for $m=3$) \\
+Per-abscissa $x_i$-degree & $2^{m-1} \in \{4,16,64\}$ & $\le 1$ (multilinear $e_j$) & $\le 2d$ ($4,6,8$ via $e_1^{2d}$) & $\le 2$ (via $e_1^2$) \\
+Total degree in $x$ & Exp.\ in $m$ & $\le m$ (from $e_m$) & $\le 2d$ (from $e_1^{2d}$) & $3$ (from $e_3$) \\
+Explicit on-curve QR checks & $m$ Legendre checks & $0$ (forced by~\eqref{eq:H2}) & $0$ (forced by~\eqref{eq:H2}) & $0$ (forced by~\eqref{eq:H2}) \\
+$9$-prime $64$-bit RNS lifting & No (high deg) & Yes ($|L^{(m)}_k| < B_{\max} p^2$) & No (deg-$4d$ blowup) & Requires larger RNS range \\
 \bottomrule
 \end{tabular}%
 }
@@ -325,7 +329,7 @@ where validity (\texttt{TargetPowers.Valid}) means $x_R^{(j)} = x_R^j \bmod p$ a
 \end{itemize}
 
 \subsection{Explicit Quadratic Integer Equations \texorpdfstring{$L^{(3)}, L^{(5)}, L^{(7)}$}{L(3), L(5), L(7)}}\label{subsec:L_systems}
-Write $e_1, \dots, e_m$ for the elementary symmetric polynomials in $x = (x_0, \dots, x_{m-1}) \in \Z^m$. Comparing coefficients between $F_{P,Q}(X)$ and $(X - x_R)\prod_{i=0}^{m-1}(X - x_i)$ yields $m + 2$ integer polynomials of total degree $\le 2$ in $(c_0,\dots,c_{m-1})$ ($k=0$ from~\eqref{eq:H1}, and $k=1,\dots,m+1$ from~\eqref{eq:H2} in descending degree $X^m,\dots,X^0$):
+Write $e_1, \dots, e_m$ for the elementary symmetric polynomials in $x = (x_0, \dots, x_{m-1}) \in \Z^m$. Comparing coefficients between $F_{P,Q}(X)$ and $(X - x_R)\prod_{i=0}^{m-1}(X - x_i)$ yields $m + 2$ integer polynomials $L^{(m)}_k(x, c)$ of degree at most $2$ in the auxiliary coefficients $c = (c_0,\dots,c_{m-1})$ and multilinear (degree $\le 1$ per $x_i$, total degree up to $m$ via $e_1,\dots,e_m$) in $x$, with no $c$-by-$x$ cross terms ($k=0$ from~\eqref{eq:H1}, and $k=1,\dots,m+1$ from~\eqref{eq:H2} in descending degree $X^m,\dots,X^0$):
 
 \medskip
 \noindent\textbf{Case $m=3$ (\texttt{L3}; $5$ equations $k=0,\dots,4$):}
@@ -592,7 +596,7 @@ Let $p_0 = 43$, $x = (2, 7, 12)$, $y = (12, 7, 12) \in \F_{43}^3$, $R = (32, 40)
 \]
 so $43 \mid L^{(3)}_k$ for all $k\in\{0,\dots,4\}$.
 \item (\texttt{example43\_H1\_H2}, \texttt{example43\_sum\_eq\_R}) Consequently $(P, Q)$ satisfies~\eqref{eq:H1}--\eqref{eq:H2} over $\F_{43}$, $-P(x_i)/Q(x_i) = y_i$, and $(2, 12) + (7, 7) + (12, 12) = (32, 40)$ in $E(\F_{43})$.
-\item (\texttt{example43\_half\_dim\_matches}) Over $\F_{43}$, the single scalar $b_0 = 38$ recovers $a_1(38) = 29$, $a_0(38) = 41$, and $\operatorname{collapsedP}_2(38) = X^2 + 29 X + 41 = P(X)$.
+\item (\texttt{example43\_half\_dim\_matches}) Over $\F_{43}$, for the fixed abscissae $x = (2, 7, 12)$, the single auxiliary scalar $b_0 = 38$ recovers $a_1(38) = 29$, $a_0(38) = 41$, and $\operatorname{collapsedP}_2(38) = X^2 + 29 X + 41 = P(X)$.
 \end{enumerate}
 \end{proposition}
 
@@ -646,7 +650,7 @@ Proposition~\ref{prop:f43_example} & \texttt{QRR/ConcreteExample.lean} & \texttt
 \end{table}
 
 \paragraph{\textbf{Build and Axiom Audit Results.}}
-Running \texttt{lake build QRR} succeeded with exit code~$0$ across $2032$ jobs, with zero errors and zero warnings. Running \texttt{lake env lean scripts/\allowbreak audit\_qrr\_axioms.lean} across all $81$ exported headline declarations reported strictly subsets of Lean's three standard kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, with zero occurrences of \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}, or custom axioms. Searching all source files in \texttt{QRR.lean} and \texttt{QRR/*.lean} confirms zero \texttt{sorry}, zero \texttt{admit} tactic calls, zero \texttt{native\_decide} proof calls, and zero \texttt{axiom} declarations.
+Running \texttt{lake build QRR} succeeded with exit code~$0$ across $2032$ jobs, with zero errors and zero warnings. Running the audit script \texttt{scripts/\allowbreak audit\_qrr\_axioms.lean} via \texttt{lake env lean} across all $81$ exported headline declarations reported strictly subsets of Lean's three standard kernel axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, with zero occurrences of \texttt{sorryAx}, \texttt{Lean.ofReduceBool}, \texttt{Lean.trustCompiler}, or custom axioms. Searching all source files in \texttt{QRR.lean} and \texttt{QRR/*.lean} confirms zero \texttt{sorry}, zero \texttt{admit} tactic calls, zero \texttt{native\_decide} proof calls, and zero \texttt{axiom} declarations.
 
 \subsection{Artifact Structure and Reproducibility}\label{subsec:repro}
 
@@ -685,7 +689,7 @@ File & Lines & Theorems / Lemmas & Defs / Structs / Insts \\
 
 \section{Related Work}\label{sec:related_work}
 
-Index calculus for the elliptic curve discrete logarithm problem over prime and extension fields was initiated by Semaev~\cite{semaev2004} via summation polynomials and developed by Gaudry~\cite{gaudry2009}, Diem~\cite{diem2011}, and Joux--Vitse~\cite{jouxVitse2013}, who combined symmetry reduction with specialized Gr{\"o}bner-basis solvers ($F_4$) over small-degree extension fields, while Galbraith--Gebregiyorgis~\cite{galbraithGebregiyorgis2015} studied coordinate choices and SAT encodings in characteristic two. Whereas classical Semaev summation polynomials recursively eliminate all $y$-coordinates into a high-degree resultant ($2^{m-1}$ per variable), QRR retains an explicit Riemann--Roch divisor generator $g(x,y) = P(x) + Q(x)y$ in $\F_p[E]$ so that group-law validity and on-curve membership remain quadratic before elimination, while Theorem~\ref{thm:half_dim} shows how algebraic elimination of $P$ recovers the exact half-dimensional projection.
+Index calculus for the elliptic curve discrete logarithm problem over prime and extension fields was initiated by Semaev~\cite{semaev2004} via summation polynomials and developed by Gaudry~\cite{gaudry2009}, Diem~\cite{diem2011}, and Joux--Vitse~\cite{jouxVitse2013}, while Galbraith--Gebregiyorgis~\cite{galbraithGebregiyorgis2015} studied coordinate choices and SAT encodings in characteristic two. Crucially, Proposition~5 of Joux and Vitse (Cryptology ePrint Archive 2010/157; later~\cite{jouxVitse2013}) already introduces the principal-divisor norm identity used here: forming $g(x,y) = P(x) + Q(x)y$, computing $P(x)^2 - (x^3+ax+b)Q(x)^2$, and equating coefficients with elementary symmetric polynomials in the point abscissae before solving the resulting system over small-degree extension fields via $F_4$ Gr{\"o}bner bases. Specializing Joux--Vitse's curve to $y^2 = x^3 + 7$ and adjoining $-R$ yields~\eqref{eq:H2}, with~\eqref{eq:H1} fixing the target sign. Rather than claiming this divisor parameterization itself as new algebra, our contribution is carrying it unconditionally end-to-end inside Lean~4 on \texttt{secp256k1}: proving automatic non-vanishing and rational sign recovery $y_i = -P(x_i)/Q(x_i)$ via Mathlib's coordinate-ring class group, bounding integer residuals below $B_{\max}p^2$, certifying unique unsigned shifted quotients over a kernel-verified $9$-prime $64$-bit RNS basis, separating the general degree-$4d$ $\operatorname{approxSqrt}_d$ collapse from the \textup{(H1)}-assisted quartic $m=3$ collapse for fixed abscissae, and compiling the complete reduction into exact-counting Bipartite Boolean Tensor Networks.
 
 On the computational counting and tensor-network side, bipartite indicator constraints and Holant / $\#\mathsf{CSP}$ partition functions~\cite{caiLuXia2011} formalize exact reductions between algebraic relation counts and Boolean edge contractions. Our \texttt{BipartiteBTN} formalism provides a fully machine-checked instantiation of such counting reductions, isolating precisely both the low local edge-to-degree metric $\Delta^{10} \le |E|^9$ and the $K_{3m+2,9}$ RNS interaction obstruction.
 

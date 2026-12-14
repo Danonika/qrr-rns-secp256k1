@@ -1,6 +1,6 @@
-# QRR–RNS for `secp256k1` (Lean 4 Formalization & Paper)
+# Exact-Counting QRR–RNS BTNs for `secp256k1` (Lean 4 Formalization & Paper)
 
-Formal Lean 4.34.1 + Mathlib development and companion paper for **Quadratic Riemann–Roch Residue-Number-System (QRR–RNS)** reductions of bounded-$x$-coordinate point-decomposition systems on `secp256k1` ($y^2 = x^3 + 7$ over $\mathbb{F}_p$, $p = 2^{256} - 2^{32} - 977$).
+Formal Lean 4.34.1 + Mathlib development and companion paper compiling bounded-$x$-coordinate point-decomposition systems on `secp256k1` ($y^2 = x^3 + 7$ over $\mathbb{F}_p$, $p = 2^{256} - 2^{32} - 977$) into exact-counting Bipartite Boolean Tensor Networks ($Z(\mathcal{N}_m^{\mathrm{bit}}) = Z(\mathcal{N}_m) = |\mathcal{R}_{m,r}(R)|$) via **Quadratic Riemann–Roch Residue-Number-System (QRR–RNS)** reductions built on the divisor-norm parameterization of Joux and Vitse (ePrint 2010/157, Prop. 5).
 
 ## Build & Verification
 
@@ -27,7 +27,7 @@ lake env lean scripts/audit_qrr_axioms.lean
 | [QRR/RNSLift.lean](QRR/RNSLift.lean) | Sharp integer bounds ($B_{\max} \in \{12, 24, 23\}$), RNS/CRT quotient uniqueness, and the $9$-prime $64$-bit basis `secpRnsModuli` ($M > 48 p^2$) |
 | [QRR/SecpPrime.lean](QRR/SecpPrime.lean) | Depth-bounded `ChainTree` evaluator, generalized Pocklington $N-1$ criterion, and Morrison $N+1$ criterion over `QuadExt` |
 | [QRR/SecpPrimeCerts.lean](QRR/SecpPrimeCerts.lean) | Kernel-checked unconditional primality proofs `p_secp_prime`, `p_secp_fact_prime`, `secpCurve_secp_isElliptic`, and `secpRnsModuli_prime` |
-| [QRR/HalfDim.lean](QRR/HalfDim.lean) | Monic approximate square root `approxSqrt`, half-dimension collapse `qrr_half_dim_bijection`, and single-scalar $m = 3$ equivalence `qrr_m3_single_scalar_equiv` |
+| [QRR/HalfDim.lean](QRR/HalfDim.lean) | Monic approximate square root `approxSqrt`, fixed-$x$ collapse `qrr_half_dim_bijection` (degree $4d$), and fixed-$x$ `(H1)`-assisted $m = 3$ quartic equivalence `qrr_m3_single_scalar_equiv` |
 | [QRR/BTN.lean](QRR/BTN.lean) | RNS-fused and bit-exposed Bipartite BTNs, degree/interface bounds ($\Delta^{10} \le |E|^9$), $K_{3m+2,9}$ biclique & local support counts, and unconditional `Z = |Relations|` bijections |
 | [QRR/ConcreteExample.lean](QRR/ConcreteExample.lean) | End-to-end concrete witness instantiation on $E/\mathbb{F}_{43}$ (`example43_sum_eq_R`, `example43_half_dim_matches`) |
 | [scripts/audit_qrr_axioms.lean](scripts/audit_qrr_axioms.lean) | `#print axioms` audit across all 81 headline declarations |
