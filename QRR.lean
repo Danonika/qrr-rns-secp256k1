@@ -7,3 +7,6 @@ import QRR.SecpPrimeCerts
 import QRR.HalfDim
 import QRR.BTN
 import QRR.ConcreteExample
+import QRR.GLV
+import QRR.DegreeSep
+import QRR.BTNPareto
