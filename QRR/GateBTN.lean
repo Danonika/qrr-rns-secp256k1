@@ -3,7 +3,7 @@ import QRR.BTNPareto
 
 /-!
 # Degree-3 Gate-Level Bipartite BTN Compiler, Verified Pseudo-Mersenne RNS Gates,
-# and Functional-vs-Relational Circuit Separation
+# and Reference EC Arithmetic Cost-Model Comparisons
 
 This module establishes standalone gate-level and tensor-network complexity theorems:
 1. **Universal Daisy-Chain Degree-3 BTN Compiler (`CheckedDAG.toDegree3BTN`)**:
@@ -18,13 +18,15 @@ This module establishes standalone gate-level and tensor-network complexity theo
    (`2w` gates, `1` check), muxing (`3w` gates), schoolbook multiplication (`6 * w1 * w2` gates),
    and exact 2-fold pseudo-Mersenne reduction and modular arithmetic modulo `2^64 - δ`
    (`0 < δ < 2^10`).
-3. **End-to-End Secp256k1 Degree-3 RNS BTNs (`qrrDeg3BTN_{3,5,7}`)**:
-   Compiles the factored `17 / 35 / 59`-multiplication per-modulus QRR-RNS programs
-   (`542,508 / 1,120,334 / 1,893,050` RNS gates; `6,558,503 / 12,336,769 / 20,024,776` total
+3. **End-to-End Ordinary Secp256k1 Degree-3 RNS BTNs (`qrrDeg3BTN_{3,5,7}`)**:
+   Compiles the factored `17 / 35 / 59`-multiplication per-modulus ordinary single-coset QRR-RNS
+   programs (`L3/L5/L7`, distinct from the mixed-coset systems of `QRR/EisensteinGLV.lean`:
+   `542,508 / 1,120,334 / 1,893,050` RNS gates; `6,558,503 / 12,336,769 / 20,024,776` total
    gates; `56 / 80 / 104` checks) into degree-3 BTNs with `45,912,027 / 86,360,999 / 140,178,155`
-   edges, `Z(qrrDeg3BTN_m) = |Relations_m(R)|`, and a formal gate-complexity separation of
-   `47× / 42× / 36×` (schoolbook) and `26× / 23× / 20×` (Karatsuba-2 lower bound) over
-   functional square-root + projective EC circuits.
+   edges and `Z(qrrDeg3BTN_m) = |Relations_m(R)|`, and proves machine-checked numerical gate-count
+   comparisons against specified schoolbook and 2-level Karatsuba reference EC cost models
+   (`47.42× / 42.23× / 36.50×`, `26.68× / 23.76× / 20.53×`, and `2.10× / 2.07× / 1.87×`
+   relational schoolbook), rather than general circuit lower bounds.
 -/
 
 namespace QRR
@@ -6841,7 +6843,7 @@ lemma qrrCheckDAG_7_checksHold (tp : TargetPowers p_secp) (w : Fin (qrrWitnessBi
 
 attribute [irreducible] qrrCheckDAG_3 qrrCheckDAG_5 qrrCheckDAG_7
 
-/-- Concrete degree-`3` QRR-RNS Bipartite Tensor Networks for secp256k1 (`m = 3, 5, 7`). -/
+/-- Concrete ordinary single-coset degree-`3` QRR-RNS Bipartite Tensor Networks for secp256k1 (`m = 3, 5, 7`). -/
 def qrrDeg3BTN_3 (tp : TargetPowers p_secp) : BipartiteBTN := (qrrCheckDAG_3 tp).toDegree3BTN
 def qrrDeg3BTN_5 (tp : TargetPowers p_secp) : BipartiteBTN := (qrrCheckDAG_5 tp).toDegree3BTN
 def qrrDeg3BTN_7 (tp : TargetPowers p_secp) : BipartiteBTN := (qrrCheckDAG_7 tp).toDegree3BTN
@@ -6939,18 +6941,22 @@ def karatsuba2_256LowerBound : ℕ := 9 * (mulDAG 64 64).nGates
 lemma karatsuba2_256LowerBound_eq : karatsuba2_256LowerBound = 221184 := by
   simp [karatsuba2_256LowerBound, mulDAG_nGates]
 
-/-- Conservative functional elliptic-curve `F_p`-multiplication count:
-`255` muls per square-root recovery (`(p+1)/4` has 253 squarings + `x^3` = `255` muls minimum,
-ignoring addition-chain overhead), `12*(m-1)` for Jacobian additions, plus `2` final check muls. -/
+/-- Reference functional elliptic-curve `F_p`-multiplication cost model:
+`255` muls per square-root recovery (`(p+1)/4` has 253 squarings + `x^3` = `255` muls in the
+standard square-and-multiply model, omitting addition-chain optimizations), `12*(m-1)` for
+Jacobian additions, plus `2` final check muls. Defined as an explicit arithmetic cost model for
+numerical comparison, not a lower bound over all possible EC circuits. -/
 def functionalEcFpMuls (m : ℕ) : ℕ := 255 * m + 12 * (m - 1) + 2
 
-/-- Relational Jacobian elliptic-curve `F_p`-multiplication lower bound when `y_i` are witnessed:
-`3*m` curve-equation checks + `12*(m-1)` Jacobian additions + `2` final check muls. -/
+/-- Reference relational Jacobian elliptic-curve `F_p`-multiplication cost model when `y_i`
+are witnessed: `3*m` curve-equation checks + `12*(m-1)` Jacobian additions + `2` final check muls. -/
 def relationalEcFpMuls (m : ℕ) : ℕ := 3 * m + 12 * (m - 1) + 2
 
-/-- Formal gate-complexity separation of the degree-`3` QRR-RNS circuits over functional
-square-root + projective elliptic-curve circuits (both schoolbook and Karatsuba-2 lower bounds),
-and comparison against multiplication-only relational Jacobian EC checks. -/
+/-- Machine-checked numerical gate-count comparisons of the ordinary single-coset degree-`3`
+QRR-RNS circuits (`qrrCheckDAG_{3,5,7}`) against the specified functional and relational EC
+arithmetic cost formulas (`mulDAG 256 256` schoolbook and 9-product `karatsuba2_256LowerBound`).
+Proved via `simp` and `norm_num` against these defined models; does not establish a general
+Boolean circuit lower bound over arbitrary elliptic-curve circuits. -/
 theorem qrr_vs_functional_ec_gate_reduction (tp : TargetPowers p_secp) :
     47 * (qrrCheckDAG_3 tp).nGates < functionalEcFpMuls 3 * (mulDAG 256 256).nGates ∧
     42 * (qrrCheckDAG_5 tp).nGates < functionalEcFpMuls 5 * (mulDAG 256 256).nGates ∧

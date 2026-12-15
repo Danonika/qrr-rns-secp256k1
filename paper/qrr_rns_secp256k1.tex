@@ -16,7 +16,7 @@
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,breaklinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \hypersetup{
-  pdftitle={Mixed-Coset Eisenstein QRR-RNS, Degree-3 Boolean Tensor Compilation, and Unconditional Gate-Complexity Separation for secp256k1 Point Decompositions},
+  pdftitle={Mixed-Coset Eisenstein QRR-RNS, Degree-3 Boolean Tensor Compilation, and Machine-Checked Gate-Count Comparisons for secp256k1 Point Decompositions},
   pdfauthor={Daniyar Kuttymbek}
 }
 
@@ -41,7 +41,7 @@
 \newcommand{\Div}{\operatorname{div}}
 \newcommand{\degv}{\deg}
 
-\title[Eisenstein QRR--RNS \& Degree-3 BTNs for \texttt{secp256k1}]{Mixed-Coset Eisenstein QRR--RNS, Degree-3 Boolean\\Tensor Compilation, and Unconditional Gate-Complexity\\Separation for \texttt{secp256k1} Point Decompositions}
+\title[Eisenstein QRR--RNS \& Degree-3 BTNs for \texttt{secp256k1}]{Mixed-Coset Eisenstein QRR--RNS, Degree-3 Boolean\\Tensor Compilation, and Machine-Checked Gate-Count\\Comparisons for \texttt{secp256k1} Point Decompositions}
 
 % AUTHOR BLOCK (editable before camera-ready submission)
 \author[D. Kuttymbek]{Daniyar Kuttymbek}
@@ -55,15 +55,15 @@
 \begin{document}
 
 \begin{abstract}
-Motivated by sub-exponential contraction results for sparse Bipartite Boolean Tensor Networks (\textsc{BTNs})---notably OpenAI's Theorem~D.1 ($\Delta \le \lceil |E|^{9/10}\rceil$) and the asymptotic \textsc{ECDLP}-to-\textsc{BTN} framework of Akshima et al.\ (ePrint~2026/3187)---we present three standalone mathematical and circuit-complexity contributions on \texttt{secp256k1} ($E/\F_p: y^2 = x^3 + 7$, $p = 2^{256} - 2^{32} - 977$), paired with a complete, zero-axiom-extension Lean~4.34.1 + Mathlib formalization and offline native \texttt{.NET} benchmark validation:
+Motivated by sub-exponential contraction results for sparse Bipartite Boolean Tensor Networks (\textsc{BTNs})---notably OpenAI's Theorem~D.1 ($\Delta \le \lceil |E|^{9/10}\rceil$), the asymptotic \textsc{ECDLP}-to-\textsc{BTN} framework of Akshima et al.\ (ePrint~2026/3187), and the deterministic \textsc{DLP} preprint of Liu, Zhang, and Ren (ePrint~2026/3020)---we present three standalone mathematical, formal-verification, and benchmark contributions on \texttt{secp256k1} ($E/\F_p: y^2 = x^3 + 7$, $p = 2^{256} - 2^{32} - 977$), paired with a complete, zero-axiom-extension Lean~4.34.1 + Mathlib development and offline native \texttt{.NET} experiments:
 
 \begin{enumerate}[label=(\roman*),leftmargin=1.5em]
-\item \textbf{Mixed-Coset Eisenstein-Ring QRR--RNS Theory (\texttt{QRR/EisensteinGLV.lean}):} While naive integer instantiation of mixed GLV factor-base points overflows the $576$-bit $9$-prime RNS basis already at $m = 3$ ($\beta_{\mathrm{secp}}^m > 2^{254 m} > M_9$), lifting elementary symmetric polynomials into the Eisenstein ring $\Z[\omega]/(\omega^2+\omega+1)$ with pre-reduced modulo-$p$ multipliers restores sharp quadratic RNS bounds $B_{\max}\in\{12,8,24,15,23\}$. Crucially, cross-coset mixing over $(F_0 \sqcup F_1 \sqcup F_2)^m$ expands combinatorial relation density by up to $3^m$, rescuing $m = 7, r = 37$ from being $>200\times$ sub-threshold under homogeneous $3$-coset GLV to $>3p$ above threshold, and compressing single-coset bit-bounds by $1$ bit ($r = 86 \to 85$, $r = 52 \to 51$) while keeping $\Delta^{10} \le |E|^9$.
-\item \textbf{Universal Degree-3 Gate-Level BTN Compiler \& Gate Separation (\texttt{QRR/GateBTN.lean}):} Whereas RNS-split BTNs still face local constraint degrees $\Delta_{\mathrm{split}} \in \{448, 644, 771\}$ ($2^{448} > p_{\mathrm{secp}}$), our daisy-chain compiler translates any 2-input Boolean DAG with checks into an exact-counting BTN with uniform degree $\Delta \le 3$ and local truth-table size $\le 8$. Compiling our verified $2$-fold $64$-bit pseudo-Mersenne RNS gate library yields \texttt{qrrDeg3BTN\_m} with $(6{,}558{,}503;\, 12{,}336{,}769;\, 20{,}024{,}776)$ gates and $(45{,}912{,}027;\, 86{,}360{,}999;\, 140{,}178{,}155)$ edges---achieving machine-checked gate-count reductions of $47\times/42\times/36\times$ (schoolbook) and $26\times/23\times/20\times$ (Karatsuba-2 lower bound) over functional square-root plus projective EC verification circuits.
-\item \textbf{Empirical Validation \& Honest Complexity Boundary (\texttt{benchmarks/}):} Offline C\#/.NET experiments confirm up to $23\times$ target-coverage expansion across primes $p \equiv 7\pmod{12}$ ($100\%$ surjectivity where ordinary bases cover $0$--$23\%$), $0$ counting discrepancies across $30$ independent QRR--RNS vs.\ $E(\F_p)$ checks, and an $\Omega(b)$ global treewidth and CRT-cut barrier for scaled $b$-bit instances ($b\in\{8,\dots,32\}$) despite local degree $\Delta = 3$.
+\item \textbf{Mixed-Coset Eisenstein-Ring QRR--RNS Theory (\texttt{QRR/EisensteinGLV.lean}):} While naive integer instantiation of mixed GLV factor-base points overflows the $576$-bit $9$-prime RNS basis already at $m = 3$ ($\beta_{\mathrm{secp}}^m > 2^{254 m} > M_9$), lifting elementary symmetric polynomials into the Eisenstein ring $\Z[\omega]/(\omega^2+\omega+1)$ with pre-reduced modulo-$p$ multipliers restores sharp quadratic RNS bounds $B_{\max}\in\{12,8,24,15,23\}$. Cross-coset mixing over $(F_0 \sqcup F_1 \sqcup F_2)^m$ expands \emph{combinatorial candidate abscissa-tuple counts} ($\binom{3(2^r-1)}{m}$, distinct from actual on-curve point counts or guaranteed relation existence) by up to $3^m$, moving the $m = 7, r = 37$ candidate count from $>200\times$ below $p_{\mathrm{secp}}$ under homogeneous $3$-coset GLV to $>3p_{\mathrm{secp}}$, and compressing single-coset factor-base candidate bounds by $1$ bit ($r = 86 \to 85$, $r = 52 \to 51$) while yielding word-level mixed-coset BTNs (\texttt{qrrMixedGLV\_*}) satisfying $\Delta^{10} \le |E|^9$.
+\item \textbf{Universal Degree-3 Gate-Level BTN Compiler \& Cost-Model Comparisons (\texttt{QRR/GateBTN.lean}):} Keeping mixed-coset BTNs separate from gate compilation, our daisy-chain compiler translates any 2-input Boolean DAG with checks into an exact-counting BTN with uniform degree $\Delta \le 3$ and local truth-table size $\le 8$. Compiling our verified $2$-fold $64$-bit pseudo-Mersenne RNS gate library on the \emph{ordinary single-coset} QRR residual systems (\texttt{L3/L5/L7}, distinct from~\textup{(i)}) yields \texttt{qrrDeg3BTN\_m} with $(6{,}558{,}503;\, 12{,}336{,}769;\, 20{,}024{,}776)$ gates and $(45{,}912{,}027;\, 86{,}360{,}999;\, 140{,}178{,}155)$ edges---achieving machine-checked gate-count comparisons of $47.42\times/42.23\times/36.50\times$ (schoolbook functional EC model), $26.68\times/23.76\times/20.53\times$ (9-product Karatsuba-2 functional EC model), and $2.10\times/2.07\times/1.87\times$ (relational Jacobian schoolbook model), proved as numerical inequalities against specified arithmetic cost formulas rather than general circuit lower bounds.
+\item \textbf{Empirical Validation \& Surrogate-Graph Observations (\texttt{benchmarks/}):} Offline C\#/.NET experiments confirm up to $23.00\times$ maximum finite measured target-coverage ratio across primes $p \equiv 7\pmod{12}$ (with zero-ordinary-coverage cases recorded as \texttt{NA} rather than ratios), $0$ counting discrepancies across $30$ independent QRR--RNS vs.\ $E(\F_p)$ checks, and empirical Min-Fill / MMD+ / witness-cut measurements on a synthetic surrogate witness graph across six finite bit-widths ($b\in\{8,\dots,32\}$) consistent with linear growth in $b$ (not extracted from \texttt{qrrDeg3BTN\_m} and not a proven asymptotic lower bound).
 \end{enumerate}
 
-The unified Lean~4 development spans $14$ library modules ($19{,}462$ lines; $19{,}665$ lines across all $16$ Lean files with $664$ theorems/lemmas and $436$ definitions/structures/instances), compiles via \texttt{lake build QRR} across $2{,}038$ jobs with zero warnings, and verifies all $174$ audited declarations strictly under \texttt{\{propext, Classical.choice, Quot.sound\}}.
+The unified Lean~4 development spans $14$ library modules ($19{,}474$ lines; $19{,}677$ lines across all $16$ Lean files with $664$ theorems/lemmas and $436$ definitions/structures/instances), compiles via \texttt{lake build QRR} across $2{,}038$ jobs with zero warnings, and verifies all $174$ audited declarations strictly under \texttt{\{propext, Classical.choice, Quot.sound\}}.
 \end{abstract}
 
 \maketitle
@@ -84,11 +84,11 @@ In elliptic-curve index calculus~\cite{semaev2004,gaudry2009,diem2011}, relation
 \begin{equation}\label{eq:decomp_goal}
 P_0 + P_1 + \cdots + P_{m-1} = R \qquad \text{in } E(\F_p),
 \end{equation}
-where $P_i = (x_i, y_i) \in E(\F_p)$ satisfy $0 < x_0 < \cdots < x_{m-1} < 2^r$ with $(m, r) \in \{(3, 86), (5, 52), (7, 37)\}$ chosen near the balance point $\binom{2^r}{m} \approx p$. Recently, two breakthroughs in theoretical computer science and cryptanalysis brought Bipartite Boolean Tensor Networks (\textsc{BTNs}) to the center of elliptic-curve discrete logarithm research: OpenAI's Theorem~D.1~\cite{openai2026eth} (alongside Anthropic's concurrent Lean-verified refutation of the Exponential Time Hypothesis via \textsc{\#3-SAT}~\cite{anthropic2026eth}) proved sub-exponential deterministic contraction for bipartite BTNs satisfying the degree--edge interface $\Delta \le \lceil |E|^{9/10} \rceil$, and Akshima et al.~\cite{akshima2026ecdlp} gave an asymptotic $2^{O(b/(\log b)^{1/4})}$ \textsc{ECDLP} reduction into generic random-hash BTNs, while Dias and Lima~\cite{diasLima2026} analyzed the large asymptotic constants governing crossover thresholds.
+where $P_i = (x_i, y_i) \in E(\F_p)$ satisfy $0 < x_0 < \cdots < x_{m-1} < 2^r$ with $(m, r) \in \{(3, 86), (5, 52), (7, 37)\}$ chosen near the combinatorial balance point $\binom{2^r}{m} \approx p$. Recently, theoretical work connecting Bipartite Boolean Tensor Networks (\textsc{BTNs}) to discrete logarithms has drawn attention to concrete algebraic encodings: OpenAI's Theorem~D.1~\cite{openai2026eth} (alongside Anthropic's concurrent Lean-verified algorithm~\cite{anthropic2026eth}) analyzed sub-exponential deterministic contraction for bipartite BTNs satisfying the degree--edge interface $\Delta \le \lceil |E|^{9/10} \rceil$; Akshima et al.~\cite{akshima2026ecdlp} gave an asymptotic $2^{O(b/(\log b)^{1/4})}$ \textsc{ECDLP} reduction into generic random-hash BTNs; Liu, Zhang, and Ren~\cite{liuZhangRen2026} (ePrint~2026/3020) gave a deterministic $2^{O(b/\sqrt{\log\log b})} = p^{o(1)}$ \textsc{DLP}/\textsc{ECDLP} algorithm conditional on OpenAI's BTN contraction construction; and Dias and Lima~\cite{diasLima2026} analyzed the large asymptotic constants governing crossover thresholds.
 
-Crucially, Akshima et al.~\cite{akshima2026ecdlp} already settled the \emph{asymptotic} ECDLP-to-BTN existence question via generic circuit/hash constructions, while building a naive Lean formalization of known Semaev or Joux--Vitse algebra~\cite{jouxVitse2013} alone leaves two concrete mathematical and circuit-complexity gaps unbridged. First, under standard homogeneous $3$-coset GLV symmetry at $m = 7, r = 37$, relation density falls $>200\times$ below the $p_{\mathrm{secp}}$ threshold, while naive mixed-coset integer instantiation ($\beta_{\mathrm{secp}} > 2^{254}$) catastrophically overflows any $64$-bit RNS basis. Second, even per-equation split RNS constraints leave local tensor degrees $\Delta_{\mathrm{split}} \in \{448, 644, 771\}$ whose explicit lookup tables exceed $2^{256} > p_{\mathrm{secp}}$, raising the question of whether full algebraic RNS verification can be compiled down to constant-arity $\Delta \le 3$ Boolean tensors while strictly beating functional elliptic-curve verification circuits.
+Akshima et al.~\cite{akshima2026ecdlp} and Liu--Zhang--Ren~\cite{liuZhangRen2026} address \emph{asymptotic} ECDLP-to-BTN reductions via generic circuit and interval constructions, whereas building a minimal Lean formalization of known Semaev or Joux--Vitse algebra~\cite{jouxVitse2013} alone leaves two concrete mathematical and engineering problems open on \texttt{secp256k1}. First, under standard homogeneous $3$-coset GLV symmetry at $m = 7, r = 37$, even combinatorial candidate-tuple counts fall $>200\times$ below $p_{\mathrm{secp}}$, while naive mixed-coset integer instantiation ($\beta_{\mathrm{secp}} > 2^{254}$) overflows any $64$-bit RNS basis. Second, per-equation split RNS constraints still leave local tensor degrees $\Delta_{\mathrm{split}} \in \{448, 644, 771\}$ whose explicit lookup tables exceed $2^{256} > p_{\mathrm{secp}}$, motivating explicit gate-level compilation down to constant-arity $\Delta \le 3$ Boolean tensors and machine-checked cost comparisons against specified EC arithmetic models.
 
-Rather than stopping at Semaev's recursive resultant polynomials~\cite{semaev2004} or formalizing Joux--Vitse's divisor norm~\cite[Prop.~5]{jouxVitse2013} in isolation, we bridge all three layers---algebraic combinatorics over $\Z[\omega]$, gate-level circuit/BTN complexity, and end-to-end kernel verification in Lean~4~\cite{deMouraUllrich2021,mathlib2020}---across $14$ library modules and a deterministic C\#/.NET empirical suite:
+Rather than stopping at Semaev's recursive resultant polynomials~\cite{semaev2004} or formalizing Joux--Vitse's divisor norm~\cite[Prop.~5]{jouxVitse2013} in isolation, we span all three layers---algebraic combinatorics over $\Z[\omega]$, gate-level circuit/BTN compilation for the ordinary single-coset system, and kernel-checked verification in Lean~4~\cite{deMouraUllrich2021,mathlib2020}---across $14$ library modules and a deterministic C\#/.NET empirical suite:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
 \item \textbf{Unconditional Exact-Counting Bipartite BTNs Across Three Topologies (Section~\ref{sec:btn}):} Compiling RNS-fused (\texttt{mkQRRBTN}), bit-exposed (\texttt{mkQRRBitExposedBTN}), and per-equation split (\texttt{mkQRRSplitBTN}) networks yields unconditional partition-function equality $Z(\cN_m^{\mathrm{split}}) = Z(\cN_m^{\mathrm{bit}}) = Z(\cN_m) = |\cR_{m,r}(R)|$ (Corollary~\ref{cor:z_eq_card}), while \texttt{qrrSplit\_m} satisfies $\Delta^3 \le |E|^2$ with bit-hub support~$2$ and variable degree $\le 10$ (Theorem~\ref{thm:btn_metrics}).
 \item \textbf{Class-Group Soundness and Exact Bijection (Section~\ref{sec:qrr_bijection}):} Taking $g(x,y) = P(x) + Q(x)y \in F[E]$ ($\deg P = d$ monic, $\deg Q \le d-2$, $m = 2d-1\ge 3$), the quadratic system
@@ -99,16 +99,16 @@ Rather than stopping at Semaev's recursive resultant polynomials~\cite{semaev200
 automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q(x_i) \in E(F)$ with \emph{zero quadratic-residuosity checks}, and establishes an exact bijection onto~\eqref{eq:decomp_goal} via Mathlib's coordinate-ring class group (Theorem~\ref{thm:qrr_bijection}).
 \item \textbf{Exact Degree Separation for Fixed-$x$ Eliminations (Section~\ref{subsec:half_dim}):} Formalizing multivariate total-degree invariants proves that general $d$-step approximate square root $\operatorname{approxSqrt}_d$ hits exact residual degree $4d \in \{8, 12, 16\}$ ($12 \ne 2^3$ at $d=3$), whereas \textup{(H1)}-assisted $m=3$ elimination reaches exact degree $4 < 8$ (Theorems~\ref{thm:half_dim} and~\ref{thm:degree_sep}).
 \item \textbf{Polynomial Elimination, Sharp Bounds, and 9-Prime RNS Lifting (Section~\ref{sec:poly_rns}):} Expanding (H1)--(H2) in $\Z$ produces $m+2$ equations $L^{(m)}_k(x, c)$ bounded by $|L^{(m)}_k| < B_{\max} p^2$ ($B_{\max}\in\{12,24,23\}$, Lemma~\ref{lem:int_bounds}), lifting divisibility modulo $p$ bijectively to shifted quotients $q'_k \in [0, 2Bp)$ over nine $64$-bit primes ($M > 48 p^2$, Theorem~\ref{thm:rns_correctness}) certified in Lean's kernel via \texttt{ChainTree} Morrison/Pocklington proofs without \texttt{native\_decide} (Theorem~\ref{thm:kernel_primality}).
-\item \textbf{Homogeneous and $3^m$-Fold Mixed-Coset Eisenstein QRR--RNS (Sections~\ref{sec:glv} and~\ref{sec:eisenstein_glv}):} After proving $\Z[\zeta_3]$-orbit symmetry and coset disjointness $0 < x^2+xy+y^2 < 3(2^r)^2 \le p_{\mathrm{secp}}$ ($r \le 127$, Theorem~\ref{thm:glv_orbit}), we prove that naive mixed GLV coordinates overflow $M_9$ even at $m=3$ (\texttt{naive\_glv\_rep\_overflow}, Proposition~\ref{prop:eis_overflow}), eliminate overflow via symbolic $\Z[\omega]$-ring reduction with tight bounds $B_{\max}\in\{12,8,24,15,23\}$ (Theorem~\ref{thm:eis_bounds}), prove exact $(3^7)$-fold $m=7, r=37$ threshold rescue from $>200\times$ deficit to $>3p$ plus $1$-bit compression at $r\in\{85, 51\}$ (Theorem~\ref{thm:eis_density}), and obtain exact-counting mixed BTNs with $\Delta^{10}\le |E|^9$ (Theorem~\ref{thm:eis_btn}).
-\item \textbf{Universal Degree-3 BTN Compiler, Pseudo-Mersenne RNS Library, and Gate-Complexity Separation (Section~\ref{sec:gate_btn}):} Using our generic daisy-chain compiler (\texttt{CheckedDAG.\allowbreak toDegree3BTN}: $\Delta \le 3$, truth-table size $\le 8$, $|E| = 2 + n_{\mathrm{in}} + 7 n_{\mathrm{gates}} + 3 n_{\mathrm{checks}}$; Theorem~\ref{thm:deg3_compiler}) and verified $2$-fold $64$-bit pseudo-Mersenne arithmetic library, we compile factored $17/35/59$-multiplication RNS evaluators into concrete degree-$3$ \texttt{secp256k1} BTNs (\texttt{qrrDeg3BTN\_\{3,5,7\}}, Theorem~\ref{thm:qrr_deg3}) with $6.56\mathrm{M}/12.34\mathrm{M}/20.02\mathrm{M}$ gates and prove $47\times/42\times/36\times$ (schoolbook) and $26\times/23\times/20\times$ (Karatsuba-2 lower bound) gate-complexity separation over functional square-root + projective EC circuits (Theorem~\ref{thm:gate_separation}).
-\item \textbf{Empirical Verification, $E/\F_{43}$ Witness, and $\Omega(b)$ Treewidth Barrier (Sections~\ref{sec:empirical} and~\ref{sec:f43}):} Beyond the $E/\F_{43}$ kernel witness (Proposition~\ref{prop:f43_example}), native C\#/.NET runs show mixed-coset surjectivity gains up to $23\times$ over $p\equiv 7\pmod{12}$, zero discrepancies across $30$ exact RNS vs.\ $E(\F_p)$ counts, and an $\Omega(b)$ global treewidth and CRT-cut barrier at scaled $b\in\{8,\dots,32\}$ (Table~\ref{tab:scaled_tw}).
+\item \textbf{Homogeneous and $3^m$-Fold Mixed-Coset Eisenstein QRR--RNS (Sections~\ref{sec:glv} and~\ref{sec:eisenstein_glv}):} After proving $\Z[\zeta_3]$-orbit symmetry and coset disjointness $0 < x^2+xy+y^2 < 3(2^r)^2 \le p_{\mathrm{secp}}$ ($r \le 127$, Theorem~\ref{thm:glv_orbit}), we prove that naive mixed GLV coordinates overflow $M_9$ even at $m=3$ (\texttt{naive\_glv\_rep\_overflow}, Proposition~\ref{prop:eis_overflow}), eliminate overflow via symbolic $\Z[\omega]$-ring reduction with tight bounds $B_{\max}\in\{12,8,24,15,23\}$ (Theorem~\ref{thm:eis_bounds}), prove $(3^7)$-fold combinatorial candidate abscissa-tuple threshold crossing at $m=7, r=37$ from $>200\times$ below $p_{\mathrm{secp}}$ to $>3p_{\mathrm{secp}}$ plus $1$-bit compression at $r\in\{85, 51\}$ (Theorem~\ref{thm:eis_density}; distinct from actual curve-point relation counts), and obtain word-level exact-counting mixed BTNs with $\Delta^{10}\le |E|^9$ (Theorem~\ref{thm:eis_btn}).
+\item \textbf{Universal Degree-3 BTN Compiler, Pseudo-Mersenne RNS Library, and Cost-Model Comparisons (Section~\ref{sec:gate_btn}):} Using our generic daisy-chain compiler (\texttt{CheckedDAG.\allowbreak toDegree3BTN}: $\Delta \le 3$, truth-table size $\le 8$, $|E| = 2 + n_{\mathrm{in}} + 7 n_{\mathrm{gates}} + 3 n_{\mathrm{checks}}$; Theorem~\ref{thm:deg3_compiler}) and verified $2$-fold $64$-bit pseudo-Mersenne arithmetic library, we compile the \emph{ordinary single-coset} $17/35/59$-multiplication RNS evaluators (\texttt{L3/L5/L7}, kept distinct from Section~\ref{sec:eisenstein_glv}'s mixed-coset systems) into concrete degree-$3$ \texttt{secp256k1} BTNs (\texttt{qrrDeg3BTN\_\{3,5,7\}}, Theorem~\ref{thm:qrr_deg3}) with $6.56\mathrm{M}/12.34\mathrm{M}/20.02\mathrm{M}$ gates and prove machine-checked numerical inequalities against specified arithmetic cost models---$47.42\times/42.23\times/36.50\times$ (schoolbook functional EC), $26.68\times/23.76\times/20.53\times$ (Karatsuba-2 functional EC), and $2.10\times/2.07\times/1.87\times$ (relational Jacobian schoolbook)---via \texttt{simp} and \texttt{norm\_num}, rather than general circuit lower bounds (Theorem~\ref{thm:gate_separation}).
+\item \textbf{Empirical Validation, $E/\F_{43}$ Witness, and Surrogate-Graph Treewidth (Sections~\ref{sec:empirical} and~\ref{sec:f43}):} Beyond the $E/\F_{43}$ kernel witness (Proposition~\ref{prop:f43_example}), native C\#/.NET runs show maximum finite mixed-coset coverage ratios up to $23.00\times$ over $p\equiv 7\pmod{12}$ (with \texttt{NA} when ordinary coverage is $0$), zero discrepancies across $30$ exact RNS vs.\ $E(\F_p)$ counts, and empirical treewidth / separator observations on a synthetic surrogate witness graph across six finite sizes $b\in\{8,\dots,32\}$ consistent with linear growth in $b$ (not a proven asymptotic lower bound for \texttt{qrrDeg3BTN\_m}; Table~\ref{tab:scaled_tw}).
 \end{enumerate}
 
 \begin{figure}[ht]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  box/.style={draw=#1!60!black, fill=#1!6, rounded corners=3pt, thick, align=center, inner sep=5pt, font=\footnotesize},
+  box/.style={draw=#1!60!black, fill=#1!6, rounded corners=3pt, thick, align=center, inner sep=4.5pt, font=\footnotesize},
   arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
   biarr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, draw=blue!60!black},
   elbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt},
@@ -117,11 +117,16 @@ automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q
   \node[box=blue] (rel) {$\cR_{m,r}(R)$\\Ordered $r$-bit\\$\sum P_i = R$};
   \node[box=blue, right=of rel] (qrr) {\textbf{Uncollapsed QRR}\\(H1)--(H2) in $m$ aux.\\$\deg_{(a,b)}\le 2$, $0$ QR};
   \node[box=teal, above right=7mm and 15mm of qrr] (half) {\textbf{Degree Separation}\\$\operatorname{approxSqrt}_d$: $4d \in \{8,12,16\}$\\ {\scriptsize (H1) $m{=}3$: $\deg_{b_0}=4 < 8$}};
-  \node[box=orange, below right=7mm and 15mm of qrr] (lint) {\textbf{Integer $L^{(m)}_k$ / $\Z[\omega]$}\\$|L^{(m)}_k| < B_{\max} p^2$\\$B_{\max}\in\{12,8,24,15,23\}$};
+  \node[box=orange, below right=7mm and 15mm of qrr] (lint) {\textbf{Ordinary $L^{(m)}_k$ in $\Z$}\\$|L^{(m)}_k| < B_{\max} p^2$\\$B_{\max}\in\{12,24,23\}$};
   \node[box=orange, right=11mm of lint] (rns) {\textbf{9-Prime 64-Bit RNS}\\$M > 48 p^2$\\Unique $q'_k \in [0, 2Bp)$};
-  \node[box=purple, right=14mm of rns] (btn) {\textbf{Fused / Split BTNs}\\$\Delta_{\mathrm{split}}^3 \le |E_{\mathrm{split}}|^2$\\ {\scriptsize Mixed GLV: $\Delta^{10}\le |E|^9$}};
-  \node[box=red, below=12mm of btn] (deg3) {\textbf{Degree-3 Gate BTN} (Thm~\ref{thm:qrr_deg3})\\$\Delta \le 3$, table $\le 8$, $6.56$--$20.02\mathrm{M}$ gates\\$47\times/42\times/36\times$ gate separation};
-  \node[box=violet, below=12mm of rel, xshift=10mm] (glv) {\textbf{$3^m$ Eisenstein GLV} (Thm~\ref{thm:eis_density})\\$m{=}7$ rescue ($>200\times$ to $>3p$)\\$r\in\{85,51\}$ compression};
+  \node[box=purple, right=14mm of rns] (btn) {\textbf{Ordinary Word/Bit BTNs}\\$\Delta_{\mathrm{split}}^3 \le |E_{\mathrm{split}}|^2$\\(Fused, Bit-Exp, Split)};
+  \node[box=red, below=14mm of btn] (deg3) {\textbf{Ordinary Deg-3 Gate BTN} (Thm~\ref{thm:qrr_deg3})\\$\Delta \le 3$, table $\le 8$, $6.56$--$20.02\mathrm{M}$ gates\\Model ratios $47.42\times / 26.68\times / 2.10\times$};
+  \node[box=violet, below=22mm of rel, xshift=2mm] (glv) {\textbf{$3^m$ Eisenstein GLV ($\Z[\omega]$)}\\$m{=}7$ cand.\ threshold rescue\\Comp.\ $r\in\{85,51\}$ (Thms~\ref{thm:eis_bounds}--\ref{thm:eis_density})};
+  \node[box=violet, right=10mm of glv] (mixbtn) {\textbf{Word-Level Mixed BTN}\\ \texttt{qrrMixedGLV\_*} (Thm~\ref{thm:eis_btn})\\$\Delta^{10}\le |E|^9$; not deg-3 compiled};
+  \node[box=gray, right=9mm of mixbtn] (prim)
+    {\textbf{Kernel Primality \& Audits}\\
+     \texttt{ChainTree} $N{\pm}1$ (Thm~\ref{thm:kernel_primality})\\
+     C\# $\#\mathsf{P}$ / surrogate-tw checks};
 
   \draw[biarr] (rel) -- node[elbl, above=2pt] {Thm~\ref{thm:qrr_bijection}} (qrr);
   \draw[biarr] (qrr.east) -- ++(5mm,0) |- node[elbl, pos=0.73, above=2pt] {Thms~\ref{thm:half_dim}--\ref{thm:degree_sep}} (half.west);
@@ -129,15 +134,12 @@ automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q
   \draw[biarr] (lint) -- node[elbl, above=2pt] {Thm~\ref{thm:rns_correctness}} (rns);
   \draw[biarr] (rns) -- node[elbl, above=2pt] {Cor~\ref{cor:z_eq_card}} (btn);
   \draw[biarr] (btn.south) -- node[elbl, right=2pt] {Thm~\ref{thm:deg3_compiler}} (deg3.north);
-  \draw[biarr] (glv.north) -- ++(0,3mm) -| (rel.south);
-
-  \node[box=gray, below=12mm of lint, xshift=4mm] (prim)
-    {\textbf{Kernel Primality \& Audits (Thm~\ref{thm:kernel_primality})}\\
-     \texttt{ChainTree} $N\pm 1$ + C\# $\#\mathsf{P}$ / $\Omega(b)$-tw checks};
-  \draw[arr, dashed, draw=gray!65!black] (prim.north) -- ++(0,3mm) -| (rns.south);
+  \draw[biarr] (glv.north) -- node[elbl, right=2pt] {Separate branch} (rel.south);
+  \draw[biarr] (glv.east) -- node[elbl, above=2pt] {Thm~\ref{thm:eis_btn}} (mixbtn.west);
+  \draw[arr, dashed, draw=gray!65!black] (prim.north) -- ++(0,4mm) -| (rns.south);
 \end{tikzpicture}%
 }
-\caption{Overview of the mixed-coset Eisenstein QRR--RNS compilation pipeline, degree-3 gate-level BTN compiler, and formal/empirical verification across 14 Lean~4 modules.}
+\caption{Overview of the ordinary single-coset QRR--RNS to degree-3 gate-BTN pipeline (top/right), the separate word-level mixed-coset Eisenstein GLV branch (bottom-left), and kernel/benchmark audits across 14 Lean~4 modules.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -146,7 +148,7 @@ In Section~\ref{sec:semaev2term} and Theorem~\ref{thm:semaev_collinear}, points 
 \end{remark}
 
 \paragraph{\textbf{Scope and Non-Claims.}}
-This work proves \emph{exact algebraic, decision, $\#\mathsf{P}$-preserving counting, and gate-complexity separations}. Consistent with Dias--Lima~\cite{diasLima2026} and Akshima et al.~\cite{akshima2026ecdlp}, our concrete \texttt{secp256k1} networks lie orders of magnitude below asymptotic sub-exponential crossover thresholds; while \texttt{qrrDeg3BTN\_m} eliminates the implicit $448$--$1283$-bit constraint tensors into degree-$3$ Boolean gates (table size $\le 8$), Section~\ref{sec:empirical} explicitly confirms the surviving $\Omega(b)$ global CRT cutwidth and treewidth barrier. No practical attack on \texttt{secp256k1} is claimed; see Section~\ref{sec:limitations}.
+This work proves \emph{exact algebraic, decision, $\#\mathsf{P}$-preserving counting equivalences, and machine-checked gate-count comparisons against specified arithmetic cost models}. Consistent with Dias--Lima~\cite{diasLima2026}, Akshima et al.~\cite{akshima2026ecdlp}, and Liu--Zhang--Ren~\cite{liuZhangRen2026}, our concrete \texttt{secp256k1} networks lie orders of magnitude below asymptotic sub-exponential crossover thresholds. Moreover, \texttt{qrrDeg3BTN\_m} compiles only the ordinary single-coset QRR system (separate from the word-level mixed-coset BTNs), and Section~\ref{sec:empirical} reports empirical treewidth observations on a synthetic surrogate witness graph over six finite sizes rather than a proven asymptotic lower bound for the actual BTN. No practical attack on \texttt{secp256k1} is claimed; see Section~\ref{sec:limitations}.
 
 \section{Exact 2-Term Symmetric Semaev Identity (\texorpdfstring{$m=2$}{m=2})}\label{sec:semaev2term}
 
@@ -671,7 +673,7 @@ so explicit lookup tables for \texttt{eqCheck} tensors cannot fit below the grou
 
 \section{\texorpdfstring{$3^m$}{3\^{}m}-Fold Mixed-Coset Eisenstein QRR--RNS Theory}\label{sec:eisenstein_glv}
 
-Section~\ref{sec:glv} treated $3$-coset orbits homogeneously---every summand $P_i$ lay in the same rotated coset $F_k$. Under homogeneous $3$-coset GLV at $(m,r) = (7,37)$, however, total relation density $3\binom{2^{37}-1}{7}$ still lies $>200\times$ below $p_{\mathrm{secp}}$. Allowing independent coset selectors $k = (k_0,\dots,k_{m-1}) \in \{0,1,2\}^m$ enlarges the search space to $3^m$-fold mixed decompositions across $(F_0 \sqcup F_1 \sqcup F_2)^m$, but creates an immediate arithmetic obstruction under RNS lifting.
+Section~\ref{sec:glv} treated $3$-coset orbits homogeneously---every summand $P_i$ lay in the same rotated coset $F_k$. Under homogeneous $3$-coset GLV at $(m,r) = (7,37)$, however, even the combinatorial candidate abscissa-tuple count $3\binom{2^{37}-1}{7}$ still lies $>200\times$ below $p_{\mathrm{secp}}$. Allowing independent coset selectors $k = (k_0,\dots,k_{m-1}) \in \{0,1,2\}^m$ enlarges the candidate search space to $3^m$-fold mixed tuples across $(F_0 \sqcup F_1 \sqcup F_2)^m$, creating an immediate arithmetic obstruction under RNS lifting.
 
 \subsection{Dynamic-Range Overflow and Symbolic \texorpdfstring{$\Z[\omega]$}{Z[omega]} Reduction}\label{subsec:eis_overflow}
 
@@ -694,22 +696,23 @@ B_{\max}(3,86)=12,\quad B_{\max}(3,85)=8,\quad B_{\max}(5,52)=24,\quad B_{\max}(
 
 Ordering mixed factor-base elements canonically by $k_i \cdot 2^r + x_i$ ($0 < x_i < 2^r$), the Eisenstein norm bound $3(2^r)^2 \le p_{\mathrm{secp}}$ ($r \le 127$) implies injectivity into distinct $\F_{p_{\mathrm{secp}}}$ abscissae (\texttt{mixed\_coset\_injective}).
 
-\begin{theorem}[$m=7$ Threshold Rescue \& $1$-Bit Factor-Base Compression; \texttt{mixed\_density\_*}]\label{thm:eis_density}
-Across \texttt{secp256k1}, single-coset (or homogeneous $3$-coset) combinatorial densities and $3^m$-fold mixed-coset densities satisfy:
+\begin{theorem}[$m=7$ Combinatorial Threshold Crossing \& $1$-Bit Compression; \texttt{mixed\_density\_*}]\label{thm:eis_density}
+Across \texttt{secp256k1}, single-coset (or homogeneous $3$-coset) combinatorial candidate abscissa-tuple counts and $3^m$-fold mixed-coset candidate counts satisfy:
 \begin{align*}
 \binom{2^{86}-1}{3} < p_{\mathrm{secp}} &\;\land\; 17\,p_{\mathrm{secp}} < \binom{3(2^{86}-1)}{3},
 & 10\binom{2^{85}-1}{3} < p_{\mathrm{secp}} &\;\land\; 2\,p_{\mathrm{secp}} < \binom{3(2^{85}-1)}{3}, \\
 7\binom{2^{52}-1}{5} < p_{\mathrm{secp}} &\;\land\; 32\,p_{\mathrm{secp}} < \binom{3(2^{52}-1)}{5},
 & 200\binom{2^{51}-1}{5} < p_{\mathrm{secp}} &\;\land\; p_{\mathrm{secp}} < \binom{3(2^{51}-1)}{5},
 \end{align*}
-and at $m = 7, r = 37$, homogeneous $3$-coset GLV is sub-threshold by more than $200\times$ whereas mixed-coset Eisenstein GLV crosses above $3p_{\mathrm{secp}}$:
+and at $m = 7, r = 37$, homogeneous $3$-coset candidate tuple counts lie $>200\times$ below $p_{\mathrm{secp}}$ whereas mixed-coset candidate tuple counts cross above $3p_{\mathrm{secp}}$:
 \[
 200 \cdot 3\binom{2^{37}-1}{7} < p_{\mathrm{secp}} \qquad\text{and}\qquad 3\,p_{\mathrm{secp}} < \binom{3(2^{37}-1)}{7}.
 \]
+(As noted in Section~\ref{sec:limitations}, these are strictly combinatorial candidate abscissa-tuple inequalities rather than actual on-curve point counts or guaranteed relation existence for a fixed target~$R$.)
 \end{theorem}
 
-\begin{theorem}[Exact Mixed-Coset BTN Metrics and Partition Function; \texttt{qrrMixedGLV\_*}]\label{thm:eis_btn}
-Adding only $20m$ binary selector wires yields exact-counting BTNs \texttt{qrrMixedGLV\_*} with $Z = |\mathrm{MixedCosetDecomps}_{r,m}(R)|$ (all satisfying OpenAI's $\Delta^{10}\le |E|^9$ interface):
+\begin{theorem}[Word-Level Mixed-Coset BTN Metrics and Partition Function; \texttt{qrrMixedGLV\_*}]\label{thm:eis_btn}
+Adding only $20m$ binary selector wires yields exact-counting word-level BTNs \texttt{qrrMixedGLV\_*} with $Z = |\mathrm{MixedCosetDecomps}_{r,m}(R)|$ (all satisfying OpenAI's $\Delta^{10}\le |E|^9$ interface). These mixed-coset networks are formalized at the word-level RNS interface in \texttt{QRR/EisensteinGLV.lean} and are kept distinct from (not compiled into) the ordinary degree-$3$ gate networks of Section~\ref{sec:gate_btn}:
 \begin{center}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
@@ -724,9 +727,9 @@ $\Delta^{10} \le |E|^9$ & Verified & Verified & Verified & Verified & Verified \
 \end{center}
 \end{theorem}
 
-\section{Universal Degree-3 BTN Compiler and Gate-Complexity Separation}\label{sec:gate_btn}
+\section{Universal Degree-3 BTN Compiler and Machine-Checked Gate-Count Comparisons}\label{sec:gate_btn}
 
-Proposition~\ref{prop:rns_ops_barrier} leaves a concrete circuit-complexity challenge: explicit lookup tables for \texttt{mkQRRSplitBTN} exceed $p_{\mathrm{secp}}$. In \texttt{QRR/GateBTN.lean}, we resolve this constructively by building a verified gate-level Boolean compiler into $\Delta \le 3$ BTNs and proving strict gate-count separation over functional elliptic-curve verification circuits.
+Proposition~\ref{prop:rns_ops_barrier} leaves a concrete representation question: explicit lookup tables for \texttt{mkQRRSplitBTN} exceed $p_{\mathrm{secp}}$. In \texttt{QRR/GateBTN.lean}, we build a verified gate-level Boolean compiler into $\Delta \le 3$ BTNs, instantiate it on the \emph{ordinary single-coset} QRR residual systems (\texttt{L3/L5/L7}), and prove machine-checked numerical gate-count comparisons against specified EC arithmetic cost formulas.
 
 \subsection{Universal Daisy-Chain Degree-3 Compiler and Pseudo-Mersenne RNS Library}\label{subsec:deg3_compiler}
 
@@ -743,70 +746,74 @@ Every \texttt{CheckedDAG} compiles into a \texttt{BipartiteBTN} satisfying:
 
 Over this DAG abstraction, we construct and verify deterministic $2$-input Boolean circuits for ripple-carry addition ($5w$ gates), two's-complement subtraction and unsigned comparison ($6w$ and $6w+1$ gates), bitwise equality checks ($2w$ gates, $1$ check), multiplexers ($3w$ gates), schoolbook multipliers ($6 w_1 w_2$ gates), and exact $2$-fold pseudo-Mersenne arithmetic modulo $2^{64} - \delta$ ($0 < \delta < 2^{10}$): $65$-bit reduction \texttt{reduce65\_pm64\_DAG} ($582$ gates), $128$-bit modular reduction \texttt{mod128\_pm64\_DAG} ($5{,}772$ gates), modular add/sub ($902$/$960$ gates), and modular multiplication \texttt{modMul64\_DAG} ($30{,}348$ gates). Straight-line register programs \texttt{rnsProg3}, \texttt{rnsProg5}, and \texttt{rnsProg7} compile per-modulus factored QRR evaluations and shifted quotient checks via \texttt{compileRnsProg\_spec}, using $17$, $35$, and $59$ modular multiplications per modulus.
 
-\subsection{Concrete \texttt{secp256k1} Degree-3 BTNs and Circuit Separation}\label{subsec:gate_sep}
+\subsection{Concrete Ordinary \texttt{secp256k1} Degree-3 BTNs and Cost-Model Comparisons}\label{subsec:gate_sep}
 
-\begin{theorem}[End-to-End Degree-3 \texttt{secp256k1} BTNs; \texttt{qrrDeg3BTN\_*}]\label{thm:qrr_deg3}
-Instantiating Theorem~\ref{thm:deg3_compiler} across strict ordering, range checks, input reductions, and all $9$ RNS moduli produces \texttt{qrrDeg3BTN\_3}, \texttt{qrrDeg3BTN\_5}, and \texttt{qrrDeg3BTN\_7} with uniform degree $\Delta \le 3$, local table size $\le 8$, and exact $Z = |\cR_{m,r}(R)|$ (\texttt{qrrDeg3BTN\_*\_Z\_eq\_card\_relations}). Table~\ref{tab:gate_sep} summarizes exact gate, check, and edge counts.
+\begin{theorem}[End-to-End Ordinary Single-Coset Degree-3 \texttt{secp256k1} BTNs; \texttt{qrrDeg3BTN\_*}]\label{thm:qrr_deg3}
+Instantiating Theorem~\ref{thm:deg3_compiler} across strict ordering, range checks, input reductions, and all $9$ RNS moduli on the \emph{ordinary single-coset} QRR residual systems (\texttt{L3/L5/L7}, distinct from the mixed-coset systems of Section~\ref{sec:eisenstein_glv}) produces \texttt{qrrDeg3BTN\_3}, \texttt{qrrDeg3BTN\_5}, and \texttt{qrrDeg3BTN\_7} with uniform degree $\Delta \le 3$, local table size $\le 8$, and exact $Z = |\cR_{m,r}(R)|$ (\texttt{qrrDeg3BTN\_*\_Z\_eq\_card\_relations}). Table~\ref{tab:gate_sep} summarizes exact gate, check, and edge counts.
 \end{theorem}
 
-To measure relational QRR--RNS circuit efficiency against standard forward EC verification on \texttt{secp256k1}, observe that $(p_{\mathrm{secp}}+1)/4 = 2^{254} - 2^{30} - 244$ (\texttt{secp\_sqrt\_exp\_eq}). Recovering $m$ square roots $y_i = (x_i^3+7)^{(p+1)/4}$ and performing $m-1$ Jacobian additions ($12(m-1)$ $\F_p$-multiplications) requires at least $\mathrm{funcEcMuls}(m) = 255m + 12(m-1) + 2 \in \{791, 1325, 1859\}$ $256$-bit field multiplications, whereas witnessing $y_i$ externally (\texttt{relationalEcFpMuls}$(m) = 3m + 12(m-1) + 2 \in \{35, 65, 95\}$) still multiplies $256$-bit operands ($(\texttt{mulDAG 256 256}).\mathrm{nGates} = 393{,}216$; bilinear Karatsuba-2 lower bound $9 \cdot (\texttt{mulDAG 64 64}).\mathrm{nGates} = 221{,}184$).
+To situate the compiled ordinary QRR--RNS circuit gate counts $G_m = (\texttt{qrrCheckDAG\_m tp}).\mathrm{nGates}$ alongside standard forward elliptic-curve arithmetic formulas on \texttt{secp256k1}, recall that $(p_{\mathrm{secp}}+1)/4 = 2^{254} - 2^{30} - 244$ (\texttt{secp\_sqrt\_exp\_eq}). We define three explicit reference arithmetic cost models in \texttt{QRR/GateBTN.lean}:
+(i)~the \emph{functional EC schoolbook model}, multiplying $\mathrm{funcEcFpMuls}(m) := 255m + 12(m-1) + 2 \in \{791, 1325, 1859\}$ $256$-bit field multiplications (capturing $m$ square roots $y_i = (x_i^3+7)^{(p+1)/4}$ and $m-1$ Jacobian additions in standard square-and-multiply form without addition-chain optimizations) by our $256\times 256$-bit schoolbook multiplier $(\texttt{mulDAG 256 256}).\mathrm{nGates} = 393{,}216$;
+(ii)~the \emph{functional EC Karatsuba-2 reference model}, multiplying $\mathrm{funcEcFpMuls}(m)$ by $9 \cdot (\texttt{mulDAG 64 64}).\mathrm{nGates} = 221{,}184$ (9 bilinear $64$-bit products inside a single-level 2-way split, accounting only for quadratic-to-bilinear product gate counts and omitting addition/modular-reduction gates); and
+(iii)~the \emph{relational Jacobian schoolbook model}, multiplying $\mathrm{relationalEcFpMuls}(m) := 3m + 12(m-1) + 2 \in \{35, 65, 95\}$ (when $y_i$ are witnessed externally) by $393{,}216$.
+Crucially, Theorem~\ref{thm:gate_separation} establishes machine-checked numerical inequalities against these specific defined cost formulas (via \texttt{simp} and \texttt{norm\_num}); it does \emph{not} prove a general Boolean circuit lower bound over arbitrary elliptic-curve verification circuits.
 
-\begin{theorem}[Formal Gate-Complexity Separation; \texttt{qrr\_vs\_functional\_ec\_gate\_reduction}]\label{thm:gate_separation}
-Inside Lean~4, \texttt{qrrCheckDAG\_\{3,5,7\}} strictly achieve:
+\begin{theorem}[Machine-Checked Gate-Count Comparisons Against Specified Cost Models; \texttt{qrr\_vs\_functional\_ec\_gate\_reduction}]\label{thm:gate_separation}
+For the defined cost formulas above inside Lean~4, \texttt{qrrCheckDAG\_\{3,5,7\}} satisfy:
 \begin{align*}
 47\cdot G_3 &< 791 \cdot G_{\mathrm{sb}}, & 42\cdot G_5 &< 1325 \cdot G_{\mathrm{sb}}, & 36\cdot G_7 &< 1859 \cdot G_{\mathrm{sb}}, \\
 26\cdot G_3 &< 791 \cdot G_{\mathrm{kb}}, & 23\cdot G_5 &< 1325 \cdot G_{\mathrm{kb}}, & 20\cdot G_7 &< 1859 \cdot G_{\mathrm{kb}},
 \end{align*}
-and $G_m < \mathrm{relEcMuls}(m) \cdot G_{\mathrm{sb}}$ for $m\in\{3,5,7\}$, where $G_m = (\texttt{qrrCheckDAG\_m tp}).\mathrm{nGates}$, $G_{\mathrm{sb}} = 393{,}216$, and $G_{\mathrm{kb}} = 221{,}184$.
+and $G_m < \mathrm{relationalEcFpMuls}(m) \cdot G_{\mathrm{sb}}$ for $m\in\{3,5,7\}$, where $G_m = (\texttt{qrrCheckDAG\_m tp}).\mathrm{nGates}$, $G_{\mathrm{sb}} = 393{,}216$, and $G_{\mathrm{kb}} = 221{,}184$. Exact ratios against these cost models are $(47.42\times, 42.23\times, 36.50\times)$, $(26.68\times, 23.76\times, 20.53\times)$, and $(2.10\times, 2.07\times, 1.87\times)$ (Table~\ref{tab:gate_sep}).
 \end{theorem}
 
 \begin{table}[ht]
 \centering
-\caption{Lean-verified degree-$3$ \texttt{secp256k1} BTNs and formal gate-count separation factors vs.\ functional ($255m+12(m-1)+2$ muls) and relational ($3m+12(m-1)+2$ muls) $256$-bit EC circuits.}
+\caption{Lean-verified ordinary single-coset degree-$3$ \texttt{secp256k1} BTNs (\texttt{qrrDeg3BTN\_m}) and machine-checked gate-count comparisons against specified arithmetic cost models: functional schoolbook ($255m+12(m-1)+2$ muls $\times 393{,}216$), functional Karatsuba-2 ($221{,}184$ gates/mul), and relational Jacobian schoolbook ($3m+12(m-1)+2$ muls $\times 393{,}216$).}
 \label{tab:gate_sep}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rrrrrrrr@{}}
+\begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
-$m$ & \multicolumn{1}{c}{RNS Muls} & \multicolumn{1}{c}{RNS Gates/Mod} & \multicolumn{1}{c}{Total Gates $G_m$} & \multicolumn{1}{c}{Checks} & \multicolumn{1}{c}{Deg-3 Edges $|E|$} & \multicolumn{1}{c}{vs.\ Func EC} & \multicolumn{1}{c}{vs.\ Karatsuba-2} \\
+$m$ & \multicolumn{1}{c}{RNS Muls} & \multicolumn{1}{c}{RNS Gates/Mod} & \multicolumn{1}{c}{Total Gates $G_m$} & \multicolumn{1}{c}{Checks} & \multicolumn{1}{c}{Deg-3 Edges $|E|$} & \multicolumn{1}{c}{Func.\ SB Model} & \multicolumn{1}{c}{Func.\ KB-2 Model} & \multicolumn{1}{c}{Rel.\ SB Model} \\
 \midrule
-$3$ & $17$ & $542{,}508$ & $6{,}558{,}503$ & $56$ & $45{,}912{,}027$ & $>47\times$ ($47.42\times$) & $>26\times$ ($26.68\times$) \\
-$5$ & $35$ & $1{,}120{,}334$ & $12{,}336{,}769$ & $80$ & $86{,}360{,}999$ & $>42\times$ ($42.23\times$) & $>23\times$ ($23.76\times$) \\
-$7$ & $59$ & $1{,}893{,}050$ & $20{,}024{,}776$ & $104$ & $140{,}178{,}155$ & $>36\times$ ($36.50\times$) & $>20\times$ ($20.53\times$) \\
+$3$ & $17$ & $542{,}508$ & $6{,}558{,}503$ & $56$ & $45{,}912{,}027$ & $47.42\times$ & $26.68\times$ & $2.10\times$ \\
+$5$ & $35$ & $1{,}120{,}334$ & $12{,}336{,}769$ & $80$ & $86{,}360{,}999$ & $42.23\times$ & $23.76\times$ & $2.07\times$ \\
+$7$ & $59$ & $1{,}893{,}050$ & $20{,}024{,}776$ & $104$ & $140{,}178{,}155$ & $36.50\times$ & $20.53\times$ & $1.87\times$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{Empirical Validation and Global \texorpdfstring{$\Omega(b)$}{Omega(b)} Treewidth Barrier}\label{sec:empirical}
+\section{Empirical Validation and Surrogate-Graph Treewidth Observations}\label{sec:empirical}
 
-We complement our Lean~4 proofs with a self-contained offline C\#~5 benchmark suite (\texttt{benchmarks/\allowbreak QrrBtnBenchmark.cs}, deterministic seed \texttt{20261214}) covering mixed-coset surjectivity, exact QRR--RNS model counting, and scaled treewidth estimation.
+We complement our Lean~4 proofs with a self-contained offline C\#~5 benchmark suite (\texttt{benchmarks/\allowbreak QrrBtnBenchmark.cs}, deterministic seed \texttt{20261214}) covering mixed-coset surjectivity, exact QRR--RNS model counting, numerical formula cross-checks, and surrogate-graph treewidth measurements.
 
 \paragraph{\textbf{Mixed-Coset Surjectivity Gains (\texttt{results\_\allowbreak surjectivity.csv}).}}
-Across primes $p \equiv 7 \pmod{12}$ ($43 \le p \le 271$) in the pairwise-disjoint coset regime, exact group enumeration confirms sharp phase transitions where $3^m$-fold mixing yields full surjectivity while ordinary bases cover only $0$--$29\%$ of $E(\F_p)\setminus\{O\}$: e.g., at $p=67, m=5, X=6$ ($0\%$ vs.\ $100\%$, mean multiplicity $51.00$), $p=103, m=3, X=5$ ($7.27\%$ vs.\ $100\%$, $13.75\times$), $p=151, m=3, X=7$ ($6.06\%$ vs.\ $100\%$, $16.50\times$), $p=223, m=3, X=6$ ($12.75\%$ vs.\ $100\%$, $7.84\times$), and $p=271, m=3, X=7$ ($2.48\%$ vs.\ $57.02\%$, $23.00\times$).
+Across primes $p \equiv 7 \pmod{12}$ ($43 \le p \le 271$) in the pairwise-disjoint coset regime, exact group enumeration confirms sharp transitions where $3^m$-fold mixing yields high or full surjectivity while ordinary bases cover only $0$--$29\%$ of $E(\F_p)\setminus\{O\}$: e.g., at $p=67, m=5, X=6$ ($0$ vs.\ $78$ targets, $100\%$, mean multiplicity $51.00$), $p=103, m=3, X=5$ ($7.27\%$ vs.\ $100\%$, finite ratio $13.75\times$), $p=151, m=3, X=7$ ($6.06\%$ vs.\ $100\%$, finite ratio $16.50\times$), $p=223, m=3, X=6$ ($12.75\%$ vs.\ $100\%$, finite ratio $7.84\times$), and $p=271, m=3, X=7$ ($2.48\%$ vs.\ $57.02\%$, maximum finite measured ratio $23.00\times$). When ordinary coverage is $0$, the ratio is mathematically undefined and recorded as \texttt{NA} in \texttt{results\_surjectivity.csv} (rather than substituting the raw mixed target count).
 
 \paragraph{\textbf{Exact \texorpdfstring{$\#\mathsf{P}$}{\#P} RNS Verification (\texttt{results\_\allowbreak dpll\_\allowbreak counts.csv}).}}
 Over $30$ tests spanning $p\in\{43,67,79,103,127\}$ (both ordinary and mixed Eisenstein modes, including non-factor-base targets $R=(17,12), (42,36)$ at $p=43$ and $R=(53,7)$ at $p=103$), backtracking strictly via integer RNS congruences and shifted quotient bounds matches exhaustive $E(\F_p)$ enumeration with \textbf{zero discrepancies} on all $30$ runs (e.g., $p=43, R=(42,36)$ gives $0$ ordinary vs.\ $1$ mixed; $p=103, R=(53,7)$ gives $2$ vs.\ $100$).
 
-\paragraph{\textbf{Scaled \texorpdfstring{$\Omega(b)$}{Omega(b)} Treewidth Barrier (\texttt{results\_\allowbreak gate\_\allowbreak treewidth.\allowbreak csv}).}}
-While \texttt{toDegree3BTN} caps local degree at $\Delta = 3$, Table~\ref{tab:scaled_tw} evaluates the bit-exposed RNS witness primal graph at $b\in\{8,12,16,20,24,32\}$ ($m=3$). Both Min-Fill treewidth upper bounds (\texttt{tw\_minfill} $= 21$--$50$, $\approx 1.56b$--$2.63b$), MMD+ degeneracy lower bounds (\texttt{tw\_mmd\_lb} $= 12$--$25$, $\approx 0.78b$--$1.50b$), and balanced CRT vertex separators (\texttt{crt\_cut\_bits} $= 28$--$105$) grow linearly as $\Omega(b)$, pinpointing why constant local degree does not defeat exponential contraction complexity.
+\paragraph{\textbf{Formula Cross-Checks and Surrogate-Graph Treewidth (\texttt{results\_\allowbreak gate\_\allowbreak treewidth.\allowbreak csv}).}}
+In \texttt{results\_gate\_treewidth.csv}, Part~A (\texttt{secp256k1\_lean\_formula\_crosscheck}) algebraically cross-checks the closed-form gate, check, edge, and cost-model ratio formulas verified in \texttt{QRR/GateBTN.lean} rather than constructing or simulating the full $6.56\mathrm{M}$--$20.02\mathrm{M}$-gate circuits in C\# (circuit semantics are verified inside Lean~4). Part~B (\texttt{scaled\_surrogate\_treewidth}) evaluates a \emph{synthetic surrogate witness graph} across six finite bit-widths $b\in\{8,12,16,20,24,32\}$ ($m=3$), constructed via deterministic PRNG-shifted residue-lane couplings (\texttt{BuildScaledQrrRnsPrimalGraph}) rather than extracting the exact incidence graph of the Lean-verified \texttt{qrrDeg3BTN\_m} network. Across these six finite sizes (Table~\ref{tab:scaled_tw}), Min-Fill treewidth upper bounds (\texttt{tw\_minfill} $= 21$--$50$), MMD+ degeneracy lower bounds on the surrogate graph (\texttt{tw\_mmd\_lb} $= 12$--$25$, $\approx 0.781b$--$1.500b$), and balanced witness-cut separators (\texttt{crt\_cut\_bits} $= 28$--$105$) are consistent with linear growth in $b$ across the tested sizes; these empirical surrogate observations do \emph{not} constitute a proven asymptotic lower bound for the actual Lean-verified BTN.
 
 \begin{table}[ht]
 \centering
-\caption{Selected empirical benchmarks from \texttt{results\_surjectivity.csv} and scaled witness primal-graph treewidth / CRT-cutwidth from \texttt{results\_gate\_treewidth.csv} ($\Delta=3$ locally, $\Omega(b)$ globally).}
+\caption{Selected empirical benchmarks from \texttt{results\_surjectivity.csv} (\texttt{NA} when ordinary coverage is $0$, shown as target count transitions) and surrogate witness-graph measurements from \texttt{results\_gate\_treewidth.csv} across six finite sizes.}
 \label{tab:scaled_tw}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rrrrrr|rrrrrrr@{}}
 \toprule
-\multicolumn{6}{c|}{Mixed-GLV vs.\ Ordinary Surjectivity ($m=3/5$)} & \multicolumn{7}{c}{Scaled RNS Primal Graph ($\Delta=3$, $m=3$)} \\
-$p$ & $m$ & $X$ & Ord.\ Cov. & Mix.\ Cov. & Gain & $b$ & $n_{\mathrm{bits}}$ & $|E_{\mathrm{prim}}|$ & $\mathrm{tw}_{\mathrm{MF}}$ & $\mathrm{tw}_{\mathrm{MMD+}}$ & $\mathrm{cut}_{\mathrm{CRT}}$ & $\mathrm{tw}_{\mathrm{MMD+}}/b$ \\
+\multicolumn{6}{c|}{Mixed-GLV vs.\ Ordinary Surjectivity ($m=3/5$)} & \multicolumn{7}{c}{Synthetic Surrogate Witness Graph ($m=3$, 6 finite sizes)} \\
+$p$ & $m$ & $X$ & Ord.\ Cov. & Mix.\ Cov. & Ratio / Trans. & $b$ & $n_{\mathrm{bits}}$ & $|E_{\mathrm{prim}}|$ & $\mathrm{tw}_{\mathrm{MF}}$ & $\mathrm{tw}_{\mathrm{MMD+}}$ & $\mathrm{cut}_{\mathrm{CRT}}$ & $\mathrm{tw}_{\mathrm{MMD+}}/b$ \\
 \midrule
-$67$ & $5$ & $6$ & $0.0000$ & $1.0000$ & $0{\to}78$ & $8$ & $98$ & $257$ & $21$ & $12$ & $28$ & $1.500$ \\
+$67$ & $5$ & $6$ & $0.0000$ & $1.0000$ & $0{\to}78$ (\texttt{NA}) & $8$ & $98$ & $257$ & $21$ & $12$ & $28$ & $1.500$ \\
 $103$ & $3$ & $5$ & $0.0727$ & $1.0000$ & $13.75\times$ & $12$ & $133$ & $360$ & $22$ & $13$ & $41$ & $1.083$ \\
-$127$ & $5$ & $6$ & $0.0000$ & $1.0000$ & $0{\to}126$ & $16$ & $171$ & $550$ & $36$ & $18$ & $50$ & $1.125$ \\
+$127$ & $5$ & $6$ & $0.0000$ & $1.0000$ & $0{\to}126$ (\texttt{NA}) & $16$ & $171$ & $550$ & $36$ & $18$ & $50$ & $1.125$ \\
 $151$ & $3$ & $7$ & $0.0606$ & $1.0000$ & $16.50\times$ & $20$ & $206$ & $669$ & $41$ & $19$ & $64$ & $0.950$ \\
 $223$ & $3$ & $6$ & $0.1275$ & $1.0000$ & $7.84\times$ & $24$ & $241$ & $788$ & $39$ & $20$ & $78$ & $0.833$ \\
 $271$ & $3$ & $7$ & $0.0248$ & $0.5702$ & $23.00\times$ & $32$ & $314$ & $1113$ & $50$ & $25$ & $105$ & $0.781$ \\
@@ -896,7 +903,7 @@ Running \texttt{lake build QRR} succeeded with exit code~$0$ across $2{,}038$ jo
 
 \subsection{Artifact Structure and Reproducibility}\label{subsec:repro}
 
-The standalone Lean~4 formalization, native C\# benchmark suite, and paper sources are archived at \url{https://github.com/Danonika/qrr-rns-secp256k1}, pinned to \texttt{leanprover/\allowbreak lean4:v4.34.1} (\texttt{lean-toolchain}) and Mathlib revision \texttt{d13f23b723b8a846827a\allowbreak 245b89c10fc7d3f11612} (\texttt{lakefile.lean}, \texttt{lake-manifest.json}). Table~\ref{tab:artifact_metrics} summarizes the exact line counts and declaration inventory across the $16$ Lean source files ($19{,}665$ lines total, $19{,}462$ lines across the $14$ \texttt{QRR/*.lean} modules, $664$ theorems/lemmas, $436$ definitions/structures/instances). Independent verification reproduces via:
+The standalone Lean~4 formalization, native C\# benchmark suite, and paper sources are archived at \url{https://github.com/Danonika/qrr-rns-secp256k1}, pinned to \texttt{leanprover/\allowbreak lean4:v4.34.1} (\texttt{lean-toolchain}) and Mathlib revision \texttt{d13f23b723b8a846827a\allowbreak 245b89c10fc7d3f11612} (\texttt{lakefile.lean}, \texttt{lake-manifest.json}). Table~\ref{tab:artifact_metrics} summarizes the exact line counts and declaration inventory across the $16$ Lean source files ($19{,}677$ lines total, $19{,}474$ lines across the $14$ \texttt{QRR/*.lean} modules, $664$ theorems/lemmas, $436$ definitions/structures/instances). Independent verification reproduces via:
 \begin{verbatim}
 lake exe cache get
 lake build QRR
@@ -926,11 +933,11 @@ File & Lines & Theorems / Lemmas & Defs / Structs / Insts \\
 \texttt{QRR/GLV.lean} & $1{,}336$ & $60$ & $19$ \\
 \texttt{QRR/DegreeSep.lean} & $1{,}017$ & $19$ & $9$ \\
 \texttt{QRR/BTNPareto.lean} & $1{,}009$ & $27$ & $20$ \\
-\texttt{QRR/EisensteinGLV.lean} & $2{,}380$ & $68$ & $47$ \\
-\texttt{QRR/GateBTN.lean} & $6{,}971$ & $221$ & $155$ \\
+\texttt{QRR/EisensteinGLV.lean} & $2{,}386$ & $68$ & $47$ \\
+\texttt{QRR/GateBTN.lean} & $6{,}977$ & $221$ & $155$ \\
 \texttt{scripts/audit\_qrr\_axioms.lean} & $189$ & $0$ & $0$ \\
 \midrule
-\textbf{Total} & $\mathbf{19{,}665}$ & $\mathbf{664}$ & $\mathbf{436}$ \\
+\textbf{Total} & $\mathbf{19{,}677}$ & $\mathbf{664}$ & $\mathbf{436}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -939,20 +946,21 @@ File & Lines & Theorems / Lemmas & Defs / Structs / Insts \\
 \section{Related Work}\label{sec:related_work}
 
 \paragraph{\textbf{Summation-Polynomial Index Calculus and Divisor Norms.}}
-Elliptic-curve index calculus was initiated by Semaev~\cite{semaev2004} via summation polynomials and developed by Gaudry~\cite{gaudry2009}, Diem~\cite{diem2011}, and Joux--Vitse~\cite{jouxVitse2013}, while Galbraith--Gebregiyorgis~\cite{galbraithGebregiyorgis2015} studied coordinate encodings in characteristic two. Crucially, Proposition~5 of Joux and Vitse (ePrint~2010/157;~\cite{jouxVitse2013}) already forms $g(x,y) = P(x) + Q(x)y$, computes $P(x)^2 - (x^3+ax+b)Q(x)^2$, and matches coefficients with elementary symmetric polynomials before running $F_4$ Gr{\"o}bner bases over extension fields. Specializing $(a,b)=(0,7)$ and adjoining $-R$ produces our~\eqref{eq:H2}, with~\eqref{eq:H1} fixing the target sign. Rather than claiming this base divisor norm identity itself as new algebra, our mathematical novelty builds beyond it in three directions: (i) $3^m$-fold mixed-coset Eisenstein $\Z[\omega]$ QRR--RNS lifting rescuing $m=7,r=37$ without dynamic-range overflow (Theorem~\ref{thm:eis_density}), (ii) end-to-end compilation to degree-$3$ Boolean BTNs with $47\times/42\times/36\times$ gate separation over functional EC verification (Theorems~\ref{thm:qrr_deg3}--\ref{thm:gate_separation}), and (iii) complete Lean~4 verification through Mathlib's class group, $4d$-vs-$4$ degree separation, and kernel-certified Morrison/Pocklington primality.
+Elliptic-curve index calculus was initiated by Semaev~\cite{semaev2004} via summation polynomials and developed by Gaudry~\cite{gaudry2009}, Diem~\cite{diem2011}, and Joux--Vitse~\cite{jouxVitse2013}, while Galbraith--Gebregiyorgis~\cite{galbraithGebregiyorgis2015} studied coordinate encodings in characteristic two. Crucially, Proposition~5 of Joux and Vitse (ePrint~2010/157;~\cite{jouxVitse2013}) already forms $g(x,y) = P(x) + Q(x)y$, computes $P(x)^2 - (x^3+ax+b)Q(x)^2$, and matches coefficients with elementary symmetric polynomials before running $F_4$ Gr{\"o}bner bases over extension fields. Specializing $(a,b)=(0,7)$ and adjoining $-R$ produces our~\eqref{eq:H2}, with~\eqref{eq:H1} fixing the target sign. Rather than claiming this base divisor norm identity itself as new algebra, our contributions build beyond it in three directions: (i) $3^m$-fold mixed-coset Eisenstein $\Z[\omega]$ QRR--RNS lifting expanding combinatorial candidate counts without dynamic-range overflow (Theorems~\ref{thm:eis_bounds}--\ref{thm:eis_btn}), (ii) end-to-end compilation of the ordinary single-coset QRR system into degree-$3$ Boolean BTNs with machine-checked gate-count comparisons against specified arithmetic cost models (Theorems~\ref{thm:qrr_deg3}--\ref{thm:gate_separation}), and (iii) complete Lean~4 verification through Mathlib's class group, $4d$-vs-$4$ fixed-$x$ degree separation, and kernel-certified Morrison/Pocklington primality.
 
-\paragraph{\textbf{ETH, Boolean Tensor Contraction, and Asymptotic ECDLP Reductions (Late 2026).}}
-In October 2026, OpenAI~\cite{openai2026eth} and Anthropic~\cite{anthropic2026eth} independently presented Lean~4-verified sub-exponential contraction and interpolation algorithms refuting the Exponential Time Hypothesis (ETH); in particular, Theorem~D.1 of OpenAI's Appendix~D proves deterministic polynomial-space exact counting for Bipartite BTNs satisfying $\Delta \le \lceil |E|^{9/10}\rceil$, building upon the classical Holant / $\#\mathsf{CSP}$ framework~\cite{caiLuXia2011}. Shortly thereafter, Akshima et al.~\cite{akshima2026ecdlp} applied BTN contraction to prove an asymptotic $2^{O(b/(\log b)^{1/4})}$ \textsc{ECDLP} algorithm over $b$-bit prime fields using random-hash factor bases, while Dias and Lima~\cite{diasLima2026} quantified the enormous crossover thresholds governing OpenAI's contraction constants. Our work complements Akshima et al.~\cite{akshima2026ecdlp} along four concrete axes: (i) algebraic QRR--RNS arithmetic avoids random-hash circuits and explicit Legendre checks on \texttt{secp256k1}; (ii) \texttt{mkQRRSplitBTN} maps the word/equation Pareto frontier down to $\Delta \le |E|^{2/3}$, while \texttt{CheckedDAG.toDegree3BTN} pushes all the way to constant local degree $\Delta \le 3$ (truth-table size $\le 8$) with $47\times/42\times/36\times$ fewer gates than functional EC circuits; (iii) mixed-coset Eisenstein GLV rescues $m=7, r=37$ without overflowing $M_9$; and (iv) every mathematical step and empirical validation table is unconditionally checked without \texttt{native\_decide}.
+\paragraph{\textbf{ETH, Boolean Tensor Contraction, and Asymptotic DLP/ECDLP Reductions (Late 2026).}}
+In October 2026, OpenAI~\cite{openai2026eth} and Anthropic~\cite{anthropic2026eth} independently presented Lean~4-verified sub-exponential contraction and interpolation algorithms refuting the Exponential Time Hypothesis (ETH); in particular, Theorem~D.1 of OpenAI's Appendix~D proves deterministic polynomial-space exact counting for Bipartite BTNs satisfying $\Delta \le \lceil |E|^{9/10}\rceil$, building upon the classical Holant / $\#\mathsf{CSP}$ framework~\cite{caiLuXia2011}. Shortly thereafter, Akshima et al.~\cite{akshima2026ecdlp} applied BTN contraction to prove an asymptotic $2^{O(b/(\log b)^{1/4})}$ \textsc{ECDLP} algorithm over $b$-bit prime fields using random-hash factor bases, and Liu, Zhang, and Ren~\cite{liuZhangRen2026} (ePrint~2026/3020, November~2026) presented a uniform deterministic Turing machine solving \textsc{DLP} in $\F_p^\times$ and \textsc{ECDLP} on prime-order curves over $\F_p$ in worst-case time $2^{O(b/\sqrt{\log\log b})} = p^{o(1)}$ without randomness, GRH, or smoothness heuristics---combining deterministic affine-interval factor bases with terminal-preserving partial contraction conditional on OpenAI's Cauchy--Hermite BTN construction---while Dias and Lima~\cite{diasLima2026} quantified the enormous crossover thresholds governing OpenAI's contraction constants. Our work complements Akshima et al.~\cite{akshima2026ecdlp} and Liu--Zhang--Ren~\cite{liuZhangRen2026} along four concrete axes: (i) algebraic QRR--RNS arithmetic avoids random-hash circuits and explicit Legendre checks on \texttt{secp256k1}; (ii) \texttt{mkQRRSplitBTN} maps the word/equation Pareto frontier down to $\Delta \le |E|^{2/3}$, while \texttt{CheckedDAG.toDegree3BTN} compiles the ordinary single-coset QRR system all the way to constant local degree $\Delta \le 3$ (truth-table size $\le 8$) with $47.42\times/42.23\times/36.50\times$ fewer gates than our schoolbook functional EC cost model; (iii) mixed-coset Eisenstein GLV expands combinatorial candidate counts past threshold at $m=7, r=37$ without overflowing $M_9$; and (iv) every mathematical step is unconditionally kernel-checked without \texttt{native\_decide}.
 
 \section{Scope, Limitations, and Non-Claims}\label{sec:limitations}
 
-To position our formalization and empirical results accurately alongside late-2026 complexity and cryptanalytic developments, we state five explicit boundaries:
+To position our formalization and empirical results accurately alongside late-2026 complexity and cryptanalytic developments, we state six explicit boundaries:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
 \item \textbf{Exact Counting Reduction Only (Theorem~D.1 Treated Externally):} Corollary~\ref{cor:z_eq_card}, Theorem~\ref{thm:glv_orbit}, Theorem~\ref{thm:eis_btn}, and Theorem~\ref{thm:qrr_deg3} establish exact algebraic, decision, and $\#\mathsf{P}$-preserving counting equivalences between point decompositions and BTN partition functions. We do not re-formalize OpenAI's Theorem~D.1 contraction runtime itself inside Lean~4; rather, we prove all degree-to-edge hypotheses required by that interface ($\Delta^{10} \le |E|^9$, $\Delta^3 \le |E|^2$ for \texttt{mkQRRSplitBTN}, and uniform $\Delta \le 3$ for \texttt{qrrDeg3BTN\_m}).
-\item \textbf{Far Below Asymptotic Crossover and Global $\Omega(b)$ Treewidth:} As shown by Dias--Lima~\cite{diasLima2026} and Akshima et al.~\cite{akshima2026ecdlp}, asymptotic BTN contraction outperforms generic methods only at astronomical network scales ($|E| \gg 2^{2^{17}}$ or $n \gtrsim 10^{32}$). Moreover, although \texttt{qrrDeg3BTN\_m} eliminates the $2^{448} > p_{\mathrm{secp}}$ local truth-table barrier down to $\Delta \le 3$ (table size $\le 8$), Section~\ref{sec:empirical} shows that the global witness primal graph still exhibits $\Omega(b)$ treewidth and CRT cutwidth.
-\item \textbf{Explicit-Table Barrier on Uncompiled BTNs vs.\ Edge Expansion on Degree-3 BTNs:} High-degree check nodes in \texttt{mkQRRBTN}/\texttt{mkQRRSplitBTN} ($\Delta_{\mathrm{split}} \in \{448, 644, 771\}$) exceed $2^{256}$ as explicit truth tables (Proposition~\ref{prop:rns_ops_barrier}), whereas compiling all $64$-bit pseudo-Mersenne arithmetic into \texttt{qrrDeg3BTN\_m} expands edges from $10^4$--$10^5$ to $4.59\times 10^7$--$1.40\times 10^8$ while bounding every local tensor at $8$ entries.
+\item \textbf{Far Below Asymptotic Crossover and Surrogate-Graph Treewidth Observations:} As shown by Dias--Lima~\cite{diasLima2026}, Akshima et al.~\cite{akshima2026ecdlp}, and evaluations of~\cite{liuZhangRen2026}, asymptotic BTN contraction outperforms generic methods only at astronomical network scales ($|E| \gg 2^{2^{17}}$ or $n \gtrsim 10^{32}$). Moreover, although \texttt{qrrDeg3BTN\_m} eliminates the $2^{448} > p_{\mathrm{secp}}$ local truth-table barrier down to $\Delta \le 3$ (table size $\le 8$), Section~\ref{sec:empirical}'s treewidth results are empirical observations across six finite sizes ($b\in\{8,\dots,32\}$) on a synthetic surrogate witness graph constructed with PRNG-shifted residue-lane couplings---consistent with linear growth in $b$, but neither extracted from \texttt{qrrDeg3BTN\_m} nor a proven asymptotic lower bound.
+\item \textbf{Ordinary Degree-3 Compilation vs.\ Word-Level Mixed-Coset BTNs:} High-degree check nodes in \texttt{mkQRRBTN}/\texttt{mkQRRSplitBTN} ($\Delta_{\mathrm{split}} \in \{448, 644, 771\}$) exceed $2^{256}$ as explicit truth tables (Proposition~\ref{prop:rns_ops_barrier}). Compiling all $64$-bit pseudo-Mersenne arithmetic into \texttt{qrrDeg3BTN\_m} expands edges from $10^4$--$10^5$ to $4.59\times 10^7$--$1.40\times 10^8$ while bounding every local tensor at $8$ entries. Crucially, this degree-$3$ gate compilation (\texttt{QRR/GateBTN.lean}) applies only to the \emph{ordinary single-coset} QRR systems (\texttt{L3/L5/L7}); compiling the mixed-coset Eisenstein systems (\texttt{QRR/EisensteinGLV.lean}) into degree-$3$ Boolean networks is not claimed here.
+\item \textbf{Cost-Model Comparisons vs.\ General Circuit Lower Bounds:} Theorem~\ref{thm:gate_separation} proves numerical inequalities inside Lean~4 (via \texttt{simp} and \texttt{norm\_num}) comparing \texttt{qrrCheckDAG\_m} against explicitly defined schoolbook, 9-product Karatsuba-2, and relational Jacobian schoolbook cost formulas. It does not prove a general circuit lower bound over arbitrary Boolean circuits verifying elliptic-curve arithmetic, and Part~A of \texttt{results\_gate\_treewidth.csv} numerically cross-checks these formulas rather than executing full $6.56\mathrm{M}$--$20.02\mathrm{M}$-gate C\# circuits.
 \item \textbf{No Cryptographic Break of \texttt{secp256k1}:} Nothing in this work lowers Pollard's $O(\sqrt{p})$ security barrier for \texttt{secp256k1} or compromises Bitcoin/Ethereum signatures.
-\item \textbf{Factor-Base Relation Existence is External to the Reduction:} Selecting $r \in \{86, 52, 37\}$ (or compressed $r \in \{85, 51\}$ under $3^m$-fold Eisenstein GLV) reflects combinatorial balance heuristics ($\binom{2^r}{m} \approx p$ or $\binom{3\cdot 2^r}{m} \approx p$, proved unconditionally in Theorem~\ref{thm:eis_density}). Whether a specific target $R$ admits a non-empty solution set is not claimed unconditionally; rather, the Lean partition-function theorems guarantee zero false positives, zero missed solutions, and multiplicity~$1$.
+\item \textbf{Combinatorial Candidate Counts vs.\ Actual Relation Existence:} Selecting $r \in \{86, 52, 37\}$ (or compressed $r \in \{85, 51\}$ under $3^m$-fold Eisenstein GLV) reflects combinatorial balance heuristics based on candidate abscissa-tuple counts ($\binom{2^r-1}{m} \approx p$ or $\binom{3(2^r-1)}{m} \approx p$, proved unconditionally in Theorem~\ref{thm:eis_density}). Combinatorial candidate counts do not imply that every candidate tuple lifts to on-curve points or that a specific target $R$ admits a decomposition; rather, the Lean partition-function theorems guarantee zero false positives, zero missed solutions, and multiplicity~$1$.
 \end{enumerate}
 
 \bibliographystyle{amsplain}

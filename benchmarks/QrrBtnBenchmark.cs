@@ -595,14 +595,16 @@ namespace QrrBtnBenchmarks
             double mixFrac = (double)mixCov / nAffine;
             double ordMult = (double)ordTot / nAffine;
             double mixMult = (double)mixTot / nAffine;
-            double gain = ordCov > 0 ? (double)mixCov / ordCov : (double)mixCov;
+            string gainStr = ordCov > 0
+                ? ((double)mixCov / ordCov).ToString("F2", CultureInfo.InvariantCulture)
+                : "NA";
 
             sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11:F4},{12:F4},{13},{14:F4},{15:F4},{16:F2}",
+                "{0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11:F4},{12:F4},{13},{14:F4},{15:F4},{16}",
                 p, groupOrder, beta, m, X, disjoint ? 1 : 0,
                 ordXCoords, mixXCoords, ordPts, mixPts,
                 ordCov, ordFrac, ordMult,
-                mixCov, mixFrac, mixMult, gain));
+                mixCov, mixFrac, mixMult, gainStr));
         }
 
         // =====================================================================
@@ -970,14 +972,16 @@ namespace QrrBtnBenchmarks
         }
 
         // =====================================================================
-        // Experiment 3: Secp256k1 Gate/Degree Metrics & Scaled Omega(b) Barrier
+        // Experiment 3: Secp256k1 Formula Cross-Check & Scaled Surrogate Witness Graph
         // =====================================================================
         private static void RunGateAndTreewidthExperiment(string csvPath)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine("kind,m,b_bits,r_bits,rns_moduli,word_bits,witness_bits,rns_muls_per_mod,rns_gates_per_mod,total_dag_gates,total_checks,deg3_edges,max_degree,max_table_size,func_ec_schoolbook_gates,schoolbook_speedup,func_ec_karatsuba2_lb_gates,karatsuba2_speedup,rel_ec_schoolbook_gates,rel_ec_speedup,primal_vertices,primal_edges,tw_minfill,tw_mmd_lb,crt_cut_bits,tw_minfill_over_b,tw_mmd_over_b");
+            sb.AppendLine("kind,m,b_bits,r_bits,rns_moduli,word_bits,witness_bits,rns_muls_per_mod,rns_gates_per_mod,total_dag_gates,total_checks,deg3_edges,max_degree,max_table_size,func_ec_schoolbook_gates,func_ec_schoolbook_ratio,func_ec_karatsuba2_model_gates,func_ec_karatsuba2_ratio,rel_ec_schoolbook_gates,rel_ec_schoolbook_ratio,primal_vertices,primal_edges,tw_minfill,tw_mmd_lb,crt_cut_bits,tw_minfill_over_b,tw_mmd_over_b");
 
-            // Part A: Exact Lean-verified secp256k1 degree-3 BTN metrics (QRR/GateBTN.lean).
+            // Part A: Numerically cross-check the closed-form gate, check, edge, and cost-model
+            // ratio formulas from QRR/GateBTN.lean (for ordinary single-coset QRR circuits),
+            // rather than constructing or simulating the full 6.56M-20.02M-gate circuits in C#.
             int[] ms = new int[] { 3, 5, 7 };
             int[] rs = new int[] { 86, 52, 37 };
             long[] rnsMuls = new long[] { 17L, 35L, 59L };
@@ -1015,14 +1019,15 @@ namespace QrrBtnBenchmarks
                 double relSpeed = (double)relSbGates / totalGates[i];
 
                 sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                    "secp256k1_lean_verified,{0},256,{1},9,64,{2},{3},{4},{5},{6},{7},3,8,{8},{9:F2},{10},{11:F2},{12},{13:F2},0,0,0,0,0,0.000,0.000",
+                    "secp256k1_lean_formula_crosscheck,{0},256,{1},9,64,{2},{3},{4},{5},{6},{7},3,8,{8},{9:F2},{10},{11:F2},{12},{13:F2},0,0,0,0,0,0.000,0.000",
                     m, r, wBits, rnsMuls[i], rnsGates[i], totalGates[i], totalChecks[i], deg3Edges[i],
                     funcSbGates, sbSpeed, funcKbGates, kbSpeed, relSbGates, relSpeed));
             }
 
-            // Part B: Scaled b-bit witness primal graph treewidth (Min-Fill UB, MMD+ LB, CRT cutwidth).
-            // Shows that while local tensor degree stays strictly Delta = 3 (truth-table size <= 8),
-            // the global CRT/multiplication couplings enforce an Omega(b) treewidth & cut barrier.
+            // Part B: Empirical observations on a synthetic surrogate witness graph across six finite
+            // bit-widths (b in {8, 12, 16, 20, 24, 32}, m = 3) using PRNG-shifted residue-lane
+            // couplings -- NOT the exact incidence graph of qrrDeg3BTN_m and NOT a proven
+            // asymptotic lower bound for the actual Lean-verified BTN.
             int[] bitWidths = new int[] { 8, 12, 16, 20, 24, 32 };
             SplitMix64 rng = new SplitMix64(BENCH_SEED ^ 0x55AA33CCUL);
 
@@ -1042,7 +1047,7 @@ namespace QrrBtnBenchmarks
                 int crtCut = ComputeBalancedWitnessCrtCut(adj, nWitness);
 
                 sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                    "scaled_treewidth,3,{0},{1},{2},{3},{4},0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,{4},{5},{6},{7},{8},{9:F3},{10:F3}",
+                    "scaled_surrogate_treewidth,3,{0},{1},{2},{3},{4},0,0,0,0,0,3,8,0,0.00,0,0.00,0,0.00,{4},{5},{6},{7},{8},{9:F3},{10:F3}",
                     b, r, tMods, w, nWitness, edgeCount, twMinFill, twMmdLb, crtCut,
                     (double)twMinFill / b, (double)twMmdLb / b));
             }
@@ -1105,11 +1110,9 @@ namespace QrrBtnBenchmarks
                 }
             }
 
-            // 3. Modulo-(2^w - delta_j) word-folding & equation couplings across tMods RNS moduli:
-            // Notice: modulo 2^w - delta_j = (1 * 2^w === delta_j), folding bits at offset (bit % w)
-            // plus deterministic target-point shift positions links every witness variable modulo m_j
-            // across equations L_R, L_3, L_2, L_1, L_0 to quotient bits q'[k, bit % w], creating
-            // an honest bipartite CRT flow between (x, c) and q'.
+            // 3. Synthetic surrogate residue-lane couplings across tMods simulated word lanes:
+            // This constructs a surrogate witness graph (with deterministic PRNG-shifted lane offsets)
+            // rather than extracting the exact incidence graph of the Lean-verified qrrDeg3BTN_m circuit.
             for (int j = 0; j < tMods; j++)
             {
                 int shiftA = (int)(rng.NextU64() % (ulong)w);

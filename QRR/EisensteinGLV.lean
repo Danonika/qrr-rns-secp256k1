@@ -23,9 +23,9 @@ This module resolves the blow-up using positive-cone 3-cyclotomic lifting over `
    `coeff_equiv_eis_m{3,5,7}` while compressing integer bounds to `< 12 p^2` (`m=3,r=86`),
    `< 8 p^2` (`m=3,r=85`), `< 24 p^2` (`m=5,r=52`), `< 15 p^2` (`m=5,r=51`), and `< 23 p^2`
    (`m=7,r=37`)—fitting in the **exact same 9-prime 64-bit RNS basis**.
-4. **`3^m`-fold surjectivity threshold proofs** (`mixed_density_m3_85`, `mixed_density_m5_51`,
-   `mixed_density_m7_37`) and exact `#P` mixed-coset BTNs (`mkQRRMixedGLVBTN`) with only
-   `+20m` extra edges.
+4. **`3^m`-fold combinatorial candidate-tuple threshold proofs** (`mixed_density_m3_85`, `mixed_density_m5_51`,
+   `mixed_density_m7_37`) and exact `#P` word-level mixed-coset BTNs (`mkQRRMixedGLVBTN`) with
+   `+20m` extra edges (kept distinct from ordinary degree-3 compilation in `QRR/GateBTN.lean`).
 -/
 
 namespace QRR
@@ -882,7 +882,7 @@ theorem coeff_equiv_eis_m7 {p : ℕ} {ω : ZMod p} (hω3 : ω ^ 3 = 1)
 
 end EisensteinEquations
 
-/-! ## 3. Dynamic-Range Separation, Tight Integer Bounds & `3^m` Surjectivity Thresholds -/
+/-! ## 3. Dynamic-Range Overflow, Tight Integer Bounds & `3^m` Combinatorial Candidate Thresholds -/
 
 section BoundsAndSeparation
 
@@ -1351,7 +1351,7 @@ theorem abs_L7_eis_lt_37 {ksel : Fin 7 → Fin 3} {x c : Fin 7 → ℤ}
   · linarith only [pc0sq.1, pc2sq.2, hER7.2, h9p2, hp_le_p2, hp2_nonneg]
   · linarith only [pc0sq.2, pc2sq.1, hER7.1, hp_le_p2, hp2_nonneg]
 
-/-! ### `3^m`-Fold Binomial Surjectivity Amplification & Threshold Crossing -/
+/-! ### `3^m`-Fold Combinatorial Candidate-Tuple Amplification & Threshold Crossing -/
 
 private lemma descFactorial_three (n : ℕ) :
     n.descFactorial 3 = n * (n - 1) * (n - 2) := by
@@ -1372,7 +1372,9 @@ private lemma descFactorial_seven (n : ℕ) :
       show (6 : ℕ) = 5 + 1 from rfl, Nat.descFactorial_succ, descFactorial_five]
   ring
 
-/-- `m = 3, r = 86`: single-coset density is `< p`, while 3-coset mixed density exceeds `17 * p`. -/
+/-- `m = 3, r = 86`: single-coset combinatorial candidate abscissa-tuple count `< p`,
+while 3-coset mixed combinatorial candidate count exceeds `17 * p` (distinct from actual
+on-curve point counts or target relation counts). -/
 theorem mixed_density_m3_86 :
     ((2 ^ 86 - 1 : ℕ).choose 3) < p_secp ∧
     17 * p_secp < ((3 * (2 ^ 86 - 1) : ℕ).choose 3) := by
@@ -1387,7 +1389,8 @@ theorem mixed_density_m3_86 :
   rw [hf] at h1 h2
   omega
 
-/-- `m = 3, r = 85` (1-bit compression): single-coset density `< p / 10`, while mixed 3-coset exceeds `2 * p`. -/
+/-- `m = 3, r = 85` (1-bit compression): single-coset combinatorial candidate abscissa-tuple count
+`< p / 10`, while mixed 3-coset combinatorial candidate count exceeds `2 * p`. -/
 theorem mixed_density_m3_85 :
     10 * ((2 ^ 85 - 1 : ℕ).choose 3) < p_secp ∧
     2 * p_secp < ((3 * (2 ^ 85 - 1) : ℕ).choose 3) := by
@@ -1402,7 +1405,8 @@ theorem mixed_density_m3_85 :
   rw [hf] at h1 h2
   omega
 
-/-- `m = 5, r = 52`: single-coset density `< p / 7`, while mixed 3-coset exceeds `32 * p`. -/
+/-- `m = 5, r = 52`: single-coset combinatorial candidate abscissa-tuple count `< p / 7`,
+while mixed 3-coset combinatorial candidate count exceeds `32 * p`. -/
 theorem mixed_density_m5_52 :
     7 * ((2 ^ 52 - 1 : ℕ).choose 5) < p_secp ∧
     32 * p_secp < ((3 * (2 ^ 52 - 1) : ℕ).choose 5) := by
@@ -1419,7 +1423,8 @@ theorem mixed_density_m5_52 :
   rw [hf] at h1 h2
   omega
 
-/-- `m = 5, r = 51` (1-bit compression): mixed 3-coset crosses `> p` while single-coset is `< p / 200`. -/
+/-- `m = 5, r = 51` (1-bit compression): mixed 3-coset combinatorial candidate count exceeds `p`
+while single-coset combinatorial candidate count is `< p / 200`. -/
 theorem mixed_density_m5_51 :
     200 * ((2 ^ 51 - 1 : ℕ).choose 5) < p_secp ∧
     p_secp < ((3 * (2 ^ 51 - 1) : ℕ).choose 5) := by
@@ -1436,9 +1441,10 @@ theorem mixed_density_m5_51 :
   rw [hf] at h1 h2
   omega
 
-/-- **`m = 7, r = 37` Threshold Rescue:**
-Even homogeneous 3-coset GLV (`3 * binom(2^37 - 1, 7)`) is sub-threshold by `> 200x`,
-whereas `3^7`-fold mixed-coset Eisenstein GLV crosses above `3 * p_secp`. -/
+/-- **`m = 7, r = 37` Combinatorial Candidate Threshold Crossing:**
+Even homogeneous 3-coset GLV (`3 * binom(2^37 - 1, 7)`) candidate abscissa-tuple counts lie
+below `p_secp / 200`, whereas `3^7`-fold mixed-coset candidate counts cross above `3 * p_secp`
+(combinatorial candidate counts only; on-curve validity and target existence depend on `R`). -/
 theorem mixed_density_m7_37 :
     200 * (3 * ((2 ^ 37 - 1 : ℕ).choose 7)) < p_secp ∧
     3 * p_secp < ((3 * (2 ^ 37 - 1) : ℕ).choose 7) := by
