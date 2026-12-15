@@ -117,7 +117,7 @@ automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q
 \item \textbf{Polynomial Elimination, Sharp Bounds, and 9-Prime RNS Lifting (Section~\ref{sec:poly_rns}):} Expanding (H1)--(H2) in $\Z$ produces $m+2$ equations $L^{(m)}_k(x, c)$ bounded by $|L^{(m)}_k| < B_{\max} p^2$ ($B_{\max}\in\{12,24,23\}$, Lemma~\ref{lem:int_bounds}), lifting divisibility modulo $p$ bijectively to shifted quotients $q'_k \in [0, 2Bp)$ over nine $64$-bit primes ($M > 48 p^2$, Theorem~\ref{thm:rns_correctness}) certified in Lean's kernel via \texttt{ChainTree} Morrison/Pocklington proofs without \texttt{native\_decide} (Theorem~\ref{thm:kernel_primality}).
 \item \textbf{Homogeneous and $3^m$-Fold Mixed-Coset Eisenstein QRR--RNS (Sections~\ref{sec:glv} and~\ref{sec:eisenstein_glv}):} After proving $\Z[\zeta_3]$-orbit symmetry and coset disjointness $0 < x^2+xy+y^2 < 3(2^r)^2 \le p_{\mathrm{secp}}$ ($r \le 127$, Theorem~\ref{thm:glv_orbit}), we prove that naive mixed GLV coordinates overflow $M_9$ even at $m=3$ (\texttt{naive\_glv\_rep\_overflow}, Proposition~\ref{prop:eis_overflow}), eliminate overflow via symbolic $\Z[\omega]$-ring reduction with tight bounds $B_{\max}\in\{12,8,24,15,23\}$ (Theorem~\ref{thm:eis_bounds}), prove exact $(3^7)$-fold $m=7, r=37$ threshold rescue from $>200\times$ deficit to $>3p$ plus $1$-bit compression at $r\in\{85, 51\}$ (Theorem~\ref{thm:eis_density}), and obtain exact-counting mixed BTNs with $\Delta^{10}\le |E|^9$ (Theorem~\ref{thm:eis_btn}).
 \item \textbf{Universal Degree-3 BTN Compiler, Pseudo-Mersenne RNS Library, and Gate-Complexity Separation (Section~\ref{sec:gate_btn}):} Using our generic daisy-chain compiler (\texttt{CheckedDAG.toDegree3BTN}: $\Delta \le 3$, truth-table size $\le 8$, $|E| = 2 + n_{\mathrm{in}} + 7 n_{\mathrm{gates}} + 3 n_{\mathrm{checks}}$; Theorem~\ref{thm:deg3_compiler}) and verified $2$-fold $64$-bit pseudo-Mersenne arithmetic library, we compile factored $17/35/59$-multiplication RNS evaluators into concrete degree-$3$ \texttt{secp256k1} BTNs (\texttt{qrrDeg3BTN\_\{3,5,7\}}, Theorem~\ref{thm:qrr_deg3}) with $6.56\mathrm{M}/12.34\mathrm{M}/20.02\mathrm{M}$ gates and prove $47\times/42\times/36\times$ (schoolbook) and $26\times/23\times/20\times$ (Karatsuba-2 lower bound) gate-complexity separation over functional square-root + projective EC circuits (Theorem~\ref{thm:gate_separation}).
-\item \textbf{Empirical Verification, $E/\F_{43}$ Witness, and Global $\Omega(b)$ Treewidth Barrier (Sections~\ref{sec:empirical} and~\ref{sec:f43}):} Beyond an end-to-end $E/\F_{43}$ kernel witness (Proposition~\ref{prop:f43_example}), native C\#/.NET experiments establish empirical mixed-coset surjectivity gains up to $23\times$ over $p\equiv 7\pmod{12}$, zero discrepancies across $30$ exact RNS vs.\ $E(\F_p)$ counts, and an explicit $\Omega(b)$ global treewidth and CRT-cut barrier at scaled bit-widths $b\in\{8,\dots,32\}$ (Table~\ref{tab:scaled_tw}).
+\item \textbf{Empirical Verification, $E/\F_{43}$ Witness, and $\Omega(b)$ Treewidth Barrier (Sections~\ref{sec:empirical} and~\ref{sec:f43}):} Beyond the $E/\F_{43}$ kernel witness (Proposition~\ref{prop:f43_example}), native C\#/.NET runs show mixed-coset surjectivity gains up to $23\times$ over $p\equiv 7\pmod{12}$, zero discrepancies across $30$ exact RNS vs.\ $E(\F_p)$ counts, and an $\Omega(b)$ global treewidth and CRT-cut barrier at scaled $b\in\{8,\dots,32\}$ (Table~\ref{tab:scaled_tw}).
 \end{enumerate}
 
 \begin{figure}[ht]
@@ -127,26 +127,27 @@ automatically forces $Q(x_i)\ne 0$ and $Q(x_R)\ne 0$, recovers $y_i := -P(x_i)/Q
   box/.style={draw=#1!60!black, fill=#1!6, rounded corners=3pt, thick, align=center, inner sep=5pt, font=\footnotesize},
   arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75},
   biarr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, draw=blue!60!black},
-  node distance=6mm and 7mm
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt},
+  node distance=9mm and 11mm
 ]
   \node[box=blue] (rel) {$\cR_{m,r}(R)$\\Ordered $r$-bit\\$\sum P_i = R$};
   \node[box=blue, right=of rel] (qrr) {\textbf{Uncollapsed QRR}\\(H1)--(H2) in $m$ aux.\\$\deg_{(a,b)}\le 2$, $0$ QR};
-  \node[box=teal, above right=5mm and 11mm of qrr] (half) {\textbf{Degree Separation}\\$\operatorname{approxSqrt}_d$: $4d \in \{8,12,16\}$\\ {\scriptsize (H1) $m{=}3$: $\deg_{b_0}=4 < 8$}};
-  \node[box=orange, below right=5mm and 11mm of qrr] (lint) {\textbf{Integer $L^{(m)}_k$ / $\Z[\omega]$}\\$|L^{(m)}_k| < B_{\max} p^2$\\$B_{\max}\in\{12,8,24,15,23\}$};
-  \node[box=orange, right=7mm of lint] (rns) {\textbf{9-Prime 64-Bit RNS}\\$M > 48 p^2$\\Unique $q'_k \in [0, 2Bp)$};
-  \node[box=purple, right=7mm of rns] (btn) {\textbf{Fused / Split BTNs}\\$\Delta_{\mathrm{split}}^3 \le |E_{\mathrm{split}}|^2$\\ {\scriptsize Mixed GLV: $\Delta^{10}\le |E|^9$}};
-  \node[box=red, below=7mm of btn] (deg3) {\textbf{Degree-3 Gate BTN} (Thm~\ref{thm:qrr_deg3})\\$\Delta \le 3$, table $\le 8$, $6.56$--$20.02\mathrm{M}$ gates\\$47\times/42\times/36\times$ gate separation};
-  \node[box=violet, below=7mm of rel, xshift=14mm] (glv) {\textbf{$3^m$ Eisenstein GLV} (Thm~\ref{thm:eis_density})\\$m{=}7$ rescue ($>200\times$ to $>3p$)\\$r\in\{85,51\}$ compression};
+  \node[box=teal, above right=7mm and 15mm of qrr] (half) {\textbf{Degree Separation}\\$\operatorname{approxSqrt}_d$: $4d \in \{8,12,16\}$\\ {\scriptsize (H1) $m{=}3$: $\deg_{b_0}=4 < 8$}};
+  \node[box=orange, below right=7mm and 15mm of qrr] (lint) {\textbf{Integer $L^{(m)}_k$ / $\Z[\omega]$}\\$|L^{(m)}_k| < B_{\max} p^2$\\$B_{\max}\in\{12,8,24,15,23\}$};
+  \node[box=orange, right=11mm of lint] (rns) {\textbf{9-Prime 64-Bit RNS}\\$M > 48 p^2$\\Unique $q'_k \in [0, 2Bp)$};
+  \node[box=purple, right=11mm of rns] (btn) {\textbf{Fused / Split BTNs}\\$\Delta_{\mathrm{split}}^3 \le |E_{\mathrm{split}}|^2$\\ {\scriptsize Mixed GLV: $\Delta^{10}\le |E|^9$}};
+  \node[box=red, below=10mm of btn] (deg3) {\textbf{Degree-3 Gate BTN} (Thm~\ref{thm:qrr_deg3})\\$\Delta \le 3$, table $\le 8$, $6.56$--$20.02\mathrm{M}$ gates\\$47\times/42\times/36\times$ gate separation};
+  \node[box=violet, below=10mm of rel, xshift=14mm] (glv) {\textbf{$3^m$ Eisenstein GLV} (Thm~\ref{thm:eis_density})\\$m{=}7$ rescue ($>200\times$ to $>3p$)\\$r\in\{85,51\}$ compression};
 
-  \draw[biarr] (rel) -- node[above, font=\scriptsize] {Thm~\ref{thm:qrr_bijection}} (qrr);
-  \draw[biarr] (qrr.east) -- ++(3mm,0) |- node[pos=0.72, above, font=\scriptsize] {Thms~\ref{thm:half_dim}--\ref{thm:degree_sep}} (half.west);
-  \draw[biarr] (qrr.east) -- ++(3mm,0) |- node[pos=0.72, below, font=\scriptsize] {Lem~\ref{lem:coeff_equiv}} (lint.west);
-  \draw[biarr] (lint) -- node[above, font=\scriptsize] {Thm~\ref{thm:rns_correctness}} (rns);
-  \draw[biarr] (rns) -- node[above, font=\scriptsize] {Cor~\ref{cor:z_eq_card}} (btn);
-  \draw[biarr] (btn.south) -- node[right, font=\scriptsize] {Thm~\ref{thm:deg3_compiler}} (deg3.north);
-  \draw[biarr] (glv.north) -- ++(0,2.5mm) -| (rel.south);
+  \draw[biarr] (rel) -- node[elbl, above=2pt] {Thm~\ref{thm:qrr_bijection}} (qrr);
+  \draw[biarr] (qrr.east) -- ++(5mm,0) |- node[elbl, pos=0.73, above=2pt] {Thms~\ref{thm:half_dim}--\ref{thm:degree_sep}} (half.west);
+  \draw[biarr] (qrr.east) -- ++(5mm,0) |- node[elbl, pos=0.73, below=2pt] {Lem~\ref{lem:coeff_equiv}} (lint.west);
+  \draw[biarr] (lint) -- node[elbl, above=2pt] {Thm~\ref{thm:rns_correctness}} (rns);
+  \draw[biarr] (rns) -- node[elbl, above=2pt] {Cor~\ref{cor:z_eq_card}} (btn);
+  \draw[biarr] (btn.south) -- node[elbl, right=2pt] {Thm~\ref{thm:deg3_compiler}} (deg3.north);
+  \draw[biarr] (glv.north) -- ++(0,3mm) -| (rel.south);
 
-  \node[box=gray, below=7mm of lint, xshift=12mm, minimum width=6.6cm] (prim)
+  \node[box=gray, below=11mm of lint, xshift=14mm, minimum width=6.4cm] (prim)
     {\textbf{Kernel Primality \& Audits (Thm~\ref{thm:kernel_primality}):}\;
      \texttt{ChainTree} $N\pm 1$ + C\# $\#\mathsf{P}$ / $\Omega(b)$-tw checks};
   \draw[arr, dashed, draw=gray!65!black] (prim.north) -- (rns.south);
@@ -680,7 +681,7 @@ for $63$, $171$, and $333$ variable--variable multiplications across all nine $6
 \[
 2^{255} < p_{\mathrm{secp}} < 2^{256} < 2^{448} < 2^{644} < 2^{771},
 \]
-so Thus explicit lookup tables for \texttt{eqCheck} tensors cannot fit below the group order; contraction backends must either further Booleanize the $64$-bit RNS arithmetic into constant-arity gates ($7/19/37$ variable--variable mults in algebraic evaluation, compiled in Section~\ref{sec:gate_btn} with $17/35/59$ total modular multiplications per modulus) or handle structured algebraic tensors implicitly.
+so explicit lookup tables for \texttt{eqCheck} tensors cannot fit below the group order; contraction backends must either further Booleanize the $64$-bit RNS arithmetic into constant-arity gates ($7/19/37$ variable--variable mults in algebraic evaluation, compiled in Section~\ref{sec:gate_btn} with $17/35/59$ total modular multiplications per modulus) or handle structured algebraic tensors implicitly.
 \end{enumerate}
 \end{proposition}
 
@@ -688,7 +689,7 @@ so Thus explicit lookup tables for \texttt{eqCheck} tensors cannot fit below the
 
 Section~\ref{sec:glv} treated $3$-coset orbits homogeneously---every summand $P_i$ lay in the same rotated coset $F_k$. Under homogeneous $3$-coset GLV at $(m,r) = (7,37)$, however, total relation density $3\binom{2^{37}-1}{7}$ still lies $>200\times$ below $p_{\mathrm{secp}}$. Allowing independent coset selectors $k = (k_0,\dots,k_{m-1}) \in \{0,1,2\}^m$ enlarges the search space to $3^m$-fold mixed decompositions across $(F_0 \sqcup F_1 \sqcup F_2)^m$, but creates an immediate arithmetic obstruction under RNS lifting.
 
-\subsection{Dynamic-Range Overflow and Symbolic $\Z[\omega]$ Reduction}\label{subsec:eis_overflow}
+\subsection{Dynamic-Range Overflow and Symbolic \texorpdfstring{$\Z[\omega]$}{Z[omega]} Reduction}\label{subsec:eis_overflow}
 
 Let $\beta_{\mathrm{secp}} \in \Z$ denote the canonical positive representative of $\omega \in \F_{p_{\mathrm{secp}}}$ ($\beta_{\mathrm{secp}}^2 + \beta_{\mathrm{secp}} + 1 \equiv 0 \pmod{p_{\mathrm{secp}}}$), and let $M_9 = \prod_{j=0}^8 m_j < 2^{576}$ be the $9$-prime RNS product.
 
@@ -705,7 +706,7 @@ B_{\max}(3,86)=12,\quad B_{\max}(3,85)=8,\quad B_{\max}(5,52)=24,\quad B_{\max}(
 \]
 \end{theorem}
 
-\subsection{Threshold Rescue at \texorpdfstring{$m=7$}{m=7}, $1$-Bit Compression, and Mixed BTNs}\label{subsec:eis_density}
+\subsection{Threshold Rescue at \texorpdfstring{$m=7$}{m=7}, \texorpdfstring{$1$}{1}-Bit Compression, and Mixed BTNs}\label{subsec:eis_density}
 
 Ordering mixed factor-base elements canonically by $k_i \cdot 2^r + x_i$ ($0 < x_i < 2^r$), the Eisenstein norm bound $3(2^r)^2 \le p_{\mathrm{secp}}$ ($r \le 127$) implies injectivity into distinct $\F_{p_{\mathrm{secp}}}$ abscissae (\texttt{mixed\_coset\_injective}).
 
@@ -796,15 +797,15 @@ $7$ & $59$ & $1{,}893{,}050$ & $20{,}024{,}776$ & $104$ & $140{,}178{,}155$ & $>
 
 \section{Empirical Validation and Global \texorpdfstring{$\Omega(b)$}{Omega(b)} Treewidth Barrier}\label{sec:empirical}
 
-We complement our Lean~4 proofs with a self-contained offline C\#~5 benchmark suite (\texttt{benchmarks/QrrBtnBenchmark.cs}, deterministic seed \texttt{20261214}) covering mixed-coset surjectivity, exact QRR--RNS model counting, and scaled treewidth estimation.
+We complement our Lean~4 proofs with a self-contained offline C\#~5 benchmark suite (\texttt{benchmarks/\allowbreak QrrBtnBenchmark.cs}, deterministic seed \texttt{20261214}) covering mixed-coset surjectivity, exact QRR--RNS model counting, and scaled treewidth estimation.
 
-\paragraph{\textbf{Mixed-Coset Surjectivity Gains (\texttt{results\_surjectivity.csv}).}}
+\paragraph{\textbf{Mixed-Coset Surjectivity Gains (\texttt{results\_\allowbreak surjectivity.csv}).}}
 Across primes $p \equiv 7 \pmod{12}$ ($43 \le p \le 271$) in the pairwise-disjoint coset regime, exact group enumeration confirms sharp phase transitions where $3^m$-fold mixing yields full surjectivity while ordinary bases cover only $0$--$29\%$ of $E(\F_p)\setminus\{O\}$: e.g., at $p=67, m=5, X=6$ ($0\%$ vs.\ $100\%$, mean multiplicity $51.00$), $p=103, m=3, X=5$ ($7.27\%$ vs.\ $100\%$, $13.75\times$), $p=151, m=3, X=7$ ($6.06\%$ vs.\ $100\%$, $16.50\times$), $p=223, m=3, X=6$ ($12.75\%$ vs.\ $100\%$, $7.84\times$), and $p=271, m=3, X=7$ ($2.48\%$ vs.\ $57.02\%$, $23.00\times$).
 
-\paragraph{\textbf{Exact $\#\mathsf{P}$ RNS Verification (\texttt{results\_dpll\_counts.csv}).}}
+\paragraph{\textbf{Exact \texorpdfstring{$\#\mathsf{P}$}{\#P} RNS Verification (\texttt{results\_\allowbreak dpll\_\allowbreak counts.csv}).}}
 Over $30$ tests spanning $p\in\{43,67,79,103,127\}$ (both ordinary and mixed Eisenstein modes, including non-factor-base targets $R=(17,12), (42,36)$ at $p=43$ and $R=(53,7)$ at $p=103$), backtracking strictly via integer RNS congruences and shifted quotient bounds matches exhaustive $E(\F_p)$ enumeration with \textbf{zero discrepancies} on all $30$ runs (e.g., $p=43, R=(42,36)$ gives $0$ ordinary vs.\ $1$ mixed; $p=103, R=(53,7)$ gives $2$ vs.\ $100$).
 
-\paragraph{\textbf{Scaled $\Omega(b)$ Treewidth Barrier (\texttt{results\_gate\_treewidth.csv}).}}
+\paragraph{\textbf{Scaled \texorpdfstring{$\Omega(b)$}{Omega(b)} Treewidth Barrier (\texttt{results\_\allowbreak gate\_\allowbreak treewidth.csv}).}}
 While \texttt{toDegree3BTN} caps local degree at $\Delta = 3$, Table~\ref{tab:scaled_tw} evaluates the bit-exposed RNS witness primal graph at $b\in\{8,12,16,20,24,32\}$ ($m=3$). Both Min-Fill treewidth upper bounds (\texttt{tw\_minfill} $= 21$--$50$, $\approx 1.56b$--$2.63b$), MMD+ degeneracy lower bounds (\texttt{tw\_mmd\_lb} $= 12$--$25$, $\approx 0.78b$--$1.50b$), and balanced CRT vertex separators (\texttt{crt\_cut\_bits} $= 28$--$105$) grow linearly as $\Omega(b)$, pinpointing why constant local degree does not defeat exponential contraction complexity.
 
 \begin{table}[ht]
@@ -850,11 +851,11 @@ so $43 \mid L^{(3)}_k$ for all $k\in\{0,\dots,4\}$.
 
 \section{Lean 4.34.1 Formalization and Axiom Audit}\label{sec:lean}
 
-The complete development spans $14$ library modules in directory \texttt{QRR/}, built against Lean~4.34.1~\cite{deMouraUllrich2021} and Mathlib~\cite{mathlib2020}, plus the root module \texttt{QRR.lean} and axiom-audit script \texttt{scripts/\allowbreak audit\_qrr\_axioms.lean}. Table~\ref{tab:lean_map} traces every theorem, proposition, and lemma to its exact Lean declaration.
+The complete development spans $14$ library modules in directory \texttt{QRR/}, built against Lean~4.34.1~\cite{deMouraUllrich2021} and Mathlib~\cite{mathlib2020}, plus the root module \texttt{QRR.lean} and axiom-audit script \texttt{scripts/\allowbreak audit\_qrr\_axioms.lean}. Tables~\ref{tab:lean_map} and~\ref{tab:lean_map_btn} trace every theorem, proposition, and lemma to its exact Lean declaration.
 
 \begin{table}[ht]
 \centering
-\caption{Formalization traceability across all fourteen modules in \texttt{QRR/*.lean}.}
+\caption{Formalization traceability (Part~1): core algebra, RNS lifting, primality, degree separation, and homogeneous GLV modules.}
 \label{tab:lean_map}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -879,7 +880,20 @@ Theorem~\ref{thm:half_dim} & \texttt{QRR/HalfDim.lean} & \texttt{approxSqrt\_sq\
 Theorem~\ref{thm:degree_sep} & \texttt{QRR/DegreeSep.lean} & \texttt{approxSqrtAuxRing\_coeff\_totalDegree\_le}, \texttt{approxSqrtRing\_\allowbreak residual\_\allowbreak totalDegree\_le}, \texttt{G\_mv\_degree\_bounds}, \texttt{approxSqrtRing\_d2/d3/d4\_tight}, \texttt{m3H1\_degrees\_le\_4}, \texttt{m3H1\_equiv\_L3}, \texttt{secp\_m3\_m5\_m7\_exact\_degrees}, \texttt{esym3/5\_totalDegree\_le}, \texttt{L3\_totalDegree\_bounds} \\
 \addlinespace[2pt]
 Theorems~\ref{thm:glv_equiv}, \ref{thm:glv_orbit} & \texttt{QRR/GLV.lean} & \texttt{beta\_secp\_sq\_add\_add\_one}, \texttt{beta\_secp\_cube}, \texttt{S3\_glv\_scale}, \texttt{glvEndo}, \texttt{glvEndo\_char\_poly}, \texttt{qrr\_glv\_witness\_equiv}, \texttt{qrr\_neg\_witness\_equiv}, \texttt{glv\_coset\_disjoint\_86/52/37}, \texttt{qrrBTN\_3/5/7\_Z\_neg\_eq}, \texttt{qrrBTN\_3/5/7\_glv\_orbit\_sum} \\
-\addlinespace[2pt]
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Formalization traceability (Part~2): BTN topologies, $3^m$ Eisenstein GLV, degree-$3$ gate compiler, and $E/\F_{43}$ witness modules.}
+\label{tab:lean_map_btn}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Paper Result & Lean Module & Verified Declaration(s) \\
+\midrule
 Thm~\ref{thm:btn_metrics}, Prop~\ref{prop:btn_structure}, Cor~\ref{cor:z_eq_card} & \texttt{QRR/BTN.lean} & \texttt{BipartiteBTN.Z\_eq\_card\_valid}, \texttt{qrrBTN\_3/5/7\_edgeCount/\allowbreak maxDegree/\allowbreak degree\_interface}, \texttt{qrrBitExposed\_3/5/7\_metrics/\allowbreak maxDegree/\allowbreak degree\_interface}, \texttt{mkQRRBTN\_complete\_rns\_biclique}, \texttt{mkQRRBTN\_var\_support\_x/c/q}, \texttt{qrrBTN\_3/5/7\_Z\_eq\_card\_relations}, \texttt{qrrBitExposed\_3/5/7\_Z\_eq\_card\_relations} \\
 \addlinespace[2pt]
 Thm~\ref{thm:btn_metrics}, Cor~\ref{cor:z_eq_card}, Prop~\ref{prop:rns_ops_barrier} & \texttt{QRR/BTNPareto.lean} & \texttt{splitBTN\_var\_support\_eq\_two}, \texttt{qrrSplit\_3/5/7\_metrics}, \texttt{mkQRRSplitBTN\_Z\_eq\_mkQRRBitExposedBTN\_Z}, \texttt{qrrSplit\_3/5/7\_Z\_eq\_card\_relations}, \texttt{evalL3/5/7\_rns\_eq}, \texttt{explicit\_table\_exceeds\_group\_order} \\
@@ -937,6 +951,7 @@ File & Lines & Theorems / Lemmas & Defs / Structs / Insts \\
 \end{tabular}
 \end{table}
 
+\clearpage
 \section{Related Work}\label{sec:related_work}
 
 \paragraph{\textbf{Summation-Polynomial Index Calculus and Divisor Norms.}}
