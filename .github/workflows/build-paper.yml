@@ -36,9 +36,44 @@ jobs:
           echo "--- LaTeX / BibTeX warnings summary ---"
           grep -nE "(Warning|Overfull|Underfull|Undefined|Multiply)" paper/qrr_rns_secp256k1.log || true
 
+      - name: Package arXiv source bundle
+        run: |
+          test -s paper/qrr_rns_secp256k1.bbl
+          tar -czf paper/qrr_rns_secp256k1_arxiv.tar.gz -C paper qrr_rns_secp256k1.tex qrr_rns_secp256k1.bbl
+          tar -tzf paper/qrr_rns_secp256k1_arxiv.tar.gz
+          rm -rf arxiv_verify
+          mkdir -p arxiv_verify
+          tar -xzf paper/qrr_rns_secp256k1_arxiv.tar.gz -C arxiv_verify
+          ls -la arxiv_verify
+
+      - name: Verify AutoTeX standalone compilation
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: qrr_rns_secp256k1.tex
+          working_directory: arxiv_verify
+          args: -pdf -bibtex- -interaction=nonstopmode -halt-on-error -file-line-error
+
+      - name: Audit AutoTeX standalone logs
+        run: |
+          test -s arxiv_verify/qrr_rns_secp256k1.pdf
+          echo "--- AutoTeX warnings summary ---"
+          grep -nE "(Warning|Undefined|There were undefined|Error)" arxiv_verify/qrr_rns_secp256k1.log || true
+          if grep -qE "(There were undefined|Citation .* undefined|Reference .* undefined)" arxiv_verify/qrr_rns_secp256k1.log; then
+            echo "ERROR: Undefined references/citations in AutoTeX build"
+            exit 1
+          fi
+          rm -rf arxiv_verify
+
       - name: Upload compiled PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: qrr-rns-secp256k1-pdf
           path: paper/qrr_rns_secp256k1.pdf
+          if-no-files-found: error
+
+      - name: Upload arXiv source artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qrr-rns-secp256k1-arxiv-source
+          path: paper/qrr_rns_secp256k1_arxiv.tar.gz
           if-no-files-found: error
